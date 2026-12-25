@@ -26,6 +26,8 @@ interface LanguageSelectorProps {
   className?: string;
   placeholder?: string;
   ariaLabel?: string;
+  /** "lg": Mutter's 48px pill field (onboarding). */
+  size?: "sm" | "lg";
 }
 
 export default function LanguageSelector({
@@ -35,6 +37,7 @@ export default function LanguageSelector({
   className = "",
   placeholder,
   ariaLabel,
+  size = "sm",
 }: LanguageSelectorProps) {
   const { t } = useTranslation();
   const items = options ?? REGISTRY_OPTIONS;
@@ -232,8 +235,8 @@ export default function LanguageSelector({
         onKeyDown={handleKeyDown}
         className={`
           group relative w-full flex items-center justify-between gap-2
-          h-7 px-2.5 text-start
-          rounded text-xs font-medium
+          ${size === "lg" ? "h-12 px-4 rounded-full text-[14px]" : "h-7 px-2.5 rounded text-xs"} text-start
+          font-medium
           border shadow-sm
           transition-[background-color,border-color,transform] duration-200 ease-out
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/30 focus-visible:ring-offset-1

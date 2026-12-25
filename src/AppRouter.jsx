@@ -6,6 +6,7 @@ import { PermissionGuideOverlay } from "./components/onboarding/PermissionGuideO
 import ReauthenticationScreen from "./components/ReauthenticationScreen.tsx";
 import BackgroundModelDownloadTray from "./components/onboarding/BackgroundModelDownloadTray.tsx";
 import { SettingsHost } from "./components/SettingsHost.tsx";
+import { MutterMark } from "./components/mutter/MutterMark.tsx";
 import {
   createOnboardingSession,
   keepsOnboardingStepThroughPolicyRefetch,
@@ -37,7 +38,8 @@ const isOnboardingInProgress = () =>
   localStorage.getItem(ONBOARDING_SESSION_KEY) !== null;
 
 const ControlPanel = React.lazy(() => import("./components/ControlPanel.tsx"));
-const OnboardingFlow = React.lazy(() => import("./components/OnboardingFlow.tsx"));
+// Mutter replaces the OpenWhispr onboarding (OnboardingFlow.tsx stays in the tree, unused).
+const OnboardingFlow = React.lazy(() => import("./components/mutter/MutterOnboarding.tsx"));
 const AgentWindow = React.lazy(() => import("./components/agent/AgentWindow.tsx"));
 const AnnotateOverlay = React.lazy(() => import("./components/annotate/AnnotateOverlay.tsx"));
 const DesktopGuideOverlay = React.lazy(() =>
@@ -191,7 +193,7 @@ function MainApp() {
       import("./components/ControlPanel.tsx").catch(() => {});
 
       if (!localStorage.getItem("onboardingCompleted")) {
-        import("./components/OnboardingFlow.tsx").catch(() => {});
+        import("./components/mutter/MutterOnboarding.tsx").catch(() => {});
       }
     }
 
@@ -388,21 +390,11 @@ function LoadingFallback({ message, error = false, action }) {
   const fallbackMessage = message || t("common.loading");
 
   return (
-    <div className="min-h-screen bg-surface-primary flex items-center justify-center">
-      <div className="flex flex-col items-center gap-4 animate-[scale-in_300ms_ease-out]">
-        <svg
-          viewBox="0 0 1024 1024"
-          className="w-12 h-12 drop-shadow-[0_2px_8px_rgba(37,99,235,0.18)] dark:drop-shadow-[0_2px_12px_rgba(100,149,237,0.25)]"
-          aria-label="OpenWhispr"
-        >
-          <rect width="1024" height="1024" rx="241" fill="#2056DF" />
-          <circle cx="512" cy="512" r="314" fill="#2056DF" stroke="white" strokeWidth="74" />
-          <path d="M512 383V641" stroke="white" strokeWidth="74" strokeLinecap="round" />
-          <path d="M627 457V568" stroke="white" strokeWidth="74" strokeLinecap="round" />
-          <path d="M397 457V568" stroke="white" strokeWidth="74" strokeLinecap="round" />
-        </svg>
+    <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="mutter-fade flex flex-col items-center gap-4">
+        <MutterMark size={48} />
         {!error && (
-          <div className="w-7 h-7 rounded-full border-[2.5px] border-transparent border-t-brand-solid animate-[spinner-rotate_0.8s_cubic-bezier(0.4,0,0.2,1)_infinite] motion-reduce:animate-none motion-reduce:border-t-text-secondary motion-reduce:opacity-50" />
+          <div className="mutter-spinner size-5" />
         )}
         {fallbackMessage && (
           <p className="text-[13px] font-medium text-secondary dark:text-primary/60 tracking-[-0.01em]">

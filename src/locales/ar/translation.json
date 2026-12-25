@@ -9491,6 +9491,92 @@
     "pill": {
       "processing": "One second…",
       "waitingForMic": "Waiting for your mic"
+    },
+    "onboarding": {
+      "stepOf": "Step {{current}} / {{total}}",
+      "continue": "Continue",
+      "back": "Back",
+      "notNow": "Not now",
+      "recommended": "Recommended",
+      "credit": "Mutter is built on OpenWhispr (MIT licence).",
+      "welcome": {
+        "title": "Talk. Mutter types.",
+        "body": "Speak anywhere on your computer and Mutter writes it where your cursor is, cleaned up and in your words.",
+        "points": {
+          "one": "Press a shortcut in any app and talk",
+          "two": "Corrections like \"no wait\" are handled for you",
+          "three": "Every recording is saved, so you can play or retry it"
+        },
+        "action": "Get started"
+      },
+      "mic": {
+        "title": "Can Mutter hear you?",
+        "body": "Mutter only listens while you hold or press your shortcut.",
+        "hint": "Allow the microphone, then say something to test it.",
+        "granted": "Microphone on. Say something, the bars should move.",
+        "action": "Allow microphone"
+      },
+      "access": {
+        "title": "Let Mutter type for you",
+        "body": "macOS asks for Accessibility so Mutter can paste text where your cursor is.",
+        "hint": "Turn on Mutter in System Settings > Privacy & Security > Accessibility.",
+        "granted": "Accessibility is on.",
+        "action": "Open System Settings"
+      },
+      "shortcut": {
+        "title": "Pick your shortcut",
+        "body": "Use it in any app to start talking.",
+        "change": "Change shortcut",
+        "hold": "Hold to talk",
+        "tap": "Tap to start and stop",
+        "holdHint": "Hold the keys while you speak, let go to insert the text.",
+        "tapHint": "Press once to start, press again to stop.",
+        "inUse": "That shortcut is taken. Try another one."
+      },
+      "language": {
+        "title": "What do you speak?",
+        "body": "Auto-detect handles {{count}} languages and switches as you do.",
+        "auto": "Auto-detect",
+        "autoBody": "Best if you mix languages",
+        "other": "Another language",
+        "pick": "All {{count}} languages"
+      },
+      "speech": {
+        "title": "Where should your voice go?",
+        "body": "Mutter uses your own key, so audio goes straight to the provider you pick.",
+        "groq": {
+          "name": "Groq",
+          "body": "Fast Whisper with a free tier. Also cleans up your text."
+        },
+        "sarvam": {
+          "name": "Sarvam",
+          "body": "Best for Indian languages and Hinglish."
+        },
+        "openai": {
+          "name": "OpenAI",
+          "body": "GPT transcription and clean-up with one key."
+        },
+        "keyLabel": "{{provider}} API key",
+        "getKey": "Get a key",
+        "checking": "Checking…",
+        "connected": "Connected",
+        "rejected": "Key not accepted",
+        "unverified": "Couldn't check, you can continue",
+        "privacy": "Your key is saved on this computer only.",
+        "later": "I'll add a key later"
+      },
+      "done": {
+        "title": "You're set",
+        "bodyHold": "Hold your shortcut in any app, talk, and let go.",
+        "bodyTap": "Press your shortcut in any app, talk, and press it again.",
+        "shortcut": "Shortcut",
+        "language": "Language",
+        "speech": "Speech",
+        "noKey": "Add a key in Settings",
+        "storage": "Recordings",
+        "storageValue": "Kept forever",
+        "action": "Start using Mutter"
+      }
     }
   }
 }

@@ -76,8 +76,9 @@ async function createRouterHarness(t, initialStorage = {}) {
       "/components/ControlPanel.tsx": `export default function ControlPanel() { return "control-panel"; }`,
       "/components/agent/AgentWindow.tsx": `export default function AgentWindow() { return null; }`,
       "/services/SyncService.js": `export const syncService = { startAutoSync() {} };`,
-      // Keep the flow's real persistence hook: OAuth reloads depend on its markers.
-      "/components/OnboardingFlow.tsx": `
+      // Mutter swapped the onboarding component; keep the real persistence hook:
+      // OAuth reloads depend on its markers.
+      "/components/mutter/MutterOnboarding.tsx": `
         import { useOnboardingSession } from "/components/onboarding/useOnboardingSession.ts";
         export default function OnboardingFlow() {
           const { session } = useOnboardingSession();
@@ -89,7 +90,7 @@ async function createRouterHarness(t, initialStorage = {}) {
   const { default: AppRouter } = await vite.ssrLoadModule("/AppRouter.jsx");
   const flow = await vite.ssrLoadModule("/components/onboarding/flow.ts");
   await Promise.all([
-    vite.ssrLoadModule("/components/OnboardingFlow.tsx"),
+    vite.ssrLoadModule("/components/mutter/MutterOnboarding.tsx"),
     vite.ssrLoadModule("/components/ControlPanel.tsx"),
   ]);
   root = createRoot(container);
