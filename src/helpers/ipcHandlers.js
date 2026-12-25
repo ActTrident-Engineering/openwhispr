@@ -444,6 +444,7 @@ const { applySmartSpacing } = require("./smartSpacing");
 const { joinTranscriptSegments } = require("../utils/transcriptJoiner");
 const { applyAutoLearnSetting } = require("./autoLearnSetting");
 const {
+  AUDIO_RETENTION_FOREVER_DAYS,
   DEFAULT_RETENTION_SETTINGS,
   createRetentionSettingsHandler,
 } = require("./retentionSettings");
@@ -2413,7 +2414,8 @@ class IPCHandlers {
         }
         if (analyticsPurged > 0) broadcastToWindows("analytics-changed");
       }
-      if (audioRetentionDays > 0) {
+      // "Forever" (AUDIO_RETENTION_FOREVER_DAYS) keeps every recording: skip the sweep.
+      if (audioRetentionDays > 0 && audioRetentionDays < AUDIO_RETENTION_FOREVER_DAYS) {
         this.audioStorageManager.cleanupExpiredAudio(audioRetentionDays, this.databaseManager);
       }
     } catch (error) {

@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 
 const {
+  AUDIO_RETENTION_FOREVER_DAYS,
   DEFAULT_RETENTION_SETTINGS,
   applyRetentionSettings,
   createRetentionSettingsHandler,
@@ -27,10 +28,15 @@ test("reports a change when a retention period is shortened", () => {
 
 test("is idempotent when both values are unchanged — dual-window mount sync", () => {
   const { changed } = applyRetentionSettings(DEFAULT_RETENTION_SETTINGS, {
-    audioRetentionDays: 30,
+    audioRetentionDays: AUDIO_RETENTION_FOREVER_DAYS,
     transcriptRetentionDays: 0,
   });
   assert.equal(changed, false);
+});
+
+test("keeps recordings forever by default (Mutter)", () => {
+  assert.equal(DEFAULT_RETENTION_SETTINGS.audioRetentionDays, AUDIO_RETENTION_FOREVER_DAYS);
+  assert.ok(AUDIO_RETENTION_FOREVER_DAYS > 0, "every > 0 check must keep saving audio");
 });
 
 test("keeps the current value when an incoming value is missing or unusable", () => {

@@ -1,8 +1,14 @@
 // Pure resolver for the "retention-settings-changed" IPC sync. The renderer
 // re-syncs on mount, so the handler needs to know whether the incoming values
 // actually differ before kicking off another cleanup sweep.
+// Mutter: "Forever" for recordings. A large day count rather than a new
+// sentinel, so every existing `audioRetentionDays > 0` check keeps saving audio
+// and the sweep below never finds one old enough. Mirrored in
+// src/config/retention.ts for the renderer.
+const AUDIO_RETENTION_FOREVER_DAYS = 36500;
+
 const DEFAULT_RETENTION_SETTINGS = {
-  audioRetentionDays: 30,
+  audioRetentionDays: AUDIO_RETENTION_FOREVER_DAYS,
   transcriptRetentionDays: 0, // 0 = keep transcripts forever
   // The renderer's policy-aware "keep local history" switch. Defaults to true
   // so a renderer that predates this field is never read as history-off, and
@@ -64,6 +70,7 @@ function createRetentionSettingsHandler({
 }
 
 module.exports = {
+  AUDIO_RETENTION_FOREVER_DAYS,
   DEFAULT_RETENTION_SETTINGS,
   applyRetentionSettings,
   createRetentionSettingsHandler,
