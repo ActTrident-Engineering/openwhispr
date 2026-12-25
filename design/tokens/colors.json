@@ -1,131 +1,131 @@
 {
-  "$description": "Colors collection from the OpenWhispr UI Kit Figma library (the source of truth; the product files consume it as a library). Values are the variable's Light and Dark mode values; {name} is an alias to another token. Regenerate src/styles/theme-tokens.css with `node scripts/generate-theme-tokens.js` after editing.",
+  "$description": "Mutter colours: black surfaces, white text, one orange accent (#FF6B1A). Mutter is dark only, so the light and dark values are the same. Forked from the OpenWhispr UI Kit token names so every existing utility keeps working. Regenerate src/styles/theme-tokens.css with `node scripts/generate-theme-tokens.js` after editing.",
   "source": {
     "fileKey": "Xka1lcxnlbvq9ne8k0gZd0",
-    "fileName": "OpenWhispr UI Kit",
+    "fileName": "Mutter tokens (from OpenWhispr UI Kit names)",
     "collectionId": "VariableCollectionId:73:2",
-    "readAt": "2026-11-16"
+    "readAt": "2026-12-25"
   },
   "tokens": {
     "accent/solid": {
-      "light": "#6c50e9",
-      "dark": "#6c50e9"
+      "light": "#ff6b1a",
+      "dark": "#ff6b1a"
     },
     "accent/text": {
-      "light": "#5236c9",
-      "dark": "#b4a8ff"
+      "light": "#ff8a4c",
+      "dark": "#ff8a4c"
     },
     "amber/border": {
-      "light": "#fde68a",
-      "dark": "#60390b"
+      "light": "#e0a33a40",
+      "dark": "#e0a33a40"
     },
     "amber/solid": {
-      "light": "#d97706",
-      "dark": "#d97706"
+      "light": "#e0a33a",
+      "dark": "#e0a33a"
     },
     "amber/surface": {
-      "light": "#fffbeb",
-      "dark": "#271c0e"
+      "light": "#e0a33a14",
+      "dark": "#e0a33a14"
     },
     "amber/text": {
-      "light": "#92400e",
-      "dark": "#fbbf24"
+      "light": "#f2c46d",
+      "dark": "#f2c46d"
     },
     "border/default": {
-      "light": "#e3e3e3",
-      "dark": "#303030"
+      "light": "#ffffff14",
+      "dark": "#ffffff14"
     },
     "border/focus": {
       "light": "{brand/solid}",
       "dark": "{brand/solid}"
     },
     "border/hover": {
-      "light": "#d4d4d4",
-      "dark": "#3d3d3d"
+      "light": "#ffffff24",
+      "dark": "#ffffff24"
     },
     "brand/border": {
-      "light": "#dae5fd",
-      "dark": "#233968"
+      "light": "#ff6b1a59",
+      "dark": "#ff6b1a59"
     },
     "brand/solid": {
-      "light": "#4577e9",
-      "dark": "#4577e9"
+      "light": "#ff6b1a",
+      "dark": "#ff6b1a"
     },
     "brand/surface": {
-      "light": "#f2f6ff",
-      "dark": "#151c2a"
+      "light": "#ff6b1a1f",
+      "dark": "#ff6b1a1f"
     },
     "brand/text": {
-      "light": "#2e58b1",
-      "dark": "#9cbeff"
+      "light": "#ff8a4c",
+      "dark": "#ff8a4c"
     },
     "green/border": {
-      "light": "#d5ecd9",
-      "dark": "#0e4721"
+      "light": "#4b9e5c40",
+      "dark": "#4b9e5c40"
     },
     "green/solid": {
-      "light": "#049041",
-      "dark": "#049041"
+      "light": "#4b9e5c",
+      "dark": "#4b9e5c"
     },
     "green/surface": {
-      "light": "#f0f9f2",
-      "dark": "#122015"
+      "light": "#4b9e5c17",
+      "dark": "#4b9e5c17"
     },
     "green/text": {
-      "light": "#007132",
-      "dark": "#89d298"
+      "light": "#86c994",
+      "dark": "#86c994"
     },
     "red/border": {
-      "light": "#fcddd9",
-      "dark": "#612623"
+      "light": "#ff4d4d40",
+      "dark": "#ff4d4d40"
     },
     "red/solid": {
-      "light": "#de3b3d",
-      "dark": "#de3b3d"
+      "light": "#ff4d4d",
+      "dark": "#ff4d4d"
     },
     "red/surface": {
-      "light": "#fff3f2",
-      "dark": "#281715"
+      "light": "#ff4d4d17",
+      "dark": "#ff4d4d17"
     },
     "red/text": {
-      "light": "#a12f2f",
-      "dark": "#fda19a"
+      "light": "#ff7b7b",
+      "dark": "#ff7b7b"
     },
     "state/hover": {
-      "light": "#0000000d",
+      "light": "#ffffff0f",
       "dark": "#ffffff0f"
     },
     "state/scrim": {
-      "light": "#00000099",
-      "dark": "#00000099"
+      "light": "#000000b8",
+      "dark": "#000000b8"
     },
     "surface/primary": {
-      "light": "#ffffff",
-      "dark": "#0f0f0f"
+      "light": "#0a0a0a",
+      "dark": "#0a0a0a"
     },
     "surface/secondary": {
-      "light": "#f7f7f7",
-      "dark": "#1a1a1a"
+      "light": "#111111",
+      "dark": "#111111"
     },
     "surface/tertiary": {
-      "light": "#e6e6e6",
-      "dark": "#262626"
+      "light": "#181818",
+      "dark": "#181818"
     },
     "text/on-solid": {
-      "light": "#ffffff",
-      "dark": "#ffffff"
+      "light": "#000000",
+      "dark": "#000000"
     },
     "text/primary": {
-      "light": "#000000",
+      "light": "#ffffff",
       "dark": "#ffffff"
     },
     "text/secondary": {
-      "light": "#656565",
+      "light": "#a3a3a3",
       "dark": "#a3a3a3"
     },
     "text/tertiary": {
-      "light": "#969393",
-      "dark": "#868686"
+      "light": "#8a8a8a",
+      "dark": "#8a8a8a"
     }
   }
 }

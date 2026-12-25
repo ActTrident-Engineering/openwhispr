@@ -809,21 +809,24 @@ body:has(.onboarding-canvas) kbd {
   font-weight: 400;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-family-display);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-}
+/* In the base layer so a heading's own utilities (size, weight, tracking) win. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-family-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.15;
+  }
 
-h1 {
-  font-size: 2.5rem;
-  font-weight: 700;
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 600;
+  }
 }
 
 .onboarding-display-title {
@@ -980,7 +983,7 @@ textarea:not(.input-inline) {
 .dark input:not(.input-inline):focus,
 .dark textarea:not(.input-inline):focus {
   border-color: var(--color-border-focus);
-  box-shadow: 0 0 0 2px oklch(from var(--color-border-focus) l c h / 0.15);
+  box-shadow: none;
 }
 
 /* Card styling */

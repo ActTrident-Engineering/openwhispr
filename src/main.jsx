@@ -22,14 +22,16 @@ const guideOverlayBoot = isGuideOverlayWindow();
 if (guideOverlayBoot && typeof document !== "undefined") {
   document.documentElement.dataset.guideOverlayWindow = "true";
 }
-// Self-hosted so it works offline and makes no network call — the "opsz" build
-// carries Inter's optical-size axis, so large display text picks up the Inter
-// Display shaping automatically. Declaring the face is global; only the
-// onboarding surfaces actually ask for it (see .onboarding-canvas in index.css).
+// Mutter type: Geist for everything, Geist Mono for kickers and numbers.
+// Self-hosted so it works offline and makes no network call at runtime.
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+// Inter and Caveat stay registered for the legacy screens that still name them.
 import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/caveat";
-import "./brandFonts";
 import "./index.css";
+// After index.css so the Mutter look (fonts, radii, flat surfaces) wins.
+import "./styles/mutter.css";
 
 bindDocumentLanguage(i18n, document.documentElement, import.meta.hot);
 
