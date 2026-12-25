@@ -2656,7 +2656,8 @@
       "clearAllAudioConfirm": "删除所有已存储的音频文件？此操作无法撤销。",
       "saveDiscarded": "保存已放弃的听写",
       "saveDiscardedDescription": "用 Escape 取消听写时，将其音频保留在历史记录中以便恢复。需开启数据和音频保留。",
-      "audioRetentionDuration": "音频保留时长"
+      "audioRetentionDuration": "音频保留时长",
+      "audioRetentionForever": "Forever"
     },
     "prompts": {
       "description": "查看、自定义和测试用于文本整理和指令识别的统一系统提示词",
@@ -8822,5 +8823,72 @@
       "textPasteFailedBody": "消息已在剪贴板中。按 {{pasteKey}} 即可粘贴。"
     },
     "assistantDefaultPrompt": "请查看这张截图。"
+  },
+  "mutter": {
+    "nav": {
+      "label": "Main",
+      "home": "Home",
+      "history": "History",
+      "dictionary": "Dictionary",
+      "settings": "Settings"
+    },
+    "home": {
+      "greetingNight": "Still up?",
+      "greetingMorning": "Good morning",
+      "greetingAfternoon": "Good afternoon",
+      "greetingEvening": "Good evening",
+      "wordsToday": "Words today",
+      "timeSaved": "Time saved",
+      "timeSavedHint": "vs typing at 40 wpm",
+      "streak": "Day streak",
+      "streakHint_one": "{{count}} days in a row",
+      "streakHint_other": "{{count}} days in a row",
+      "setupTitle": "Add a speech key to start",
+      "setupBody": "Mutter sends audio to the provider you pick, with your own key. Groq is fast and has a free tier.",
+      "setupAction": "Add key",
+      "howHold": "Hold your shortcut and talk",
+      "howTap": "Press your shortcut and talk",
+      "howBody": "Mutter types where your cursor is. Say \"scratch that\" or correct yourself, it keeps what you meant.",
+      "recent": "Recent",
+      "viewAll": "View all",
+      "emptyTitle": "Nothing yet",
+      "emptyBody": "Your dictations show up here, with the audio, so you can play or retry any of them."
+    },
+    "history": {
+      "title": "History",
+      "subtitle": "Everything you said, with the audio.",
+      "clearAll": "Clear all",
+      "searchPlaceholder": "Search what you said",
+      "clearSearch": "Clear search",
+      "filters": {
+        "all": "All",
+        "today": "Today",
+        "week": "This week",
+        "failed": "Failed"
+      },
+      "noMatches": "No matches",
+      "noMatchesBody": "Try other words, or clear the filter.",
+      "emptyTitle": "No dictations yet",
+      "emptyBody": "Press your shortcut anywhere and start talking.",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "failedTitle": "Couldn't transcribe",
+      "discardedTitle": "Discarded",
+      "failedHint": "The audio is saved. Retry to transcribe it again.",
+      "pause": "Pause",
+      "play": "Play recording",
+      "noAudio": "No audio saved",
+      "words_one": "{{count}} words",
+      "words_other": "{{count}} words",
+      "translated": "Translated",
+      "retry": "Retry",
+      "retryLabel": "Transcribe this recording again",
+      "recover": "Recover",
+      "copy": "Copy",
+      "copyRaw": "Copy what you said",
+      "more": "More",
+      "delete": "Delete",
+      "whatYouSaid": "What you said"
+    }
   }
 }

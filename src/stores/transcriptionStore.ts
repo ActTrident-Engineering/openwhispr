@@ -12,7 +12,7 @@ const useTranscriptionStore = create<TranscriptionState>()(() => ({
 }));
 
 let hasBoundIpcListeners = false;
-const DEFAULT_LIMIT = 50;
+const DEFAULT_LIMIT = 500;
 let currentLimit = DEFAULT_LIMIT;
 let loadGeneration = 0;
 

@@ -19,6 +19,7 @@ export type VocabularyView = "dictionary" | "snippets" | "transforms";
 
 export type ControlPanelView =
   | "home"
+  | "history"
   | "insights"
   | "chat"
   | "personal-notes"

@@ -100,8 +100,11 @@ import {
   DICTATION_INFERENCE_SCOPES,
   getManagedScopeResolution,
 } from "../stores/enterpriseIdentityStore";
-import ControlPanelSidebar from "./ControlPanelSidebar";
-import ControlPanelTopBar from "./ControlPanelTopBar";
+import WindowControls from "./WindowControls";
+import MutterRail from "./mutter/MutterRail";
+import HomeView from "./mutter/HomeView";
+import HistoryPage from "./mutter/HistoryPage";
+import type { HistoryRowHandlers } from "./mutter/HistoryRow";
 import {
   useControlPanelNavItems,
   type ControlPanelView,
@@ -158,7 +161,6 @@ import {
   resolveEnglishVariantTarget,
 } from "../utils/englishSpelling";
 import { getAgentName } from "../utils/agentName";
-import HistoryView from "./HistoryView";
 import BackgroundActionToastListener from "./notes/BackgroundActionToastListener";
 import AssistantNoteUndoListener from "./notes/AssistantNoteUndoListener";
 import { assertValidCleanupOutput } from "../utils/cleanupOutput";
@@ -1578,6 +1580,16 @@ export default function ControlPanel({
     [toast, t, useCleanupModel, user?.id]
   );
 
+  const historyHandlers = useMemo<HistoryRowHandlers>(
+    () => ({
+      onCopy: (text: string) => void copyToClipboard(text),
+      onDelete: deleteTranscription,
+      onShowAudioInFolder: showAudioInFolder,
+      onRetry: retryTranscription,
+    }),
+    [copyToClipboard, deleteTranscription, showAudioInFolder, retryTranscription]
+  );
+
   const toggleShowDiscarded = useCallback(() => {
     loadTranscriptions(!showDiscarded);
   }, [loadTranscriptions, showDiscarded]);
@@ -1659,7 +1671,7 @@ export default function ControlPanel({
   };
 
   return (
-    <div className="h-screen bg-surface-secondary flex flex-col">
+    <div className="h-screen bg-black flex flex-col">
       <MeetingRecordingMount />
       <MeetingRecordingPill
         activeView={activeView}
@@ -1759,105 +1771,38 @@ export default function ControlPanel({
         />
       </Suspense>
 
-      <div className="flex flex-1 overflow-hidden relative">
-        <div
-          className="shrink-0 transition-[width] duration-300 ease-out"
-          style={{ width: sidebarCollapsed || isSidePanelLayout ? 0 : SIDEBAR_WIDTH_PX }}
+      <div className="flex flex-1 overflow-hidden bg-black">
+        <MutterRail
+          activeView={
+            activeView === "history" || activeView === "dictionary" ? activeView : "home"
+          }
+          onViewChange={(view) => handleSelectControlPanelView(view)}
+          onOpenSettings={() => openSettings()}
         />
-        <div
-          className={`absolute inset-y-0 start-0 z-30 transition-transform duration-300 ease-out ${
-            !isSidePanelLayout && (!sidebarCollapsed || sidebarPeek)
-              ? "translate-x-0"
-              : "ltr:-translate-x-full rtl:translate-x-full"
-          }${
-            sidebarCollapsed && sidebarPeek && !isSidePanelLayout
-              ? " shadow-[10px_0_40px_-18px_rgba(0,0,0,0.2)] rtl:shadow-[-10px_0_40px_-18px_rgba(0,0,0,0.2)]"
-              : ""
-          }`}
-          onMouseEnter={sidebarCollapsed ? showSidebarPeek : undefined}
-          onMouseLeave={sidebarCollapsed ? hideSidebarPeek : undefined}
-        >
-          <ControlPanelSidebar
-            activeView={activeView}
-            chatNeedsAttention={activeView !== "chat" && chatNeedsAttention}
-            onViewChange={handleSelectControlPanelView}
-            finishSetup={finishSetupSidebarProp}
-            onOpenSettings={() => openSettings()}
-            onOpenHelp={() => openSettings("help")}
-            onOpenReferrals={() => setShowReferrals(true)}
-            onUpgrade={() => openSettings("plansBilling")}
-            isOverLimit={usage?.isOverLimit ?? false}
-            isSignedIn={isSignedIn}
-            upsell={upsell}
-            settingsNavigation={settingsNavigation}
-            // The side-panel layout (a meeting, or a narrow window with a note open) has no room for it.
-            workspaceIntroAllowed={!isSidePanelLayout}
-            joinableCount={allJoinable.length}
-            actionableJoinableCount={actionableJoinableCount}
-            onOpenJoinWorkspaces={() => {
-              reloadJoinable();
-              setManualJoinOpen(true);
-            }}
-            updateAction={
-              updateStatus.updateMode !== "it_managed" &&
-              !updateStatus.isDevelopment &&
-              (updateStatus.updateAvailable ||
-                updateStatus.updateDownloaded ||
-                isDownloading ||
-                isInstalling) ? (
-                <Button
-                  variant={updateStatus.updateDownloaded ? "default" : "outline"}
-                  size="sm"
-                  onClick={handleUpdateClick}
-                  disabled={isInstalling || isDownloading}
-                  className="gap-1.5 text-xs w-full h-7"
-                >
-                  {getUpdateButtonContent()}
-                </Button>
-              ) : undefined
-            }
-          />
-        </div>
-        <main className="flex-1 flex flex-col overflow-hidden p-2">
-          <div className="relative flex min-h-0 flex-1 flex-col overflow-clip rounded-(--radius-shell) border border-default bg-surface-primary">
-            <ControlPanelTopBar
-              title={
-                activeView === "finish-setup"
-                  ? t("finishSetup.title")
-                  : (navItems.find((item) => item.id === activeView)?.label ?? "")
-              }
-              sidebarCollapsed={sidebarCollapsed}
-              onToggleSidebar={toggleSidebar}
-              onToggleMouseEnter={sidebarCollapsed ? showSidebarPeek : undefined}
-              onToggleMouseLeave={sidebarCollapsed ? leaveSidebarToggle : undefined}
-              onOpenSearch={() => setShowSearch(true)}
-              isSidePanelLayout={isSidePanelLayout}
-              onExitSidePanel={handleExitSidePanel}
-              actions={
-                <div className="flex items-center gap-2">
-                  <NewNoteMenu
-                    onNewNote={handleNewNote}
-                    onNewChat={
-                      agentAllowedByPolicy
-                        ? () => {
-                            startNewChat();
-                            setActiveView("chat");
-                          }
-                        : undefined
-                    }
-                  />
-                  <ProfileMenu
-                    onOpenSettings={openSettings}
-                    onOpenReferrals={() => setShowReferrals(true)}
-                    onSignOut={requestSignOut}
-                  />
-                </div>
-              }
-            />
+        <main className="flex min-w-0 flex-1 flex-col overflow-hidden pe-3 pb-3">
+          {/* Frameless titlebar strip: drag region, window controls on Windows/Linux. */}
+          <div
+            className={cn(
+              "flex shrink-0 items-center justify-end",
+              platform === "darwin" ? "h-3" : "h-10"
+            )}
+            style={{ WebkitAppRegion: "drag" } as React.CSSProperties}
+            data-window-drag-zone=""
+          >
+            {platform !== "darwin" && (
+              <div
+                data-no-window-drag=""
+                style={{ WebkitAppRegion: "no-drag" } as React.CSSProperties}
+              >
+                <WindowControls />
+              </div>
+            )}
+          </div>
+          <div className="relative flex min-h-0 flex-1 flex-col overflow-clip rounded-[24px] border border-white/[0.08] bg-[#0A0A0A]">
             <div
               ref={mainScrollRef}
               className={cn(
-                "scrollbar-hidden flex-1 overflow-y-auto",
+                "mutter-scroll flex-1 overflow-y-auto",
                 showFinishSetupCoachBar &&
                   activeView !== "integrations" &&
                   activeView !== "dictionary" &&
@@ -1928,24 +1873,25 @@ export default function ControlPanel({
                 visible={activeView === "home"}
               />
               {activeView === "home" && (
-                <HistoryView
-                  history={history}
-                  isLoading={isLoading}
-                  hotkey={hotkey}
-                  aiCTADismissed={aiCTADismissed}
-                  setAiCTADismissed={setAiCTADismissed}
-                  useCleanupModel={useCleanupModel}
-                  copyToClipboard={copyToClipboard}
-                  deleteTranscription={deleteTranscription}
-                  clearAllTranscriptions={clearAllTranscriptions}
-                  onShowAudioInFolder={showAudioInFolder}
-                  onRetryTranscription={retryTranscription}
-                  showDiscarded={showDiscarded}
-                  onToggleDiscarded={toggleShowDiscarded}
-                  userName={user?.name}
-                  onOpenSettings={openSettings}
-                  onOpenIntegrations={openCalendarIntegrations}
-                />
+                <div key="home" className="mutter-view">
+                  <HomeView
+                    history={history}
+                    isLoading={isLoading}
+                    handlers={historyHandlers}
+                    onOpenHistory={() => handleSelectControlPanelView("history")}
+                    onOpenSpeechSettings={() => openSettings("speechToText")}
+                  />
+                </div>
+              )}
+              {activeView === "history" && (
+                <div key="history" className="mutter-view">
+                  <HistoryPage
+                    history={history}
+                    isLoading={isLoading}
+                    handlers={historyHandlers}
+                    onClearAll={clearAllTranscriptions}
+                  />
+                </div>
               )}
               {activeView === "insights" && (
                 <Suspense fallback={null}>
@@ -1978,10 +1924,12 @@ export default function ControlPanel({
               )}
               {activeView === "dictionary" && (
                 <Suspense fallback={null}>
-                  <DictionaryView
-                    onUpgrade={() => openSettings("plansBilling")}
-                    guided={finishSetup.guidedStepId === "dictionary"}
-                  />
+                  <div key="dictionary" className="mutter-view">
+                    <DictionaryView
+                      onUpgrade={() => openSettings("plansBilling")}
+                      guided={finishSetup.guidedStepId === "dictionary"}
+                    />
+                  </div>
                 </Suspense>
               )}
               {activeView === "snippets" && (

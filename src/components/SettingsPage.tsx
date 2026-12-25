@@ -1,4 +1,5 @@
 import CreatorLinkField from "./CreatorLinkField";
+import { AUDIO_RETENTION_FOREVER_DAYS } from "../config/retention";
 import { EnterpriseAudioSettings } from "./settings/EnterpriseAudioSettings";
 import { useRegistryVersion } from "../hooks/useRegistryVersion";
 import React, { useState, useCallback, useEffect, useRef, useId, useMemo } from "react";
@@ -2277,7 +2278,17 @@ export default function SettingsPage({
                       className={SETTINGS_SELECT_CLASS}
                     >
                       <option value={0}>{t("settingsPage.privacy.audioRetentionDisabled")}</option>
+                      <option
+                        value={AUDIO_RETENTION_FOREVER_DAYS}
+                        disabled={
+                          audioRetentionCap !== null &&
+                          AUDIO_RETENTION_FOREVER_DAYS > audioRetentionCap
+                        }
+                      >
+                        {t("settingsPage.privacy.audioRetentionForever")}
+                      </option>
                       {enforcedAudioRetentionDays > 0 &&
+                        enforcedAudioRetentionDays !== AUDIO_RETENTION_FOREVER_DAYS &&
                         !RETENTION_DAY_OPTIONS.includes(enforcedAudioRetentionDays) && (
                           <option value={enforcedAudioRetentionDays}>
                             {t("settingsPage.privacy.retentionDays", {
