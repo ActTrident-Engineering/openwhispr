@@ -241,3 +241,15 @@
 .mutter-scroll::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* ---- Dictation pill ---- */
+
+/* Flat: the old processing halo and the agent beam ring never paint. */
+.processing-signal-glow,
+.processing-signal-ring {
+  display: none !important;
+}
+
+.voice-pill-control[data-agent-beam-active="true"] {
+  box-shadow: none !important;
+}

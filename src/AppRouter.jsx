@@ -46,7 +46,20 @@ const DesktopGuideOverlay = React.lazy(() =>
   }))
 );
 
+// Dev-only pill state preview (see PillPreview.tsx). import.meta.env.DEV is
+// false in production builds, so this branch and its chunk are dropped.
+const PillPreview = import.meta.env.DEV
+  ? React.lazy(() => import("./components/mutter/PillPreview.tsx"))
+  : null;
+
 export default function AppRouter() {
+  if (PillPreview && window.location.search.includes("pill-preview")) {
+    return (
+      <Suspense fallback={null}>
+        <PillPreview />
+      </Suspense>
+    );
+  }
   if (isGuideOverlayWindow()) {
     if (typeof document !== "undefined") {
       document.documentElement.style.background = "transparent";

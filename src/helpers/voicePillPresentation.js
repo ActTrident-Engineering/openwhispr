@@ -13,6 +13,17 @@ export const VOICE_PILL_FOOTPRINT = Object.freeze({
   recording: Object.freeze({ width: 120, height: 36 }),
 });
 
+// Mutter's dictation pill (components/mutter/MutterPill.tsx), the one App.jsx
+// renders: a 28×5 handle at rest that opens into a 188×46 capsule while
+// recording or processing. Same cross-process contract as above:
+// PILL_WINDOW_SIZE in windowConfig.js fits recording + VOICE_PILL_CANCEL
+// inside its 12px dock insets.
+export const MUTTER_PILL_FOOTPRINT = Object.freeze({
+  idle: Object.freeze({ width: 28, height: 5 }),
+  hover: Object.freeze({ width: 40, height: 7 }),
+  recording: Object.freeze({ width: 188, height: 46 }),
+});
+
 // The hover cancel control that emerges beside the pill (px). Same contract:
 // WINDOW_SIZES.RECORDING must fit pill + gap + cancel inside its dock insets,
 // or the control clips at the native window bounds.

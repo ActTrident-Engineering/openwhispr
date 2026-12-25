@@ -9173,6 +9173,10 @@
       "more": "More",
       "delete": "Delete",
       "whatYouSaid": "What you said"
+    },
+    "pill": {
+      "processing": "One second…",
+      "waitingForMic": "Waiting for your mic"
     }
   }
 }

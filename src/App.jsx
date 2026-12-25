@@ -19,7 +19,7 @@ import { isAgentAllowed } from "./stores/policyRules";
 import { usePolicyStore } from "./stores/policyStore";
 import { useTranscriptionContextAllowed } from "./hooks/usePolicy";
 import { meetingStartRefusalKey } from "./helpers/trayActionPolicy";
-import { VoicePill } from "./components/dictation/VoicePill";
+import { MutterPill } from "./components/mutter/MutterPill";
 import { LiveTranscriptPanel } from "./components/dictation/LiveTranscriptPanel";
 import { VoiceModePanelCore } from "./components/dictation/VoiceModePanelCore";
 import { PillTooltip } from "./components/dictation/PillTooltip";
@@ -34,7 +34,7 @@ import {
   resolveVoiceHorizontalDirection,
   resolveVoicePillDock,
   resolveVoicePillInteraction,
-  VOICE_PILL_FOOTPRINT,
+  MUTTER_PILL_FOOTPRINT,
   isVoicePillActivationKey,
   shouldActivateVoicePill,
   shouldOfferLiveTranscriptReopen,
@@ -458,16 +458,18 @@ export default function App() {
   // The cancel button pours out of the pill as a fused liquid skin — except
   // inside the Live Transcript panel, where the pill is already headless and
   // the classic bordered circle stays (with the same emergence motion).
-  const [cancelSkinActive, setCancelSkinActive] = useState(false);
-  const cancelFused = !liveTranscript.open;
+  const [, setCancelSkinActive] = useState(false);
+  // Mutter keeps the cancel as its own flat circle beside the capsule.
+  const cancelFused = false;
   // isCompactPill tracks the pill's footprint through the entrance phases
   // (logo-collapsed thinking renders 40×40 even while recording). These are
   // targets, not rendered sizes: the pill transitions between footprints over
   // GROW_TRANSITION, and the skin tweens its geometry to match
   // (usePillFootprintTween in LiquidCancelButton).
-  const cancelPillFootprint = isCompactPill
-    ? VOICE_PILL_FOOTPRINT.recording
-    : VOICE_PILL_FOOTPRINT.idle;
+  const cancelPillFootprint =
+    isCompactPill || isRecording || isVisuallyProcessing
+      ? MUTTER_PILL_FOOTPRINT.recording
+      : MUTTER_PILL_FOOTPRINT.idle;
   const activateVoicePill = () => {
     if (!pillIsInteractive) return;
     if (canReopenLiveTranscript) {
@@ -553,7 +555,7 @@ export default function App() {
             disabled={panelMounted}
             align={voicePillPopoverAlign}
           >
-            <VoicePill
+            <MutterPill
               ref={buttonRef}
               variant={panelOpen ? "panel" : "floating"}
               state={commonPillState}
@@ -562,7 +564,6 @@ export default function App() {
               waveformVisible={panelOpen || listeningEntrance.waveformVisible}
               waveformOnlyWhileRecording={panelMounted}
               integratedWithPanel={liveTranscript.open}
-              liquidFused={cancelSkinActive}
               showExpandChevron={canReopenLiveTranscript && isHovered}
               getAudioLevel={getAudioLevel}
               isDragging={isDragging}

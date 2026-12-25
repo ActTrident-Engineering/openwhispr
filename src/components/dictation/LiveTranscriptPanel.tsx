@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import type React from "react";
 import { Check, ChevronDown, Copy } from "../icons";
 import { useTranslation } from "react-i18next";
 import { useCopyFeedback } from "../../hooks/useCopyFeedback";
@@ -19,6 +20,29 @@ interface LiveTranscriptPanelProps {
 }
 
 const COPIED_RESET_MS = 1600;
+
+/** The finished text: words fade in one by one (45ms apart, capped). */
+function FinalWords({ text }: { text: string }) {
+  const parts = text.split(/(\s+)/);
+  let word = 0;
+  return (
+    <>
+      {parts.map((part, index) => {
+        if (!part || /^\s+$/.test(part)) return part;
+        const order = Math.min(word++, 40);
+        return (
+          <span
+            key={index}
+            className="mutter-word"
+            style={{ "--w": order } as React.CSSProperties}
+          >
+            {part}
+          </span>
+        );
+      })}
+    </>
+  );
+}
 
 export function LiveTranscriptPanel({
   text,
@@ -74,7 +98,11 @@ export function LiveTranscriptPanel({
               dir="auto"
               className="select-text whitespace-pre-wrap break-words text-base leading-relaxed text-primary"
             >
-              <span>{shimmerParts.settled}</span>
+              {phase === "final" && !shouldShimmer ? (
+                <FinalWords key={text} text={text} />
+              ) : (
+                <span>{shimmerParts.settled}</span>
+              )}
               {shimmerParts.active && (
                 <span className="inline-response-shimmer">{shimmerParts.active}</span>
               )}
@@ -105,7 +133,7 @@ export function LiveTranscriptPanel({
             onClick={() => void handleCopy()}
             disabled={!controlsVisible || !text.trim()}
             tabIndex={controlsVisible ? 0 : -1}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-default/35 bg-surface-secondary text-secondary shadow-[var(--shadow-card)] transition-colors hover:border-default/60 hover:text-primary disabled:pointer-events-none disabled:opacity-35"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-white/[0.14] bg-[#111111] text-[#A3A3A3] transition-colors hover:border-default/60 hover:text-primary disabled:pointer-events-none disabled:opacity-35"
             aria-label={copied ? t("transcriptionPreview.copied") : t("transcriptionPreview.copy")}
           >
             {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
@@ -115,7 +143,7 @@ export function LiveTranscriptPanel({
             onClick={onCollapse}
             disabled={!controlsVisible}
             tabIndex={controlsVisible ? 0 : -1}
-            className="inline-flex size-9 items-center justify-center rounded-full border border-default/35 bg-surface-secondary text-primary shadow-[var(--shadow-card)] transition-colors hover:border-default/60 hover:bg-surface-tertiary disabled:pointer-events-none"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-white/[0.14] bg-[#111111] text-white transition-colors hover:border-default/60 hover:bg-surface-tertiary disabled:pointer-events-none"
             aria-label={t("transcriptionPreview.collapse", { defaultValue: "Collapse transcript" })}
           >
             <ChevronDown className="size-4" />
