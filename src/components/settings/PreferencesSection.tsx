@@ -23,19 +23,22 @@ import type {
 import { getPasteReadinessWarning, type YdotoolStatus } from "../../utils/pasteReadiness";
 
 const SEGMENTED_CONTAINER_CLASS =
-  "inline-flex flex-wrap max-w-full items-center gap-px p-0.5 bg-surface-secondary/60 rounded-md";
+  "inline-flex flex-wrap max-w-full items-center gap-px p-0.5 border border-white/[0.14] rounded-[10px]";
 
 const FOCUS_RING_CLASS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/40 focus-visible:ring-offset-1";
 
 const segmentedButtonClass = (isSelected: boolean) =>
-  `flex items-center gap-1 px-2.5 py-1 rounded-[5px] text-xs font-medium transition-colors duration-100 whitespace-nowrap ${FOCUS_RING_CLASS} ${
+  `flex items-center gap-1 px-3 py-1.5 rounded-[7px] text-[12.5px] font-medium transition-colors duration-100 whitespace-nowrap ${FOCUS_RING_CLASS} ${
     isSelected
-      ? "bg-surface-primary dark:bg-surface-tertiary text-primary shadow-sm"
-      : "text-secondary hover:text-primary"
+      ? "bg-white/[0.10] text-white"
+      : "text-[#8A8A8A] hover:text-white"
   }`;
 
 type AfterDictationMode = "paste" | "copy" | "history";
+
+// Mutter: dark only.
+const SHOW_THEME_SWITCH = false;
 
 export interface PreferencesSectionProps {
   theme: "light" | "dark" | "auto";
@@ -226,6 +229,8 @@ export default function PreferencesSection({
           description={t("settingsPage.general.app.description")}
         />
         <SettingsPanel>
+          {/* Mutter is dark only, so the theme switch is hidden (kept for reference). */}
+          {SHOW_THEME_SWITCH && (
           <SettingsPanelRow>
             <SettingsRow
               label={t("settingsPage.general.appearance.theme")}
@@ -273,6 +278,7 @@ export default function PreferencesSection({
               </div>
             </SettingsRow>
           </SettingsPanelRow>
+          )}
 
           <SettingsPanelRow>
             <SettingsRow

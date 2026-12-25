@@ -21,9 +21,7 @@ export const Toggle = ({
     if (disabled) {
       return checked ? "bg-brand-solid/40" : "bg-text-secondary/20";
     }
-    return checked
-      ? "bg-brand-solid hover:bg-brand-solid/90"
-      : "bg-text-secondary/30 hover:bg-text-secondary/40";
+    return checked ? "bg-[#FF6B1A] hover:bg-[#E65F17]" : "bg-[#2A2A2A] hover:bg-[#333333]";
   };
 
   const trackSize = size === "sm" ? "h-4.5 w-8 shrink-0" : "h-6 w-11 shrink-0";
@@ -47,7 +45,7 @@ export const Toggle = ({
     >
       <span
         className={`inline-block transform rounded-full transition-transform duration-150 ${thumbSize} ${
-          disabled ? "bg-text-secondary/50" : "bg-text-on-solid shadow-sm"
+          disabled ? "bg-[#8A8A8A]" : checked ? "bg-black" : "bg-white"
         }`}
       />
     </button>

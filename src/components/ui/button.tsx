@@ -31,7 +31,6 @@ const buttonVariants = cva(
           "relative text-on-solid font-semibold tracking-[0.01em]",
           "bg-green-solid",
           "border border-green-solid/70",
-          "shadow-sm",
           "hover:bg-green-solid/90",
           "active:bg-green-solid/80 active:scale-[0.98]",
         ].join(" "),
@@ -41,7 +40,6 @@ const buttonVariants = cva(
           "relative text-on-solid font-semibold tracking-[0.01em]",
           "bg-red-solid",
           "border border-red-solid/70",
-          "shadow-sm",
           "hover:bg-red-solid/90",
           "active:bg-red-solid/80 active:scale-[0.98]",
         ].join(" "),
@@ -49,13 +47,11 @@ const buttonVariants = cva(
         // Outline — refined with subtle glassmorphism
         outline: [
           "relative font-medium",
-          "text-primary bg-surface-secondary/70 backdrop-blur-sm",
-          "border border-default/70",
-          "shadow-sm",
-          "hover:bg-surface-secondary hover:border-hover",
-          "active:scale-[0.985]",
-          "dark:bg-surface-tertiary/90 dark:hover:bg-surface-tertiary",
-          "transition-[background-color,border-color,color,transform] duration-200 ease-out",
+          "text-white bg-[#151515]",
+          "border border-white/[0.10]",
+          "hover:bg-[#1F1F1F] hover:border-white/[0.18]",
+          "active:scale-[0.97]",
+          "transition-[background-color,border-color,color,transform] duration-150 ease-out",
         ].join(" "),
 
         // Outline flat — transparent with thin border, no fill or shadow
@@ -94,12 +90,10 @@ const buttonVariants = cva(
         // Social button for auth flows - ultra-premium glassmorphism
         social: [
           "relative font-medium",
-          "text-primary bg-surface-secondary/80 backdrop-blur-xl",
-          "border border-default/70",
-          "shadow-sm gap-2",
-          "hover:bg-surface-primary/90 hover:border-hover hover:shadow",
-          "active:scale-[0.985] active:shadow-sm",
-          "dark:bg-surface-tertiary/80 dark:border-hover dark:hover:bg-surface-tertiary/95",
+          "text-white bg-[#151515]",
+          "border border-white/[0.10] gap-2",
+          "hover:bg-[#1F1F1F] hover:border-white/[0.18]",
+          "active:scale-[0.97]",
           "transition-[background-color,border-color,color,transform] duration-200 ease-out",
         ].join(" "),
       },

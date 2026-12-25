@@ -253,3 +253,13 @@
 .voice-pill-control[data-agent-beam-active="true"] {
   box-shadow: none !important;
 }
+
+/* Flat everywhere: Tailwind's shadow-* utilities write --tw-shadow and
+   --tw-inset-shadow; zeroing them removes drop shadows but keeps focus rings
+   (--tw-ring-shadow) working. Depth comes from surface steps instead. */
+*,
+*::before,
+*::after {
+  --tw-shadow: 0 0 #0000 !important;
+  --tw-inset-shadow: 0 0 #0000 !important;
+}

@@ -4,7 +4,7 @@ import { useSettingsLayout } from "./useSettingsLayout";
 import type { InferenceMode } from "../../types/electron";
 
 export const SETTINGS_SELECT_CLASS =
-  "h-7 rounded border border-default/70 bg-surface-secondary/80 px-2.5 text-xs font-medium text-primary shadow-sm hover:border-hover hover:bg-surface-primary/70 focus:outline-none focus:ring-2 focus:ring-focus/30 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50 transition-colors duration-200";
+  "h-9 rounded-full border border-white/[0.10] bg-[#151515] px-3.5 text-[13px] font-medium text-white hover:border-white/[0.18] hover:bg-[#1A1A1A] focus:outline-none focus:border-white/40 disabled:cursor-not-allowed disabled:opacity-50 transition-colors duration-150";
 
 interface SettingsSectionProps {
   title: string;
@@ -22,9 +22,9 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({
   return (
     <div className={`space-y-3 ${className}`}>
       <div>
-        <h3 className="text-xs font-semibold text-primary tracking-tight">{title}</h3>
+        <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-white">{title}</h3>
         {description && (
-          <p className="text-xs text-secondary/80 mt-0.5 leading-relaxed">{description}</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-[#A3A3A3]">{description}</p>
         )}
       </div>
       {children}
@@ -45,16 +45,15 @@ export const SettingsGroup: React.FC<SettingsGroupProps> = ({
   variant = "default",
   className = "",
 }) => {
-  const baseClasses = "space-y-3 p-3 rounded-lg border";
+  const baseClasses = "space-y-3 p-4 rounded-2xl border";
   const variantClasses = {
-    default: "bg-surface-primary/50 border-default/70 dark:border-default",
-    highlighted:
-      "bg-brand-solid/5 dark:bg-brand-solid/10 border-brand-solid/20 dark:border-brand-solid/30",
+    default: "bg-[#111111] border-white/[0.08]",
+    highlighted: "bg-[#151515] border-white/[0.14]",
   };
 
   return (
     <div className={`${baseClasses} ${variantClasses[variant]} ${className}`}>
-      {title && <h4 className="text-xs font-medium text-primary">{title}</h4>}
+      {title && <h4 className="text-[13.5px] font-medium text-white">{title}</h4>}
       {children}
     </div>
   );
@@ -87,16 +86,16 @@ export const SettingsRow: React.FC<SettingsRowProps> = ({
     >
       <div className="min-w-0 flex-1">
         {htmlFor ? (
-          <label id={labelId} htmlFor={htmlFor} className="block text-xs font-medium text-primary">
+          <label id={labelId} htmlFor={htmlFor} className="block text-[14px] font-medium text-white">
             {label}
           </label>
         ) : (
-          <p id={labelId} className="text-xs font-medium text-primary">
+          <p id={labelId} className="text-[14px] font-medium text-white">
             {label}
           </p>
         )}
         {description && (
-          <p className="text-xs text-secondary/80 mt-0.5 leading-relaxed">{description}</p>
+          <p className="mt-0.5 text-[12.5px] leading-relaxed text-[#8A8A8A]">{description}</p>
         )}
       </div>
       <div className={isCompact ? "" : "shrink-0"}>{children}</div>
@@ -115,7 +114,7 @@ export function SettingsPanel({
   return (
     <div
       {...props}
-      className={`rounded-lg border border-default/70 bg-surface-primary/50 divide-y divide-default/60 dark:divide-default/50 ${className}`}
+      className={`rounded-2xl border border-white/[0.08] bg-[#111111] divide-y divide-white/[0.08] ${className}`}
     >
       {children}
     </div>
@@ -132,13 +131,13 @@ export function SettingsPanelRow({
   const { isCompact } = useSettingsLayout();
 
   return (
-    <div className={`${isCompact ? "px-3 py-2.5" : "px-4 py-3"} ${className}`}>{children}</div>
+    <div className={`${isCompact ? "px-3.5 py-3" : "px-4 py-3.5"} ${className}`}>{children}</div>
   );
 }
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="text-[10px] font-medium uppercase tracking-wider text-secondary/70 mb-2 ps-1">
+    <div className="mutter-kicker mb-2 ps-1">
       {children}
     </div>
   );
@@ -154,12 +153,12 @@ export function SectionHeader({
   note?: string;
 }) {
   return (
-    <div className="mb-3">
-      <h3 className="text-xs font-semibold text-primary tracking-tight">{title}</h3>
+    <div className="mb-3.5">
+      <h3 className="text-[15px] font-semibold tracking-[-0.01em] text-white">{title}</h3>
       {description && (
-        <p className="text-xs text-secondary/80 mt-0.5 leading-relaxed">{description}</p>
+        <p className="mt-1 text-[13px] leading-relaxed text-[#A3A3A3]">{description}</p>
       )}
-      {note && <p className="text-xs text-secondary/80 mt-0.5 leading-relaxed">{note}</p>}
+      {note && <p className="mt-1 text-[13px] leading-relaxed text-[#A3A3A3]">{note}</p>}
     </div>
   );
 }

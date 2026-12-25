@@ -169,7 +169,7 @@ export default function SidebarModal<T extends string>({
             if (shouldBlockDismiss(e)) e.preventDefault();
           }}
           className={cn(
-            "fixed left-[50%] top-[50%] z-50 max-h-[85vh] translate-x-[-50%] translate-y-[-50%] rounded-xl p-0 overflow-hidden outline-none bg-surface-primary border border-default shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)] dark:bg-surface-secondary dark:shadow-[0_25px_60px_-12px_rgba(0,0,0,0.5),0_0_0_1px_rgba(255,255,255,0.05)] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-98 data-[state=open]:zoom-in-98",
+            "fixed left-[50%] top-[50%] z-50 max-h-[85vh] translate-x-[-50%] translate-y-[-50%] rounded-[24px] p-0 overflow-hidden outline-none bg-black border border-white/[0.14] duration-250 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-98 data-[state=open]:zoom-in-98",
             wide ? "w-[95vw] max-w-[1180px]" : "w-[90vw] max-w-[1020px]"
           )}
         >
@@ -181,8 +181,8 @@ export default function SidebarModal<T extends string>({
                   <span className="sr-only">{notice.description}</span>
                 </InfoBox>
               )}
-              <DialogPrimitive.Close className="rounded-md p-1.5 opacity-40 ring-offset-surface-primary transition-[opacity,background-color] hover:opacity-100 bg-transparent hover:bg-surface-secondary dark:hover:bg-surface-tertiary outline-none focus-visible:ring-2 focus-visible:ring-focus/30 focus-visible:ring-offset-1">
-                <X className="h-3.5 w-3.5 text-secondary" />
+              <DialogPrimitive.Close className="mutter-press flex size-8 items-center justify-center rounded-full border border-white/[0.08] bg-[#111111] text-[#A3A3A3] hover:bg-[#1F1F1F] hover:text-white outline-none focus-visible:border-white/40">
+                <X className="h-3.5 w-3.5" />
                 <span className="sr-only">{t("common.close")}</span>
               </DialogPrimitive.Close>
             </div>
@@ -192,7 +192,7 @@ export default function SidebarModal<T extends string>({
 
               {/* Sidebar */}
               <div
-                className={`${actualSidebarWidth} shrink-0 border-e border-default/70 dark:border-default flex flex-col bg-surface-secondary transition-[width] duration-200 ease-out`}
+                className={`${actualSidebarWidth} shrink-0 flex flex-col bg-black transition-[width] duration-200 ease-out`}
               >
                 {/* Identity / custom header */}
                 {(isCompact ? compactHeader : header) && (
@@ -217,16 +217,14 @@ export default function SidebarModal<T extends string>({
                 {/* Navigation */}
                 <nav
                   className={`relative flex-1 pb-2 overflow-y-auto ${
-                    isCompact ? (compactHeader ? "px-1.5 pt-2" : "px-1.5 pt-4") : "px-2 pt-3"
+                    isCompact ? (compactHeader ? "px-1.5 pt-2" : "px-1.5 pt-4") : "px-3 pt-5"
                   }`}
                 >
                   {groupedItems.map((group, groupIndex) => (
                     <div key={groupIndex} className={groupIndex > 0 ? "mt-4" : ""}>
                       {!isCompact && group.label && (
-                        <div className="px-2 pb-1">
-                          <span className="text-[11px] font-medium text-secondary/70 dark:text-secondary/65">
-                            {group.label}
-                          </span>
+                        <div className="px-3 pb-2">
+                          <span className="mutter-kicker">{group.label}</span>
                         </div>
                       )}
                       <div className="space-y-px">
@@ -242,19 +240,17 @@ export default function SidebarModal<T extends string>({
                               title={isCompact ? item.label : undefined}
                               aria-label={isCompact ? item.label : undefined}
                               aria-current={isActive ? "page" : undefined}
-                              className={`group relative w-full flex items-center text-start text-xs rounded-md transition-colors duration-100 outline-none ${
-                                isCompact ? "justify-center px-0 py-2" : "gap-2 px-2 py-1.5"
+                              className={`group relative w-full flex items-center text-start text-[13.5px] rounded-xl transition-colors duration-150 outline-none ${
+                                isCompact ? "justify-center px-0 py-2.5" : "gap-2.5 px-3 py-2.5"
                               } ${
                                 isActive
-                                  ? "text-primary bg-surface-tertiary"
-                                  : "text-secondary dark:text-primary/75 hover:text-primary hover:bg-state-hover"
+                                  ? "text-white bg-[#181818]"
+                                  : "text-[#A3A3A3] hover:text-white hover:bg-white/[0.04]"
                               }`}
                             >
                               <Icon
-                                className={`h-4 w-4 shrink-0 transition-colors duration-100 ${
-                                  isActive
-                                    ? "text-brand-solid"
-                                    : "text-secondary/70 dark:text-primary/55 group-hover:text-primary/80"
+                                className={`h-4 w-4 shrink-0 transition-colors duration-150 ${
+                                  isActive ? "text-white" : "text-[#737373] group-hover:text-white"
                                 }`}
                               />
                               {!isCompact && (
@@ -311,7 +307,7 @@ export default function SidebarModal<T extends string>({
               {/* Main Content */}
               <div
                 ref={contentScrollRef}
-                className="settings-content-scroll flex-1 overflow-y-auto bg-surface-primary"
+                className="settings-content-scroll mutter-scroll my-3 me-3 flex-1 overflow-y-auto rounded-[18px] border border-white/[0.08] bg-[#0A0A0A]"
               >
                 <SettingsLayoutProvider value={layoutValue}>
                   {/* The close button (and compact notice badge) float over this column's top corner

@@ -24,7 +24,6 @@ import {
 } from "./icons";
 import SidebarModal, { type SidebarItem } from "./ui/SidebarModal";
 import SettingsPage from "./SettingsPage";
-import WorkspaceSwitcher from "./WorkspaceSwitcher";
 import { usePlansBillingRequest } from "./settings/billing/usePlansBillingRequest";
 import { useAuth } from "../hooks/useAuth";
 import { workspaceCan } from "../lib/capabilities";
@@ -37,6 +36,18 @@ import {
 } from "../lib/settingsNav";
 
 export type { SettingsSectionType };
+
+// Mutter keeps the settings a personal dictation app needs; accounts, plans,
+// workspaces and Tone & Style stay in the code but leave the sidebar.
+const MUTTER_SECTIONS: ReadonlySet<SettingsSectionType> = new Set([
+  "general",
+  "hotkeys",
+  "speechToText",
+  "llms",
+  "privacyData",
+  "system",
+  "help",
+]);
 
 const SECTION_ICONS: Record<SettingsSectionType, React.ComponentType<{ className?: string }>> = {
   account: UserCircle,
@@ -90,7 +101,10 @@ export default function SettingsModal({
   const signedIn = Boolean(isSignedIn);
 
   const nav = useMemo(
-    () => buildSettingsNav({ isSignedIn: signedIn, hasWorkspace, canManageSettings }),
+    () =>
+      buildSettingsNav({ isSignedIn: signedIn, hasWorkspace, canManageSettings }).filter(
+        (entry) => MUTTER_SECTIONS.has(entry.id)
+      ),
     [signedIn, hasWorkspace, canManageSettings]
   );
   // Until the workspace list loads, which workspace pages exist is unknown; a deep link to one
@@ -113,9 +127,13 @@ export default function SettingsModal({
 
   // The open section can disappear (manage_settings revoked, the last workspace left or
   // deleted, signed out); land on the nearest page that still exists.
+  const resolveVisible = (requested: string): SettingsSectionType => {
+    const resolved = resolveSettingsSection(requested, nav);
+    return nav.some((entry) => entry.id === resolved) ? resolved : "general";
+  };
   const activeSection =
     requestedSection && navKnown && !nav.some((entry) => entry.id === requestedSection)
-      ? resolveSettingsSection(requestedSection, nav)
+      ? resolveVisible(requestedSection)
       : requestedSection;
   useEffect(() => {
     if (!activeSection || activeSection === requestedSection) return;
@@ -144,8 +162,8 @@ export default function SettingsModal({
       sidebarItems={sidebarItems}
       activeSection={activeSection}
       onSectionChange={handleSectionChange}
-      header={signedIn ? <WorkspaceSwitcher placement="settings" /> : undefined}
-      compactHeader={signedIn ? <WorkspaceSwitcher placement="settings" compact /> : undefined}
+      header={undefined}
+      compactHeader={undefined}
       notice={
         policyManaged
           ? {
