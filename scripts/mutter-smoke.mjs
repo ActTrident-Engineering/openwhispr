@@ -243,6 +243,24 @@ async function runFirst() {
   })()`);
   check("saves 5 dictations to SQLite through the app", saved.every(Boolean), JSON.stringify(saved));
 
+  // The failed dictation keeps its raw recording (a 2 s, 16 kHz WAV stands in for it),
+  // which is what lets History offer Retry on it.
+  const audio = await panel.evaluate(`(async () => {
+    const rows = await window.electronAPI.getTranscriptions(50);
+    const failed = rows.find((r) => r.status === "failed");
+    if (!failed) return { ok: false, why: "no failed row" };
+    const rate = 16000, n = rate * 2, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    const w = (o, str) => [...str].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVE"); w(12, "fmt ");
+    v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.round(Math.sin((2 * Math.PI * 440 * i) / rate) * 3000), true);
+    const res = await window.electronAPI.saveTranscriptionAudio(failed.id, buf, { durationMs: 2000 });
+    return { ok: !!(res && res.success), id: failed.id };
+  })()`);
+  check("keeps the raw recording of a failed dictation", audio.ok, JSON.stringify(audio));
+
   await panel.evaluate(`(() => {
     localStorage.setItem("onboardingCompleted", "true");
     localStorage.setItem("authenticationSkipped", "true");
@@ -266,6 +284,17 @@ async function runFirst() {
     history.includes("Grocery list") && history.includes("मीटिंग") && /retry/i.test(history),
     history.slice(0, 300)
   );
+
+  // Retry with no speech key: the app should say what is missing, not crash or hang.
+  const retried = await panel.evaluate(
+    `(() => { const b = [...document.querySelectorAll("button")].find((el) => el.innerText.trim().toLowerCase() === "retry"); if (!b) return false; b.click(); return true; })()`
+  );
+  if (retried) {
+    await sleep(5000);
+    await shot(panel, "03b-history-after-retry");
+    results.retryWithoutKey = (await text(panel)).slice(0, 600);
+    check("app is still responsive after Retry with no key", await hasRail(panel));
+  }
 
   if (await clickLabel(panel, "Dictionary")) {
     await sleep(2500);
@@ -305,7 +334,13 @@ async function runSecond() {
   check("restart skips onboarding (finished state kept)", await hasRail(panel));
   const rows = await panel.evaluate("window.electronAPI.getTranscriptions(50)");
   const texts = (rows || []).map((r) => r.text || "");
-  const failed = (rows || []).filter((r) => r.status === "failed").length;
+  const failedRows = (rows || []).filter((r) => r.status === "failed");
+  const failed = failedRows.length;
+  check(
+    "the failed dictation's recording is still there after a restart",
+    failedRows.some((r) => Number(r.has_audio) === 1),
+    JSON.stringify(failedRows.map((r) => ({ id: r.id, has_audio: r.has_audio, ms: r.audio_duration_ms })))
+  );
   check(
     "all 5 dictations are still in SQLite after a restart",
     (rows || []).length >= 5 &&
