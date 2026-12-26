@@ -307,7 +307,7 @@ test("FinishSetupCoachBar renders prompt and done states cleanly without backdro
     null,
     "coach bar must not use backdrop-blur"
   );
-  assert.match(container.textContent, /Explore OpenWhispr/);
+  assert.match(container.textContent, /Explore Mutter/);
   const hideTipBtn = findElement(
     container,
     (el) => el.tagName === "BUTTON" && el.getAttribute?.("aria-label") === "Hide tip"
@@ -361,14 +361,14 @@ test("Checklist labels skipped rows for screen readers, drops done strikethrough
     totalCount: 8,
   });
 
-  // No duplicate "Explore OpenWhispr" heading inside the list column.
+  // No duplicate "Explore Mutter" heading inside the list column.
   assert.equal(
     findElement(
       container,
-      (el) => el.tagName === "H2" && el.textContent.trim() === "Explore OpenWhispr"
+      (el) => el.tagName === "H2" && el.textContent.trim() === "Explore Mutter"
     ),
     null,
-    "left checklist header omits repeated Explore OpenWhispr title"
+    "left checklist header omits repeated Explore Mutter title"
   );
 
   // Done rows must not use line-through.

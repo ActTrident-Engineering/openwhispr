@@ -89,6 +89,7 @@ export default function HistoryPage({
             aria-hidden="true"
           />
           <input
+            dir="auto"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("mutter.history.searchPlaceholder")}

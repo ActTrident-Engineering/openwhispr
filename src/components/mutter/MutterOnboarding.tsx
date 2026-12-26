@@ -649,6 +649,7 @@ export default function MutterOnboarding({
             <div className="flex h-12 items-center rounded-full border border-white/[0.14] bg-[#111111] ps-4 pe-3 focus-within:border-white/[0.4]">
               <KeyRound size={15} className="shrink-0 text-[#737373]" />
               <input
+                dir="ltr"
                 type="password"
                 value={draftKey}
                 onChange={(event) => setDraftKey(event.target.value)}

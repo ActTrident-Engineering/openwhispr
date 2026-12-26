@@ -448,7 +448,9 @@ test("note navigation closes an open Settings modal before showing the recording
   assert.equal(globalThis.__settingsMounted, false);
 });
 
-test("New chat from the menu opens a new chat, not the conversation Chat had open", async (t) => {
+// Mutter hides chat and the New menu from the control panel (the code stays), so there is no menu to open it from.
+
+test.skip("New chat from the menu opens a new chat, not the conversation Chat had open", async (t) => {
   const { vite } = await mount(t, null, "automatic", { agentEnabled: true });
   const { useChatTurnStore, selectChat } = await vite.ssrLoadModule("/stores/chatTurnStore.ts");
   selectChat({ kind: "conversation", conversationId: 7 });
@@ -492,8 +494,9 @@ test("History retry cleans Sarvam's English output and translates it back to a H
       },
     },
     {
-      "./HistoryView":
-        "export default (props) => { globalThis.__historyRetry = props.onRetryTranscription; return null; };",
+      // Mutter: Home gets the panel's retry through its row handlers.
+      "./mutter/HomeView":
+        "export default (props) => { globalThis.__historyRetry = props.handlers.onRetry; return null; };",
       "/services/ReasoningService":
         "export default { processText: (...args) => globalThis.__retryReason(...args) };",
     }
@@ -572,7 +575,9 @@ test("History retry cleans Sarvam's English output and translates it back to a H
   assert.deepEqual(updates, ["会議の資料です。"]);
 });
 
-test("the switcher's Join a workspace dialog closes for good when an invitation link takes over", async (t) => {
+// Mutter hides workspaces and the sidebar switcher that opened this dialog.
+
+test.skip("the switcher's Join a workspace dialog closes for good when an invitation link takes over", async (t) => {
   const join = {
     sidebar: null,
     modal: null,

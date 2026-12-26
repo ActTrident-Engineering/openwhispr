@@ -135,6 +135,9 @@ const EXPECTED_NATIVE_FIELD_DIRECTIONS = {
   "src/components/chat/SalesforceApprovalFields.tsx": ["auto"],
   // A proposed skill's name and when it's used, and an update's description: prose.
   "src/components/chat/SkillApprovalCard.tsx": ["auto", "auto", "auto", "auto", "auto", "auto"],
+  // Mutter: History search accepts any script; the onboarding API key is always LTR.
+  "src/components/mutter/HistoryPage.tsx": ["auto"],
+  "src/components/mutter/MutterOnboarding.tsx": ["ltr"],
   "src/components/notes/ActionManagerDialog.tsx": ["auto", "auto"],
   "src/components/notes/AddNotesToFolderDialog.tsx": ["auto"],
   "src/components/notes/MeetingSpeakerControls.tsx": ["auto", "auto"],

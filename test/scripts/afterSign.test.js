@@ -12,7 +12,18 @@ const afterSign = require("../../scripts/afterSign").default;
 const { buildPeImage } = require("../helpers/harness/peFixture");
 const { WINDOWS_MSVC_RUNTIME_LIBRARIES } = require("../../src/helpers/whisperCppRelease");
 
-const appPublisher = config.win.azureSignOptions.publisherName;
+// Mutter ships unsigned, so electron-builder.json has no Azure signing block; the
+// verifier is still tested with the upstream signing block a signed build would use.
+const winConfig = {
+  ...config.win,
+  azureSignOptions: {
+    endpoint: "https://eus.codesigning.azure.net/",
+    certificateProfileName: "openwhispr-release",
+    codeSigningAccountName: "OpenWhispr",
+    publisherName: "CN=Gizmo Labs Inc., O=Gizmo Labs Inc., L=Wilmington, S=Delaware, C=US",
+  },
+};
+const appPublisher = winConfig.azureSignOptions.publisherName;
 const microsoft =
   "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US";
 
@@ -32,7 +43,7 @@ function buildContext(
     appOutDir,
     packager: {
       forceCodeSigning,
-      platformSpecificBuildOptions: config.win,
+      platformSpecificBuildOptions: winConfig,
       vm: {
         value: Promise.resolve({
           powershellCommand: { value: Promise.resolve("powershell.exe") },
@@ -134,7 +145,7 @@ test("falls back to sequential signIf when Azure Trusted Signing is not configur
     { file: "resources\\bin\\ow-onnxrt.dll", error: "Hash mismatch" },
   ]);
   context.packager.platformSpecificBuildOptions = {
-    ...config.win,
+    ...winConfig,
     azureSignOptions: null,
     signtoolOptions: { publisherName: appPublisher },
   };

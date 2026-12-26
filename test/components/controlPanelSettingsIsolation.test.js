@@ -71,10 +71,12 @@ test("the production host and ControlPanel isolate 150 History rows, and retry p
       "/GpuAccelerationBanner": `export const GpuAccelerationBanner = () => null;`,
       "/ui/useToast": `const toast = value => globalThis.__controlPanelIsolation.toasts.push(value); export const useToast = () => ({toast});`,
       "/utils/logger": `export default {warn() {}, info() {}, debug() {}, error() {}, logReasoning() {}};`,
-      "/ControlPanelSidebar": `import React from "react"; export default ({onOpenSettings}) => {globalThis.__controlPanelIsolation.panelRenders++; return React.createElement("button", {onClick: onOpenSettings}, "settings");};`,
+      // Mutter: the icon rail holds the Settings button the sidebar used to.
+      "/mutter/MutterRail": `import React from "react"; export default ({onOpenSettings}) => {globalThis.__controlPanelIsolation.panelRenders++; return React.createElement("button", {onClick: onOpenSettings}, "settings");};`,
       "/ControlPanelTopBar": empty,
       "/SettingsModal": `export default () => null;`,
-      "/ui/TranscriptionItem": `import React from "react"; export default props => {globalThis.__controlPanelIsolation.renders++; return React.createElement("button", {"data-row": props.item.id, onClick: () => {globalThis.__controlPanelIsolation.pending = props.onRetryTranscription(props.item.id);}}, props.item.text);};`,
+      // Mutter: Home renders the rows (memoised, as TranscriptionItem was) with the panel's row handlers.
+      "/mutter/HomeView": `import React from "react"; const Row = React.memo(({item, onRetry}) => {globalThis.__controlPanelIsolation.renders++; return React.createElement("button", {"data-row": item.id, onClick: () => {globalThis.__controlPanelIsolation.pending = onRetry(item.id);}}, item.text);}); export default ({history, handlers}) => React.createElement(React.Fragment, null, history.map(item => React.createElement(Row, {key: item.id, item, onRetry: handlers.onRetry})));`,
     },
   });
   const { useSettingsStore: store } = await vite.ssrLoadModule("/stores/settingsStore.ts");
