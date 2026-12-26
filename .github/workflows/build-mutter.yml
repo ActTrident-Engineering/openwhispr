@@ -116,6 +116,12 @@ jobs:
       - name: Install platform-specific native binaries
         run: npm install @rollup/rollup-linux-x64-gnu lightningcss-linux-x64-gnu @tailwindcss/oxide-linux-x64-gnu --no-save
 
+      - name: Install ffmpeg-static for ${{ matrix.arch }}
+        run: |
+          rm -f node_modules/ffmpeg-static/ffmpeg
+          npm_config_arch=${{ matrix.arch }} node node_modules/ffmpeg-static/install.js
+          file node_modules/ffmpeg-static/ffmpeg
+
       - name: Create empty runtime env
         run: touch .env
 
@@ -257,12 +263,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15
-            arch: arm64
-          - runner: macos-26
+          # GitHub never assigned an Apple-silicon runner to this repo, so the
+          # arm64 app is cross-built on the Intel runner. Every helper script
+          # reads TARGET_ARCH, as upstream's release workflow relies on.
+          - runner: macos-15-intel
             arch: arm64
           - runner: macos-15-intel
             arch: x64
+    env:
+      TARGET_ARCH: ${{ matrix.arch }}
     steps:
       - uses: actions/checkout@v7
 
@@ -280,12 +289,39 @@ jobs:
       - name: Rebuild native Electron dependencies
         run: npx electron-builder install-app-deps --arch=${{ matrix.arch }}
 
+      - name: Install ffmpeg-static for ${{ matrix.arch }}
+        run: |
+          rm -f node_modules/ffmpeg-static/ffmpeg
+          npm_config_arch=${{ matrix.arch }} node node_modules/ffmpeg-static/install.js
+          file node_modules/ffmpeg-static/ffmpeg
+
       - name: Create empty runtime env
         run: touch .env
 
       # build:mac runs prebuild:mac first (Swift helpers and downloads).
       - name: Build unsigned dmg and zip
         run: npm run build:mac -- --${{ matrix.arch }} --publish never
+
+      # The app, the database module and the Swift helpers must match the
+      # target; anything else of another architecture is listed, not fatal.
+      - name: Check the app's binaries are ${{ matrix.arch }}
+        run: |
+          APP=$(ls -d dist/mac*/*.app | head -n1)
+          want=$([ "${{ matrix.arch }}" = arm64 ] && echo arm64 || echo x86_64)
+          echo "App: $APP  want: $want"
+          fatal=0
+          while IFS= read -r f; do
+            a=$(lipo -archs "$f" 2>/dev/null) || continue
+            case " $a " in
+              *" $want "*) echo "ok   [$a] ${f#$APP/}" ;;
+              *)
+                echo "OTHER [$a] ${f#$APP/}"
+                case "$f" in
+                  */Contents/MacOS/*|*better_sqlite3.node|*/Resources/bin/macos-*) fatal=1 ;;
+                esac ;;
+            esac
+          done < <(find "$APP" -type f \( -perm -u+x -o -name '*.node' -o -name '*.dylib' \) | grep -v '\.framework/.*Versions/Current' | sort)
+          exit $fatal
 
       - name: Upload dmg and zip
         uses: actions/upload-artifact@v7
