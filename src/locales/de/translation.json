@@ -587,7 +587,7 @@
           "description": "Ihre Workspace-Richtlinie erlaubt keine vollständige Einrichtung für Transkription und KI. Wenden Sie sich an Ihre Administration."
         },
         "cloud": {
-          "title": "Mutter Cloud",
+          "title": "OpenWhispr Cloud",
           "description": "Unsere schnellste und genaueste Transkription.",
           "continue": "Kostenlos fortfahren",
           "signIn": "Kostenlos anmelden",
@@ -624,7 +624,7 @@
             "device": "Audio bleibt zu 100 % privat auf Ihrem Gerät",
             "offline": "Funktioniert nach dem Einrichten überall offline",
             "free": "Führende lokale Modelle, 100 % kostenlos",
-            "flagshipModels": "Mutter Ribbon 1, Cohere Transcribe 2 u. v. m."
+            "flagshipModels": "OpenWhispr Ribbon 1, Cohere Transcribe 2 u. v. m."
           },
           "tradeoffs": {
             "space": "Benötigt mindestens {{minimumSpace}} GB Speicherplatz",
@@ -755,7 +755,7 @@
           "downloading": "Wird heruntergeladen",
           "proceed": "Fortfahren",
           "noSpace": "Nicht genug freier Speicherplatz",
-          "useCloud": "Stattdessen Mutter Cloud nutzen"
+          "useCloud": "Stattdessen OpenWhispr Cloud nutzen"
         },
         "retry": "Erneut versuchen",
         "retryRow": "{{row}} erneut versuchen",
@@ -827,7 +827,7 @@
       "textareaPlaceholder": "Hier klicken und Tastenkürzel zum Diktieren verwenden..."
     },
     "connectivity": {
-      "title": "Mutter Cloud ist aus diesem Netzwerk nicht erreichbar",
+      "title": "OpenWhispr Cloud ist aus diesem Netzwerk nicht erreichbar",
       "body": "{{cause}} Sie können zur lokalen Engine wechseln oder fortfahren und es später erneut versuchen.",
       "useLocal": "Lokale Engine verwenden",
       "continue": "Trotzdem fortfahren"
@@ -877,7 +877,7 @@
     },
     "finish": {
       "title": "Alles bereit",
-      "cloudDescription": "Du nutzt Mutter Cloud — schnell, präzise, keine Datenspeicherung und 2.000 Wörter gratis pro Woche. Lieber alles auf dem Gerät? Wechsle in den Einstellungen zur lokalen Verarbeitung.",
+      "cloudDescription": "Du nutzt OpenWhispr Cloud — schnell, präzise, keine Datenspeicherung und 2.000 Wörter gratis pro Woche. Lieber alles auf dem Gerät? Wechsle in den Einstellungen zur lokalen Verarbeitung.",
       "localDescription": "Du bist mit lokaler Verarbeitung oder deinem eigenen Schlüssel eingerichtet. Passe die Audioverarbeitung jederzeit in den Einstellungen an.",
       "cleanupNote": "Die KI-Textbereinigung läuft mit sinnvollen Standardwerten. Du kannst sie jederzeit in den Einstellungen anpassen.",
       "openSettings": "Einstellungen öffnen",
@@ -927,7 +927,7 @@
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "Mutter Cloud nicht erreichbar",
+        "title": "OpenWhispr Cloud nicht erreichbar",
         "generic": "Die Netzwerkanfrage ist fehlgeschlagen. Prüfen Sie Ihre Verbindung.",
         "dnsBlocked": "DNS löst openwhispr.com nicht auf — ein Werbeblocker oder Filter blockiert es möglicherweise.",
         "refused": "Verbindung wurde abgelehnt — wahrscheinlich eine Firewall oder ein VPN.",
@@ -1058,7 +1058,7 @@
     },
     "cloudNudge": {
       "title": "Du bist angemeldet",
-      "description": "Das Diktieren läuft weiter über deine eigene Einrichtung. Du kannst jederzeit zu Mutter Cloud wechseln.",
+      "description": "Das Diktieren läuft weiter über deine eigene Einrichtung. Du kannst jederzeit zu OpenWhispr Cloud wechseln.",
       "action": "Einstellungen öffnen"
     }
   },
@@ -1295,7 +1295,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "Die KI-Bereinigung nutzt Mutter Cloud, aber Sie sind abgemeldet.",
+      "cleanupSignedOut": "Die KI-Bereinigung nutzt OpenWhispr Cloud, aber Sie sind abgemeldet.",
       "cleanupUnconfigured": "Die KI-Bereinigung ist aktiv, aber es ist kein Bereinigungsmodell eingerichtet.",
       "errorTitles": {
         "sessionExpired": "Sitzung abgelaufen",
@@ -1352,7 +1352,7 @@
         "description": "Ein Teil der Aufnahme konnte nicht transkribiert werden."
       },
       "errorDescriptions": {
-        "sessionExpired": "Deine Mutter-Cloud-Sitzung ist nicht verfügbar. Bitte melde dich erneut über die Einstellungen an.",
+        "sessionExpired": "Deine OpenWhispr-Cloud-Sitzung ist nicht verfügbar. Bitte melde dich erneut über die Einstellungen an.",
         "offline": "Du bist offline. Die Cloud-Transkription benötigt eine Internetverbindung.",
         "dailyLimitReached": "Du hast dein heutiges Transkriptionslimit erreicht. Versuch es morgen erneut oder upgrade deinen Plan.",
         "cloudLimitReachedSaved": "Ihre Aufnahme ist im Verlauf gespeichert. Upgraden Sie, um sie zu transkribieren.",
@@ -1754,7 +1754,7 @@
   },
   "apiKeysSection": {
     "title": "API-Schlüssel",
-    "description": "Erstellen Sie Schlüssel für den programmatischen Zugriff auf die Mutter-API.",
+    "description": "Erstellen Sie Schlüssel für den programmatischen Zugriff auf die OpenWhispr-API.",
     "empty": "Noch keine API-Schlüssel",
     "createButton": "API-Schlüssel erstellen",
     "create": {
@@ -2013,7 +2013,7 @@
       "none": "Keine",
       "outputLabel": "Ausgabe",
       "processing": "Verarbeitung...",
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "providerLabel": "Anbieter",
       "run": "Test ausführen",
       "customEndpoint": "Benutzerdefinierter Endpoint",
@@ -2875,7 +2875,7 @@
       "title": "Konto",
       "toasts": {
         "approachingLimit": {
-          "description": "Sie haben diese Woche {{used}} von {{limit}} Wörtern in Mutter Cloud genutzt. Upgraden Sie auf Pro für unbegrenzte Nutzung.",
+          "description": "Sie haben diese Woche {{used}} von {{limit}} Wörtern in OpenWhispr Cloud genutzt. Upgraden Sie auf Pro für unbegrenzte Nutzung.",
           "title": "Cloud-Wortlimit fast erreicht"
         }
       },
@@ -2891,7 +2891,7 @@
         "button": "Mein Konto löschen",
         "deleting": "Wird gelöscht...",
         "title": "Konto löschen?",
-        "description": "Dies löscht dauerhaft Ihr Mutter-Konto und Ihre persönlichen Daten. Arbeitsbereichsdaten und Daten anderer lokaler Benutzer bleiben auf diesem Gerät erhalten.",
+        "description": "Dies löscht dauerhaft Ihr OpenWhispr-Konto und Ihre persönlichen Daten. Arbeitsbereichsdaten und Daten anderer lokaler Benutzer bleiben auf diesem Gerät erhalten.",
         "confirmText": "Konto löschen",
         "eraseDeviceLabel": "Auch alle Daten von diesem Gerät löschen",
         "eraseDeviceDescription": "Löscht Notizen und Arbeitsbereichscaches aller lokalen Benutzer, heruntergeladene Modelle, Einstellungen, Kalenderverbindungen, Anmeldedaten und Aufnahmen.",
@@ -2957,7 +2957,7 @@
       "enableTextCleanup": "Textbereinigung aktivieren",
       "enableTextCleanupDescription": "KI entfernt Füllwörter, korrigiert Grammatik und Zeichensetzung",
       "modes": {
-        "openwhispr": "Mutter Cloud",
+        "openwhispr": "OpenWhispr Cloud",
         "providers": "Eigenen Schlüssel nutzen",
         "local": "Lokal",
         "selfHosted": "Selbst gehostet",
@@ -2968,13 +2968,13 @@
         "selfHostedDesc": "Eigener Server in Ihrem Netzwerk.",
         "enterpriseDesc": "Nutzen Sie das Cloud-Konto Ihrer Organisation (AWS, Azure, GCP)."
       },
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "Zuverlässige Ergebnisse. Keine Einrichtung nötig.",
       "title": "KI-Textverbesserung",
       "toasts": {
         "switchedCloud": {
-          "description": "Textverbesserung verwendet jetzt den Mutter-Cloud-Dienst.",
-          "title": "Zu Mutter Cloud gewechselt"
+          "description": "Textverbesserung verwendet jetzt den OpenWhispr-Cloud-Dienst.",
+          "title": "Zu OpenWhispr Cloud gewechselt"
         },
         "switchedCustom": {
           "description": "Konfigurieren Sie Ihren eigenen Anbieter und API-Schlüssel.",
@@ -3350,7 +3350,7 @@
         "newChatLabel": "Neuen Chat starten",
         "newChatDescription": "Öffnet vor dem Einfügen eine neue Unterhaltung in unterstützten Apps (Claude Desktop, ChatGPT Desktop)",
         "saveCapturesLabel": "Aufnahmen für KI-Agenten speichern",
-        "saveCapturesDescription": "Bewahrt markierte und unbearbeitete Screenshots in voller Auflösung lokal auf, damit Agenten sie über die Mutter-CLI-Bridge prüfen und vergrößern können",
+        "saveCapturesDescription": "Bewahrt markierte und unbearbeitete Screenshots in voller Auflösung lokal auf, damit Agenten sie über die OpenWhispr-CLI-Bridge prüfen und vergrößern können",
         "retentionLabel": "Gespeicherte Aufnahmen aufbewahren:",
         "retention7Days": "7 Tage",
         "retention30Days": "30 Tage",
@@ -3405,7 +3405,7 @@
       "usageAnalytics": "Nutzungsanalysen",
       "usageAnalyticsDescription": "Helfen Sie uns, Mutter zu verbessern, indem Sie anonyme Leistungsdaten teilen. Wir senden niemals Transkriptionsinhalte – nur Timing- und Fehlerdaten.",
       "modelListUpdates": "Aktualisierungen der Modellliste",
-      "modelListUpdatesDescription": "Prüft alle 15 Minuten die öffentliche Modellliste von Mutter auf GitHub auf neue und eingestellte Modelle. Änderungen werden nach einem Neustart vollständig wirksam.",
+      "modelListUpdatesDescription": "Prüft alle 15 Minuten die öffentliche Modellliste von OpenWhispr auf GitHub auf neue und eingestellte Modelle. Änderungen werden nach einem Neustart vollständig wirksam.",
       "audioRetention": "Audio-Aufbewahrung",
       "audioRetentionDescription": "Diktat-Audio lokal für erneute Transkription und Download speichern. Audiodateien auf diesem Gerät werden nach Ablauf der Aufbewahrungsfrist automatisch gelöscht, unabhängig davon, welches Konto sie aufgenommen hat. Meeting-Audio wird niemals gespeichert.",
       "audioRetentionDisabled": "Deaktiviert",
@@ -3465,7 +3465,7 @@
       "customSetupDescription": "Verwenden Sie Ihren eigenen Anbieter und API-Schlüssel.",
       "description": "Wählen Sie, wie Mutter Ihre Stimme transkribiert",
       "modes": {
-        "openwhispr": "Mutter Cloud",
+        "openwhispr": "OpenWhispr Cloud",
         "providers": "Cloud-Anbieter",
         "local": "Lokal",
         "selfHosted": "Selbst gehostet",
@@ -3476,13 +3476,13 @@
         "enterprise": "Unternehmens-Cloud",
         "enterpriseDesc": "Audio wird an die eigene Cloud Ihrer Organisation gesendet."
       },
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "Zuverlässige Ergebnisse. Keine Einrichtung nötig.",
       "title": "Sprache-zu-Text",
       "toasts": {
         "switchedCloud": {
-          "description": "Transkription verwendet jetzt den Mutter-Cloud-Dienst.",
-          "title": "Zu Mutter Cloud gewechselt"
+          "description": "Transkription verwendet jetzt den OpenWhispr-Cloud-Dienst.",
+          "title": "Zu OpenWhispr Cloud gewechselt"
         },
         "switchedCustom": {
           "description": "Konfigurieren Sie Ihren eigenen Anbieter und API-Schlüssel.",
@@ -3569,7 +3569,7 @@
         }
       },
       "meetingEnterpriseOnly": "Ihre Organisation erlaubt nur Unternehmens-Cloud-Transkription, die Besprechungsaufnahmen noch nicht abdeckt.",
-      "meetingCloudSignedOut": "Notizaufnahmen mit Mutter Cloud können nicht starten, solange Sie abgemeldet sind. Wählen Sie oben eine andere Engine."
+      "meetingCloudSignedOut": "Notizaufnahmen mit OpenWhispr Cloud können nicht starten, solange Sie abgemeldet sind. Wählen Sie oben eine andere Engine."
     },
     "intelligence": {
       "gpuDevice": {
@@ -3897,7 +3897,7 @@
         "planLine": {
           "seatPrice": "{{price}} pro Platz und Monat",
           "customPricing": "Individuelle Preise",
-          "invoicedByOpenWhispr": "Abgerechnet durch Mutter",
+          "invoicedByOpenWhispr": "Abgerechnet durch OpenWhispr",
           "paidBy": "Bezahlt von {{workspace}}",
           "personalApplies": "Dein persönlicher Plan gilt"
         },
@@ -3974,7 +3974,7 @@
           "yourRole": "Deine Rolle",
           "yourSeat": "Dein Platz",
           "managedBy": "Verwaltet von",
-          "invoicedByOpenWhispr": "Abgerechnet durch Mutter",
+          "invoicedByOpenWhispr": "Abgerechnet durch OpenWhispr",
           "paidSeat": "Bezahlter Platz",
           "noPaidSeat": "Kein bezahlter Platz"
         }
@@ -4437,7 +4437,7 @@
         "desktop_words": "Desktop-Wörter",
         "mobile_words": "Mobil-Wörter"
       },
-      "shareText": "Sehen Sie, welchen Rang ich bei Mutter habe.",
+      "shareText": "Sehen Sie, welchen Rang ich bei OpenWhispr habe.",
       "shareTitle": "Bestenliste teilen",
       "shareDescription": "Kopiere oder lade diese Karte herunter oder kopiere sie, bevor du einen Beitrag öffnest.",
       "copyImage": "Bild kopieren",
@@ -5298,7 +5298,7 @@
       "newFolder": "Neuer Ordner",
       "folderName": "Ordnername",
       "create": "Erstellen",
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "custom": "Benutzerdefiniert",
       "selectFolder": "Ordner auswählen",
       "transcriptionFailed": "Transkription fehlgeschlagen",
@@ -5308,17 +5308,17 @@
       "noProviderDescription": "Fügen Sie einen API-Schlüssel hinzu oder laden Sie ein lokales Modell herunter, um mit der Transkription zu beginnen.",
       "noProviderAction": "Transkriptionseinstellungen öffnen",
       "fileTooLarge": "Diese Datei überschreitet das Limit von 500 MB.",
-      "paidPlanRequired": "Cloud-Transkription für Dateien über 25 MB erfordert einen kostenpflichtigen Plan. Große Dateien werden mit Mutter Cloud für zuverlässige, hochwertige Ergebnisse verarbeitet.",
+      "paidPlanRequired": "Cloud-Transkription für Dateien über 25 MB erfordert einen kostenpflichtigen Plan. Große Dateien werden mit OpenWhispr Cloud für zuverlässige, hochwertige Ergebnisse verarbeitet.",
       "largeFileNote": "Große Dateien werden aufgeteilt und parallel transkribiert.",
       "chunkProgress": "Transkribiere Teil {{completed}} von {{total}}...",
       "byokTooLarge": "API-Schlüssel von Drittanbietern unterstützen nur Dateien bis {{size}} MB.",
-      "byokTooLargeDetail": "Für Dateien über {{size}} MB übernimmt Mutter Cloud das Aufteilen, die parallele Verarbeitung und das Zusammenführen — so erhältst du zuverlässige Ergebnisse ohne die Einschränkungen von Drittanbietern.",
-      "byokTooLargeNeedsAccount": "Erstelle ein Konto und wechsle zu einem kostenpflichtigen Plan, um größere Dateien mit Mutter Cloud zu transkribieren.",
-      "byokTooLargeNeedsUpgrade": "Wechsle zu einem kostenpflichtigen Plan, um größere Dateien mit Mutter Cloud zu transkribieren.",
-      "switchToCloudForLargeFiles": "Wechsle zu Mutter Cloud, um diese Datei zu transkribieren.",
+      "byokTooLargeDetail": "Für Dateien über {{size}} MB übernimmt OpenWhispr Cloud das Aufteilen, die parallele Verarbeitung und das Zusammenführen — so erhältst du zuverlässige Ergebnisse ohne die Einschränkungen von Drittanbietern.",
+      "byokTooLargeNeedsAccount": "Erstelle ein Konto und wechsle zu einem kostenpflichtigen Plan, um größere Dateien mit OpenWhispr Cloud zu transkribieren.",
+      "byokTooLargeNeedsUpgrade": "Wechsle zu einem kostenpflichtigen Plan, um größere Dateien mit OpenWhispr Cloud zu transkribieren.",
+      "switchToCloudForLargeFiles": "Wechsle zu OpenWhispr Cloud, um diese Datei zu transkribieren.",
       "createAccount": "Konto erstellen",
       "upgrade": "Upgraden",
-      "switchToCloud": "Mutter Cloud",
+      "switchToCloud": "OpenWhispr Cloud",
       "orDivider": "oder",
       "urlPlaceholder": "YouTube- oder Audio-URL einfügen",
       "urlDownloading": "Audio wird heruntergeladen...",
@@ -5370,7 +5370,7 @@
         "dictation": "Bereits installiert und für das Diktat im Einsatz. Dieses Modell wird für Ihre Notizaufnahmen verwendet.",
         "local": "Bereits installiert. Dieses Modell wird für Ihre Notizaufnahmen verwendet.",
         "cloud": "Cloud für diese Aufnahme verwenden",
-        "cloudDisclosure": "Das Audio dieser Aufnahme wird zur Transkription an Mutter gesendet.",
+        "cloudDisclosure": "Das Audio dieser Aufnahme wird zur Transkription an OpenWhispr gesendet.",
         "download": "Lokales Modell herunterladen",
         "choose": "Transkription auswählen"
       },
@@ -6650,7 +6650,7 @@
           "auto-model-missing": "Automatisch erkennen braucht ein Sprachmodell, das die Sprache selbst erkennt, und die Modelle auf diesem Computer können das nicht. Wähle eine Sprache oder lade eins in den Einstellungen herunter.",
           "language-unsupported": "Anrufe sind in dieser Sprache noch nicht verfügbar.",
           "brain-not-downloaded": "Das Modell des Sprachassistenten ist noch nicht heruntergeladen.",
-          "brain-sign-in-required": "Melde dich an, um Anrufe mit Mutter Cloud zu beantworten, oder wähle ein anderes Modell.",
+          "brain-sign-in-required": "Melde dich an, um Anrufe mit OpenWhispr Cloud zu beantworten, oder wähle ein anderes Modell.",
           "brain-key-missing": "Füge einen API-Schlüssel für das Modell des Sprachassistenten hinzu.",
           "meeting-recording": "Ein Meeting wird aufgenommen. Anrufe können starten, sobald es endet.",
           "mic-busy": "Das Diktat verwendet das Mikrofon.",
@@ -6818,13 +6818,13 @@
     },
     "mcp": {
       "description": "Chatte, suche und arbeite mit deinen Notizen in Claude, ChatGPT und Cursor.",
-      "step1": "Füge Mutter MCP in deinem KI-Tool mit der öffentlichen URL hinzu",
+      "step1": "Füge OpenWhispr MCP in deinem KI-Tool mit der öffentlichen URL hinzu",
       "proRequired": "Upgrade auf einen kostenpflichtigen Plan, um Mutter mit Claude, ChatGPT und Cursor zu verbinden.",
       "worksWith": "Funktioniert mit",
       "copyUrl": "MCP-URL kopieren",
       "copied": "Kopiert",
       "oauthTitle": "Mit OAuth anmelden",
-      "oauthDescription": "Füge die Server-URL in einem Client mit OAuth-Unterstützung hinzu. Melde dich dann bei Mutter an und erlaube den Zugriff. Kein API-Schlüssel nötig.",
+      "oauthDescription": "Füge die Server-URL in einem Client mit OAuth-Unterstützung hinzu. Melde dich dann bei OpenWhispr an und erlaube den Zugriff. Kein API-Schlüssel nötig.",
       "apiKeyTitle": "API-Schlüssel verwenden",
       "apiKeyDescription": "Erstelle für Clients, die Anfrage-Header akzeptieren, einen persönlichen API-Schlüssel mit den benötigten Berechtigungen und verwende den folgenden Header."
     },
@@ -6855,8 +6855,8 @@
           "cli": "CLI-Skill",
           "api": "API-Skill"
         },
-        "cliDescription": "Installiere den Mutter-CLI-Skill, damit dein Coding-Agent deine Notizen lokal oder in der Cloud lesen und verwalten kann.",
-        "apiDescription": "Installiere den Mutter-API-Skill für Agents, die die HTTP-REST-API oder den Remote-MCP-Server direkt aufrufen.",
+        "cliDescription": "Installiere den OpenWhispr-CLI-Skill, damit dein Coding-Agent deine Notizen lokal oder in der Cloud lesen und verwalten kann.",
+        "apiDescription": "Installiere den OpenWhispr-API-Skill für Agents, die die HTTP-REST-API oder den Remote-MCP-Server direkt aufrufen.",
         "status": {
           "installed": "Installiert",
           "updateAvailable": "Update verfügbar",
@@ -6974,9 +6974,9 @@
           "connection_changed": "Die GitHub-Verbindung hat sich vor dem Posten geändert, daher wurde nichts gepostet.",
           "credential_save_failed": "Die GitHub-Anmeldung konnte auf diesem Computer nicht gespeichert werden. Es wurde nichts gepostet. Versuche es erneut.",
           "generic": "Etwas ist schiefgelaufen. Es wurde nichts auf GitHub gepostet.",
-          "not_installed": "Die Mutter GitHub App ist in diesem Repository nicht installiert. Füge sie in den Einstellungen hinzu. Es wurde nichts gepostet.",
-          "repo_unlisted": "Es konnte nicht bestätigt werden, dass die Mutter GitHub App in diesem Repository installiert ist. Prüfe den Namen des Repositorys. Es wurde nichts gepostet.",
-          "no_repositories": "Für die Mutter GitHub App sind noch keine Repositorys ausgewählt. Wähle sie in den Einstellungen aus. Es wurde nichts gepostet.",
+          "not_installed": "Die OpenWhispr GitHub App ist in diesem Repository nicht installiert. Füge sie in den Einstellungen hinzu. Es wurde nichts gepostet.",
+          "repo_unlisted": "Es konnte nicht bestätigt werden, dass die OpenWhispr GitHub App in diesem Repository installiert ist. Prüfe den Namen des Repositorys. Es wurde nichts gepostet.",
+          "no_repositories": "Für die OpenWhispr GitHub App sind noch keine Repositorys ausgewählt. Wähle sie in den Einstellungen aus. Es wurde nichts gepostet.",
           "forbidden": "Du hast in diesem Repository keine Berechtigung dafür. Es wurde nichts gepostet.",
           "not_found": "Das Issue oder der Pull Request wurde nicht gefunden. Es wurde nichts gepostet.",
           "issues_disabled": "Issues sind in diesem Repository deaktiviert. Es wurde nichts gepostet.",
@@ -7197,7 +7197,7 @@
         "token_exchange_failed": "Slack hat die Verbindung nicht abgeschlossen. Versuche es erneut.",
         "not_configured": "Slack ist in dieser Version nicht verfügbar.",
         "connection_changed": "Dein Konto oder die Slack-Verbindung hat sich während der Verbindung geändert. Versuche es erneut.",
-        "signed_out": "Melde dich bei Mutter an, um Slack zu verbinden.",
+        "signed_out": "Melde dich bei OpenWhispr an, um Slack zu verbinden.",
         "policy_blocked": "Konnektoren wurden von deiner Organisation deaktiviert.",
         "policy_unavailable": "Die Einstellungen deiner Organisation konnten nicht geprüft werden. Versuche es erneut."
       },
@@ -7229,7 +7229,7 @@
         "token_exchange_failed": "GitHub hat die Verbindung nicht abgeschlossen. Versuche es erneut.",
         "not_configured": "GitHub ist in dieser Version nicht verfügbar.",
         "connection_changed": "Dein Konto oder die GitHub-Verbindung hat sich während der Verbindung geändert. Versuche es erneut.",
-        "signed_out": "Melde dich bei Mutter an, um GitHub zu verbinden.",
+        "signed_out": "Melde dich bei OpenWhispr an, um GitHub zu verbinden.",
         "policy_blocked": "Konnektoren wurden von deiner Organisation deaktiviert.",
         "policy_unavailable": "Die Einstellungen deiner Organisation konnten nicht geprüft werden. Versuche es erneut.",
         "code_expired": "Der Code ist abgelaufen. Versuche es erneut.",
@@ -7269,7 +7269,7 @@
         "token_exchange_failed": "Google hat die Verbindung nicht abgeschlossen. Versuche es erneut.",
         "not_configured": "Gmail ist in dieser Version nicht verfügbar.",
         "connection_changed": "Dein Konto oder die Gmail-Verbindung hat sich während der Verbindung geändert. Versuche es erneut.",
-        "signed_out": "Melde dich bei Mutter an, um Gmail zu verbinden.",
+        "signed_out": "Melde dich bei OpenWhispr an, um Gmail zu verbinden.",
         "policy_blocked": "Konnektoren wurden von deiner Organisation deaktiviert.",
         "policy_unavailable": "Die Einstellungen deiner Organisation konnten nicht geprüft werden. Versuche es erneut.",
         "permission_not_granted": "Gmail wurde nicht verbunden, da die Berechtigung zum Senden von E-Mails nicht erteilt wurde. Verbinde erneut und lass diese Berechtigung aktiviert.",
@@ -7302,7 +7302,7 @@
         "token_exchange_failed": "Linear hat die Verbindung nicht abgeschlossen. Versuche es erneut.",
         "not_configured": "Linear ist in dieser Version nicht verfügbar.",
         "connection_changed": "Dein Konto oder die Linear-Verbindung hat sich während der Verbindung geändert. Versuche es erneut.",
-        "signed_out": "Melde dich bei Mutter an, um Linear zu verbinden.",
+        "signed_out": "Melde dich bei OpenWhispr an, um Linear zu verbinden.",
         "policy_blocked": "Konnektoren wurden von deiner Organisation deaktiviert.",
         "policy_unavailable": "Die Einstellungen deiner Organisation konnten nicht geprüft werden. Versuche es erneut.",
         "permission_not_granted": "Linear wurde nicht verbunden, da nicht alle Berechtigungen erteilt wurden. Verbinde erneut und erlaube alle."
@@ -7399,8 +7399,8 @@
           "connection_changed": "Die GitHub-Verbindung hat sich geändert.",
           "credential_save_failed": "GitHub-Anmeldung konnte auf diesem Computer nicht gespeichert werden.",
           "generic": "Das hat auf GitHub nicht funktioniert.",
-          "not_installed": "Die Mutter GitHub App ist dort nicht installiert.",
-          "repo_unlisted": "Es konnte nicht bestätigt werden, dass die Mutter GitHub App dort installiert ist.",
+          "not_installed": "Die OpenWhispr GitHub App ist dort nicht installiert.",
+          "repo_unlisted": "Es konnte nicht bestätigt werden, dass die OpenWhispr GitHub App dort installiert ist.",
           "no_repositories": "Noch keine GitHub-Repositorys ausgewählt.",
           "forbidden": "Keine Berechtigung in diesem Repository.",
           "not_found": "Issue oder Pull Request nicht gefunden.",
@@ -7505,7 +7505,7 @@
         "token_exchange_failed": "Salesforce hat die Verbindung nicht abgeschlossen. Versuche es erneut.",
         "not_configured": "Salesforce ist in dieser Version nicht verfügbar.",
         "connection_changed": "Dein Konto oder die Salesforce-Verbindung hat sich während der Verbindung geändert. Versuche es erneut.",
-        "signed_out": "Melde dich bei Mutter an, um Salesforce zu verbinden.",
+        "signed_out": "Melde dich bei OpenWhispr an, um Salesforce zu verbinden.",
         "policy_blocked": "Konnektoren wurden von deiner Organisation deaktiviert.",
         "policy_unavailable": "Die Einstellungen deiner Organisation konnten nicht geprüft werden. Versuche es erneut.",
         "permission_not_granted": "Salesforce wurde nicht verbunden, da nicht alle Berechtigungen erteilt wurden. Verbinde erneut und erlaube alle.",
@@ -7525,7 +7525,7 @@
         "sourceNote": "Aus der Notiz „{{title}}“.",
         "sourceNoteUntitled": "Aus einer Notiz ohne Titel."
       },
-      "provenance": "Quelle: Mutter — {{title}}{{date}}",
+      "provenance": "Quelle: OpenWhispr — {{title}}{{date}}",
       "briefing": {
         "untitledRecord": "Ausgewählter Salesforce-Datensatz",
         "retrieved": "Abgerufen: {{time}}",
@@ -8376,13 +8376,13 @@
     "review": "Dein Link ist zur Prüfung gespeichert."
   },
   "wrapped": {
-    "dialogTitle": "2026 Mutter Wrapped",
+    "dialogTitle": "2026 OpenWhispr Wrapped",
     "dialogDescription": "Dein Mutter Jahresrückblick.",
-    "headerLabel": "Mutter Wrapped",
+    "headerLabel": "OpenWhispr Wrapped",
     "drumroll": "Trommelwirbel bitte...",
     "banner": {
       "badge": "2026 Wrapped",
-      "title": "Dein 2026 Mutter Wrapped ist da",
+      "title": "Dein 2026 OpenWhispr Wrapped ist da",
       "cta": "2026 auspacken"
     },
     "actions": {
@@ -8448,7 +8448,7 @@
         "sub": "Von deiner Stimme, deinen Transkripten oder Meetings wurde 2026 nichts verkauft, geteilt oder für KI-Training genutzt."
       },
       "summary": {
-        "eyebrow": "Mein 2026 Mutter Wrapped",
+        "eyebrow": "Mein 2026 OpenWhispr Wrapped",
         "question": "Hier gibt es nichts\nzu sehen. Wirklich.",
         "sub": "Privates Diktieren & Meeting-Notizen, die allein dir gehören."
       },
@@ -8510,7 +8510,7 @@
     "modelFootnote": "Läuft über dein Diktatbereinigungs-Modell, auch wenn automatische Bereinigung aus ist.",
     "openModelSettings": "Modelleinstellungen",
     "cleanupOffModelNotice": "Automatische Diktatbereinigung ist aus, dieses Modell wird aber weiterhin für deine Umformulierungen verwendet.",
-    "cleanupOnlyModelsNotice": "Modelle, die nur für die Diktatbereinigung gemacht sind, etwa Mutter Text Edit, können keine Umformulierungen ausführen.",
+    "cleanupOnlyModelsNotice": "Modelle, die nur für die Diktatbereinigung gemacht sind, etwa OpenWhispr Text Edit, können keine Umformulierungen ausführen.",
     "editor": {
       "createTitle": "Neue Umformulierung",
       "editTitle": "Umformulierung bearbeiten",
@@ -8677,29 +8677,29 @@
       "managedErrorTitle": "KI-Route der Organisation nicht verfügbar",
       "managedErrorBody": "Das verwaltete KI-Modell deiner Organisation konnte nicht geladen werden. Prüfe die Sprachmodell-Einstellungen oder wende dich an deinen Administrator.",
       "needsVisionTitle": "Benötigt ein bildfähiges Modell",
-      "needsVisionBody": "Bildschirmkontext erfordert ein Modell mit Bilderkennung. Wechsle zu Mutter Cloud oder richte in den Sprachmodell-Einstellungen einen bildfähigen Anbieter ein.",
+      "needsVisionBody": "Bildschirmkontext erfordert ein Modell mit Bilderkennung. Wechsle zu OpenWhispr Cloud oder richte in den Sprachmodell-Einstellungen einen bildfähigen Anbieter ein.",
       "needsVisionBodyNoCloud": "Bildschirmkontext erfordert einen bildfähigen Anbieter. Richte ihn in den Sprachmodell-Einstellungen ein.",
       "missingCleanupModelTitle": "Bereinigungsmodell herunterladen",
-      "missingCleanupModelBody": "Lade das empfohlene lokale Bereinigungsmodell für deinen Computer herunter oder wechsle zu Mutter Cloud.",
+      "missingCleanupModelBody": "Lade das empfohlene lokale Bereinigungsmodell für deinen Computer herunter oder wechsle zu OpenWhispr Cloud.",
       "missingAssistantModelTitle": "Assistenten-Modell herunterladen",
-      "missingAssistantModelBody": "Diese Funktion benötigt ein allgemeines Sprachmodell. Lade das empfohlene lokale Modell für deinen Computer herunter oder wechsle zu Mutter Cloud.",
+      "missingAssistantModelBody": "Diese Funktion benötigt ein allgemeines Sprachmodell. Lade das empfohlene lokale Modell für deinen Computer herunter oder wechsle zu OpenWhispr Cloud.",
       "cleanupOnlyTitle": "Allgemeines Sprachmodell erforderlich",
-      "cleanupOnlyBody": "Dein aktuelles lokales Modell übernimmt nur die Diktat-Bereinigung. Lade das empfohlene allgemeine Modell herunter oder wechsle zu Mutter Cloud.",
+      "cleanupOnlyBody": "Dein aktuelles lokales Modell übernimmt nur die Diktat-Bereinigung. Lade das empfohlene allgemeine Modell herunter oder wechsle zu OpenWhispr Cloud.",
       "activateDownloaded": "{{model}} verwenden",
       "downloadRecommended": "{{model}} herunterladen ({{size}})",
       "downloadingModel": "{{model}} wird heruntergeladen…",
-      "useCloud": "Mutter Cloud nutzen",
+      "useCloud": "OpenWhispr Cloud nutzen",
       "openModelSettings": "Sprachmodell-Einstellungen öffnen",
       "modelReadyToast": "Modell bereit und aktiviert",
-      "switchedToCloudToast": "KI-Verarbeitung auf Mutter Cloud umgestellt",
+      "switchedToCloudToast": "KI-Verarbeitung auf OpenWhispr Cloud umgestellt",
       "machineTooSmallTitle": "Lokales Modell auf diesem Computer nicht verfügbar",
-      "machineTooSmallBody": "{{model}} benötigt mehr Arbeitsspeicher als verfügbar. Nutze stattdessen Mutter Cloud oder einen API-Schlüssel.",
+      "machineTooSmallBody": "{{model}} benötigt mehr Arbeitsspeicher als verfügbar. Nutze stattdessen OpenWhispr Cloud oder einen API-Schlüssel.",
       "machineTooSmallBodyNoCloud": "{{model}} benötigt mehr Arbeitsspeicher als verfügbar. Wähle in den Sprachmodell-Einstellungen ein anderes Modell.",
       "machineTooSlowTitle": "Lokales Modell ist auf diesem Computer zu langsam",
-      "machineTooSlowBody": "{{model}} ist für diesen Computer zu anspruchsvoll. Nutze stattdessen Mutter Cloud oder einen API-Schlüssel.",
+      "machineTooSlowBody": "{{model}} ist für diesen Computer zu anspruchsvoll. Nutze stattdessen OpenWhispr Cloud oder einen API-Schlüssel.",
       "machineTooSlowBodyNoCloud": "{{model}} ist für diesen Computer zu anspruchsvoll. Wähle in den Sprachmodell-Einstellungen ein anderes Modell.",
-      "signInTitle": "Für Mutter Cloud anmelden",
-      "signInBody": "Deine KI-Einstellungen nutzen Mutter Cloud. Melde dich an oder wähle ein lokales Modell bzw. einen API-Schlüssel.",
+      "signInTitle": "Für OpenWhispr Cloud anmelden",
+      "signInBody": "Deine KI-Einstellungen nutzen OpenWhispr Cloud. Melde dich an oder wähle ein lokales Modell bzw. einen API-Schlüssel.",
       "signInAction": "Profil-Einstellungen öffnen",
       "configureModelTitle": "KI-Modell konfigurieren",
       "configureModelBody": "Wähle in den Sprachmodell-Einstellungen ein Cloud-, API- oder lokales Modell aus.",

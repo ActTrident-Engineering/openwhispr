@@ -587,7 +587,7 @@
           "description": "ワークスペースのポリシーでは、文字起こしと AI の完全なセットアップが許可されていません。管理者にお問い合わせください。"
         },
         "cloud": {
-          "title": "Mutter Cloud",
+          "title": "OpenWhispr Cloud",
           "description": "最速かつ最も正確な音声文字起こし。",
           "continue": "無料で続ける",
           "signIn": "無料でサインイン",
@@ -624,7 +624,7 @@
             "device": "音声は100%このPC内で処理され外部に出ません",
             "offline": "セットアップ後はどこでもオフラインで動作",
             "free": "業界最高水準のローカルモデルが完全無料",
-            "flagshipModels": "Mutter Ribbon 1、Cohere Transcribe 2 など多数"
+            "flagshipModels": "OpenWhispr Ribbon 1、Cohere Transcribe 2 など多数"
           },
           "tradeoffs": {
             "space": "最低{{minimumSpace}} GBの空き容量が必要",
@@ -755,7 +755,7 @@
           "downloading": "ダウンロード中",
           "proceed": "次へ進む",
           "noSpace": "空き容量が不足しています",
-          "useCloud": "代わりに Mutter Cloud を使う"
+          "useCloud": "代わりに OpenWhispr Cloud を使う"
         },
         "retry": "再試行",
         "retryRow": "{{row}}を再試行",
@@ -827,7 +827,7 @@
       "textareaPlaceholder": "ここをクリックしてショートカットでディクテーション..."
     },
     "connectivity": {
-      "title": "このネットワークから Mutter Cloud に接続できません",
+      "title": "このネットワークから OpenWhispr Cloud に接続できません",
       "body": "{{cause}} ローカルエンジンに切り替えるか、続行して後でもう一度お試しください。",
       "useLocal": "ローカルエンジンを使う",
       "continue": "そのまま続行"
@@ -877,7 +877,7 @@
     },
     "finish": {
       "title": "準備完了",
-      "cloudDescription": "Mutter Cloud をご利用中です — 高速・高精度、データ保持なし、毎週 2,000 ワード無料。すべてを端末内で処理したい場合は、設定からローカル処理に切り替えられます。",
+      "cloudDescription": "OpenWhispr Cloud をご利用中です — 高速・高精度、データ保持なし、毎週 2,000 ワード無料。すべてを端末内で処理したい場合は、設定からローカル処理に切り替えられます。",
       "localDescription": "ローカル処理またはご自身の API キーで設定済みです。音声の処理方法はいつでも設定から変更できます。",
       "cleanupNote": "AI によるテキスト整形は適切な初期設定で動作します。設定からいつでも調整できます。",
       "openSettings": "設定を開く",
@@ -927,7 +927,7 @@
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "Mutter Cloud に接続できません",
+        "title": "OpenWhispr Cloud に接続できません",
         "generic": "ネットワーク要求に失敗しました。接続を確認してください。",
         "dnsBlocked": "DNS が the server を解決できません — 広告ブロッカーやフィルターに遮断されている可能性があります。",
         "refused": "接続が拒否されました — ファイアウォールまたは VPN の可能性があります。",
@@ -1058,7 +1058,7 @@
     },
     "cloudNudge": {
       "title": "サインインしました",
-      "description": "音声入力は引き続きご自身の設定で動作します。いつでも Mutter Cloud に切り替えられます。",
+      "description": "音声入力は引き続きご自身の設定で動作します。いつでも OpenWhispr Cloud に切り替えられます。",
       "action": "設定を開く"
     }
   },
@@ -1295,7 +1295,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "AIクリーンアップはMutter Cloudを使用しますが、サインインしていません。",
+      "cleanupSignedOut": "AIクリーンアップはOpenWhispr Cloudを使用しますが、サインインしていません。",
       "cleanupUnconfigured": "AIクリーンアップはオンですが、クリーンアップモデルが設定されていません。",
       "errorTitles": {
         "sessionExpired": "セッション期限切れ",
@@ -1352,7 +1352,7 @@
         "description": "録音の一部を文字起こしできませんでした。"
       },
       "errorDescriptions": {
-        "sessionExpired": "Mutter Cloud のセッションが利用できません。「設定」から再度サインインしてください。",
+        "sessionExpired": "OpenWhispr Cloud のセッションが利用できません。「設定」から再度サインインしてください。",
         "offline": "オフラインです。クラウド文字起こしにはインターネット接続が必要です。",
         "dailyLimitReached": "本日の文字起こし上限に達しました。明日もう一度お試しいただくか、プランをアップグレードしてください。",
         "cloudLimitReachedSaved": "録音は履歴に保存されています。文字起こしするにはアップグレードしてください。",
@@ -1919,7 +1919,7 @@
       "none": "なし",
       "outputLabel": "出力",
       "processing": "処理中...",
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "providerLabel": "プロバイダー",
       "run": "テスト実行",
       "customEndpoint": "カスタムエンドポイント",
@@ -2103,7 +2103,7 @@
       "title": "アカウント",
       "toasts": {
         "approachingLimit": {
-          "description": "今週、Mutter Cloud で {{limit}} ワード中 {{used}} ワードを使用しました。Pro にアップグレードして無制限にご利用ください。",
+          "description": "今週、OpenWhispr Cloud で {{limit}} ワード中 {{used}} ワードを使用しました。Pro にアップグレードして無制限にご利用ください。",
           "title": "クラウドのワード上限に近づいています"
         }
       },
@@ -2119,7 +2119,7 @@
         "button": "アカウントを削除",
         "deleting": "削除中...",
         "title": "アカウントを削除しますか？",
-        "description": "Mutter アカウントと個人データを完全に削除します。ワークスペース所有のコンテンツと他のローカルユーザーのデータはこのデバイスに残ります。",
+        "description": "OpenWhispr アカウントと個人データを完全に削除します。ワークスペース所有のコンテンツと他のローカルユーザーのデータはこのデバイスに残ります。",
         "confirmText": "アカウントを削除",
         "eraseDeviceLabel": "このデバイス上のすべてのデータも消去する",
         "eraseDeviceDescription": "すべてのローカルユーザーのノートとワークスペースキャッシュ、ダウンロード済みモデル、設定、カレンダー接続、認証情報、録音を削除します。",
@@ -2185,7 +2185,7 @@
       "enableTextCleanup": "テキスト補正を有効にする",
       "enableTextCleanupDescription": "AI がフィラーワードを除去し、文法と句読点を整える",
       "modes": {
-        "openwhispr": "Mutter Cloud",
+        "openwhispr": "OpenWhispr Cloud",
         "providers": "自前のキー",
         "local": "ローカル",
         "selfHosted": "セルフホスト",
@@ -2196,13 +2196,13 @@
         "enterprise": "エンタープライズ",
         "enterpriseDesc": "組織のクラウドアカウントを使用 (AWS, Azure, GCP)。"
       },
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "信頼できる精度。設定不要。",
       "title": "AI テキスト補正",
       "toasts": {
         "switchedCloud": {
-          "description": "テキスト補正に Mutter のクラウドサービスを使用します。",
-          "title": "Mutter Cloud に切り替えました"
+          "description": "テキスト補正に OpenWhispr のクラウドサービスを使用します。",
+          "title": "OpenWhispr Cloud に切り替えました"
         },
         "switchedCustom": {
           "description": "独自のプロバイダーと API キーを設定してください。",
@@ -2578,7 +2578,7 @@
         "newChatLabel": "新しいチャットを開始",
         "newChatDescription": "対応アプリ（Claude Desktop、ChatGPT Desktop）で貼り付ける前に新しい会話を開きます",
         "saveCapturesLabel": "AIエージェント用にキャプチャを保存",
-        "saveCapturesDescription": "注釈付きと元のスクリーンショットをフル解像度でローカルに保存し、エージェントが Mutter CLI ブリッジ経由で確認・拡大できるようにします",
+        "saveCapturesDescription": "注釈付きと元のスクリーンショットをフル解像度でローカルに保存し、エージェントが OpenWhispr CLI ブリッジ経由で確認・拡大できるようにします",
         "retentionLabel": "保存したキャプチャの保持期間:",
         "retention7Days": "7 日間",
         "retention30Days": "30 日間",
@@ -2633,7 +2633,7 @@
       "usageAnalytics": "使用状況の分析",
       "usageAnalyticsDescription": "匿名のパフォーマンスデータを共有して Mutter の改善にご協力ください。文字起こしの内容は送信されません。タイミングとエラーデータのみです。",
       "modelListUpdates": "モデル一覧の更新",
-      "modelListUpdatesDescription": "15分ごとにGitHub上のMutter公開モデル一覧を確認し、新しいモデルと提供終了したモデルを反映します。変更は再起動後に完全に反映されます。",
+      "modelListUpdatesDescription": "15分ごとにGitHub上のOpenWhispr公開モデル一覧を確認し、新しいモデルと提供終了したモデルを反映します。変更は再起動後に完全に反映されます。",
       "dataRetention": "データ保持",
       "dataRetentionDescription": "文字起こしと音声を履歴にローカル保存します。無効にすると、文字起こしは貼り付けられますが保存されません。",
       "transcriptRetention": "文字起こしの保持",
@@ -2693,7 +2693,7 @@
       "customSetupDescription": "独自のプロバイダーと API キーを使用。",
       "description": "Mutter の音声文字起こし方法を選択",
       "modes": {
-        "openwhispr": "Mutter Cloud",
+        "openwhispr": "OpenWhispr Cloud",
         "providers": "クラウドプロバイダー",
         "local": "ローカル",
         "selfHosted": "セルフホスト",
@@ -2704,13 +2704,13 @@
         "enterprise": "エンタープライズクラウド",
         "enterpriseDesc": "音声は組織自身のクラウドに送信されます。"
       },
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "信頼できる精度。設定不要。",
       "title": "音声テキスト変換",
       "toasts": {
         "switchedCloud": {
-          "description": "文字起こしに Mutter のクラウドサービスを使用します。",
-          "title": "Mutter Cloud に切り替えました"
+          "description": "文字起こしに OpenWhispr のクラウドサービスを使用します。",
+          "title": "OpenWhispr Cloud に切り替えました"
         },
         "switchedCustom": {
           "description": "独自のプロバイダーと API キーを設定してください。",
@@ -2797,7 +2797,7 @@
         }
       },
       "meetingEnterpriseOnly": "組織はエンタープライズクラウドの文字起こしのみを許可しており、会議の録音にはまだ対応していません。",
-      "meetingCloudSignedOut": "サインアウト中は Mutter Cloud でノート録音を開始できません。上で別のエンジンを選択してください。"
+      "meetingCloudSignedOut": "サインアウト中は OpenWhispr Cloud でノート録音を開始できません。上で別のエンジンを選択してください。"
     },
     "intelligence": {
       "gpuDevice": {
@@ -3803,7 +3803,7 @@
         "planLine": {
           "seatPrice": "1 席あたり月額 {{price}}",
           "customPricing": "個別料金",
-          "invoicedByOpenWhispr": "Mutter から請求",
+          "invoicedByOpenWhispr": "OpenWhispr から請求",
           "paidBy": "{{workspace}} が支払い",
           "personalApplies": "個人プランが適用されます"
         },
@@ -3880,7 +3880,7 @@
           "yourRole": "あなたのロール",
           "yourSeat": "あなたのシート",
           "managedBy": "管理者",
-          "invoicedByOpenWhispr": "Mutter から請求",
+          "invoicedByOpenWhispr": "OpenWhispr から請求",
           "paidSeat": "有料シート",
           "noPaidSeat": "有料シートなし"
         }
@@ -4793,7 +4793,7 @@
       "newFolder": "新しいフォルダ",
       "folderName": "フォルダ名",
       "create": "作成",
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "custom": "カスタム",
       "selectFolder": "フォルダを選択",
       "transcriptionFailed": "文字起こしに失敗しました",
@@ -4805,15 +4805,15 @@
       "fileTooLarge": "このファイルは 500 MB の制限を超えています。",
       "largeFileNote": "大容量ファイルは分割され、並列で文字起こしされます。",
       "chunkProgress": "パート {{completed}} / {{total}} を文字起こし中...",
-      "paidPlanRequired": "25 MB を超えるファイルのクラウド文字起こしには有料プランが必要です。大容量ファイルは Mutter Cloud で信頼性の高い高品質な結果を得られます。",
+      "paidPlanRequired": "25 MB を超えるファイルのクラウド文字起こしには有料プランが必要です。大容量ファイルは OpenWhispr Cloud で信頼性の高い高品質な結果を得られます。",
       "byokTooLarge": "サードパーティの API キーは {{size}} MB までのファイルのみ対応しています。",
-      "byokTooLargeDetail": "{{size}} MB を超えるファイルは、Mutter Cloud が分割・並列処理・結合を行います。サードパーティの制限に依存せず、信頼性の高い結果が得られます。",
-      "byokTooLargeNeedsAccount": "アカウントを作成し、有料プランにアップグレードすると、Mutter Cloud でより大きなファイルを文字起こしできます。",
-      "byokTooLargeNeedsUpgrade": "有料プランにアップグレードすると、Mutter Cloud でより大きなファイルを文字起こしできます。",
-      "switchToCloudForLargeFiles": "このファイルを文字起こしするには Mutter Cloud に切り替えてください。",
+      "byokTooLargeDetail": "{{size}} MB を超えるファイルは、OpenWhispr Cloud が分割・並列処理・結合を行います。サードパーティの制限に依存せず、信頼性の高い結果が得られます。",
+      "byokTooLargeNeedsAccount": "アカウントを作成し、有料プランにアップグレードすると、OpenWhispr Cloud でより大きなファイルを文字起こしできます。",
+      "byokTooLargeNeedsUpgrade": "有料プランにアップグレードすると、OpenWhispr Cloud でより大きなファイルを文字起こしできます。",
+      "switchToCloudForLargeFiles": "このファイルを文字起こしするには OpenWhispr Cloud に切り替えてください。",
       "createAccount": "アカウント作成",
       "upgrade": "アップグレード",
-      "switchToCloud": "Mutter Cloud",
+      "switchToCloud": "OpenWhispr Cloud",
       "orDivider": "または",
       "urlPlaceholder": "YouTubeまたは音声URLを貼り付け",
       "urlDownloading": "音声をダウンロード中...",
@@ -4865,7 +4865,7 @@
         "dictation": "インストール済みで、ディクテーションに使用中です。今後はノート録音にもこのモデルを使用します。",
         "local": "インストール済みです。今後はノート録音にこのモデルを使用します。",
         "cloud": "今回の録音にクラウドを使用",
-        "cloudDisclosure": "今回の録音の音声は、文字起こしのために Mutter に送信されます。",
+        "cloudDisclosure": "今回の録音の音声は、文字起こしのために OpenWhispr に送信されます。",
         "download": "ローカルモデルをダウンロード",
         "choose": "文字起こし方法を選択"
       },
@@ -5569,7 +5569,7 @@
         "desktop_words": "デスクトップの単語数",
         "mobile_words": "モバイルの単語数"
       },
-      "shareText": "Mutter での私の順位をご覧ください。",
+      "shareText": "OpenWhispr での私の順位をご覧ください。",
       "shareTitle": "リーダーボードを共有",
       "shareDescription": "このカードをコピーまたはダウンロードできます。SNS の投稿画面を開く前にコピーすることもできます。",
       "copyImage": "画像をコピー",
@@ -6280,7 +6280,7 @@
           "auto-model-missing": "自動検出には言語を自ら判別できる音声モデルが必要ですが、このコンピューターのモデルにはできません。言語を選ぶか、設定でダウンロードしてください。",
           "language-unsupported": "この言語ではまだ通話を利用できません。",
           "brain-not-downloaded": "音声アシスタントのモデルがまだダウンロードされていません。",
-          "brain-sign-in-required": "Mutter Cloud で通話に応答するにはサインインするか、別のモデルを選んでください。",
+          "brain-sign-in-required": "OpenWhispr Cloud で通話に応答するにはサインインするか、別のモデルを選んでください。",
           "brain-key-missing": "音声アシスタントのモデルの API キーを追加してください。",
           "meeting-recording": "会議を録音中です。録音が終わると通話を開始できます。",
           "mic-busy": "音声入力がマイクを使用しています。",
@@ -6448,13 +6448,13 @@
     },
     "mcp": {
       "description": "Claude、ChatGPT、Cursor内でメモを使ってチャット、検索、作業ができます。",
-      "step1": "AIツールで、公開URLを使用してMutter MCPを追加します",
+      "step1": "AIツールで、公開URLを使用してOpenWhispr MCPを追加します",
       "proRequired": "Mutter を Claude、ChatGPT、Cursor に接続するには、有料プランへのアップグレードが必要です。",
       "worksWith": "対応アプリ",
       "copyUrl": "MCP URLをコピー",
       "copied": "コピーしました",
       "oauthTitle": "OAuth でログイン",
-      "oauthDescription": "OAuth 対応のクライアントにサーバー URL を追加し、Mutter にログインしてアクセスを許可します。API キーは不要です。",
+      "oauthDescription": "OAuth 対応のクライアントにサーバー URL を追加し、OpenWhispr にログインしてアクセスを許可します。API キーは不要です。",
       "apiKeyTitle": "API キーを使用",
       "apiKeyDescription": "リクエストヘッダーに対応するクライアントでは、必要な権限を持つ個人用 API キーを作成し、以下のヘッダーを使用してください。"
     },
@@ -6485,8 +6485,8 @@
           "cli": "CLI スキル",
           "api": "API スキル"
         },
-        "cliDescription": "Mutter CLI スキルをインストールすると、コーディングエージェントがローカルやクラウドのノートを読み書きできるようになります。",
-        "apiDescription": "HTTP REST API やリモート MCP サーバーを直接呼び出すエージェント向けに Mutter API スキルをインストールします。",
+        "cliDescription": "OpenWhispr CLI スキルをインストールすると、コーディングエージェントがローカルやクラウドのノートを読み書きできるようになります。",
+        "apiDescription": "HTTP REST API やリモート MCP サーバーを直接呼び出すエージェント向けに OpenWhispr API スキルをインストールします。",
         "status": {
           "installed": "インストール済み",
           "updateAvailable": "更新あり",
@@ -6604,9 +6604,9 @@
           "connection_changed": "投稿前にGitHubの接続が変わったため、何も投稿されませんでした。",
           "credential_save_failed": "このコンピューターにGitHubのログイン情報を保存できませんでした。何も投稿されていません。もう一度お試しください。",
           "generic": "問題が発生しました。GitHubには何も投稿されていません。",
-          "not_installed": "このリポジトリにはMutterのGitHub Appがインストールされていません。設定で追加してください。何も投稿されていません。",
-          "repo_unlisted": "このリポジトリにMutterのGitHub Appがインストールされているか確認できませんでした。リポジトリ名を確認してください。何も投稿されていません。",
-          "no_repositories": "MutterのGitHub Appにリポジトリがまだ選択されていません。設定で選択してください。何も投稿されていません。",
+          "not_installed": "このリポジトリにはOpenWhisprのGitHub Appがインストールされていません。設定で追加してください。何も投稿されていません。",
+          "repo_unlisted": "このリポジトリにOpenWhisprのGitHub Appがインストールされているか確認できませんでした。リポジトリ名を確認してください。何も投稿されていません。",
+          "no_repositories": "OpenWhisprのGitHub Appにリポジトリがまだ選択されていません。設定で選択してください。何も投稿されていません。",
           "forbidden": "このリポジトリでこの操作を行う権限がありません。何も投稿されていません。",
           "not_found": "Issueまたはプルリクエストが見つかりませんでした。何も投稿されていません。",
           "issues_disabled": "このリポジトリではIssueが無効になっています。何も投稿されていません。",
@@ -6827,7 +6827,7 @@
         "token_exchange_failed": "Slackの接続が完了しませんでした。もう一度お試しください。",
         "not_configured": "このビルドではSlackを利用できません。",
         "connection_changed": "接続中にアカウントまたはSlackの接続が変わりました。もう一度お試しください。",
-        "signed_out": "Slackを接続するにはMutterにサインインしてください。",
+        "signed_out": "Slackを接続するにはOpenWhisprにサインインしてください。",
         "policy_blocked": "組織によってコネクタが無効にされています。",
         "policy_unavailable": "組織の設定を確認できませんでした。もう一度お試しください。"
       },
@@ -6859,7 +6859,7 @@
         "token_exchange_failed": "GitHubの接続が完了しませんでした。もう一度お試しください。",
         "not_configured": "このビルドではGitHubを利用できません。",
         "connection_changed": "接続中にアカウントまたはGitHubの接続が変わりました。もう一度お試しください。",
-        "signed_out": "GitHubを接続するにはMutterにサインインしてください。",
+        "signed_out": "GitHubを接続するにはOpenWhisprにサインインしてください。",
         "policy_blocked": "組織によってコネクタが無効にされています。",
         "policy_unavailable": "組織の設定を確認できませんでした。もう一度お試しください。",
         "code_expired": "コードの有効期限が切れました。もう一度お試しください。",
@@ -6899,7 +6899,7 @@
         "token_exchange_failed": "Googleの接続が完了しませんでした。もう一度お試しください。",
         "not_configured": "このビルドではGmailを利用できません。",
         "connection_changed": "接続中にアカウントまたはGmailの接続が変わりました。もう一度お試しください。",
-        "signed_out": "Gmailを接続するにはMutterにサインインしてください。",
+        "signed_out": "Gmailを接続するにはOpenWhisprにサインインしてください。",
         "policy_blocked": "組織によってコネクタが無効にされています。",
         "policy_unavailable": "組織の設定を確認できませんでした。もう一度お試しください。",
         "permission_not_granted": "メール送信の権限が許可されなかったため、Gmailは接続されませんでした。もう一度接続し、その権限をオンのままにしてください。",
@@ -6932,7 +6932,7 @@
         "token_exchange_failed": "Linearの接続が完了しませんでした。もう一度お試しください。",
         "not_configured": "このビルドではLinearを利用できません。",
         "connection_changed": "接続中にアカウントまたはLinearの接続が変わりました。もう一度お試しください。",
-        "signed_out": "Linearを接続するにはMutterにサインインしてください。",
+        "signed_out": "Linearを接続するにはOpenWhisprにサインインしてください。",
         "policy_blocked": "組織によってコネクタが無効にされています。",
         "policy_unavailable": "組織の設定を確認できませんでした。もう一度お試しください。",
         "permission_not_granted": "すべての権限が許可されなかったため、Linearは接続されませんでした。もう一度接続し、すべて許可してください。"
@@ -7029,8 +7029,8 @@
           "connection_changed": "GitHubの接続が変わりました。",
           "credential_save_failed": "このコンピューターにGitHubのログイン情報を保存できませんでした。",
           "generic": "GitHubでうまくいきませんでした。",
-          "not_installed": "そこにはMutterのGitHub Appがインストールされていません。",
-          "repo_unlisted": "そこにMutterのGitHub Appがインストールされているか確認できませんでした。",
+          "not_installed": "そこにはOpenWhisprのGitHub Appがインストールされていません。",
+          "repo_unlisted": "そこにOpenWhisprのGitHub Appがインストールされているか確認できませんでした。",
           "no_repositories": "GitHubのリポジトリがまだ選択されていません。",
           "forbidden": "そのリポジトリでの権限がありません。",
           "not_found": "そのIssueまたはプルリクエストが見つかりませんでした。",
@@ -7135,7 +7135,7 @@
         "token_exchange_failed": "Salesforceの接続が完了しませんでした。もう一度お試しください。",
         "not_configured": "このビルドではSalesforceを利用できません。",
         "connection_changed": "接続中にアカウントまたはSalesforceの接続が変わりました。もう一度お試しください。",
-        "signed_out": "Salesforceを接続するにはMutterにサインインしてください。",
+        "signed_out": "Salesforceを接続するにはOpenWhisprにサインインしてください。",
         "policy_blocked": "組織によってコネクタが無効にされています。",
         "policy_unavailable": "組織の設定を確認できませんでした。もう一度お試しください。",
         "permission_not_granted": "すべての権限が許可されなかったため、Salesforceは接続されませんでした。もう一度接続し、すべて許可してください。",
@@ -7155,7 +7155,7 @@
         "sourceNote": "メモ「{{title}}」から。",
         "sourceNoteUntitled": "タイトルのないメモから。"
       },
-      "provenance": "出典: Mutter — {{title}}{{date}}",
+      "provenance": "出典: OpenWhispr — {{title}}{{date}}",
       "briefing": {
         "untitledRecord": "選択したSalesforceレコード",
         "retrieved": "取得日時: {{time}}",
@@ -8376,13 +8376,13 @@
     "review": "リンクを審査用に保存しました。"
   },
   "wrapped": {
-    "dialogTitle": "2026 Mutter Wrapped",
+    "dialogTitle": "2026 OpenWhispr Wrapped",
     "dialogDescription": "あなたの Mutter 年間まとめ。",
-    "headerLabel": "Mutter Wrapped",
+    "headerLabel": "OpenWhispr Wrapped",
     "drumroll": "ドラムロール…",
     "banner": {
       "badge": "2026 Wrapped",
-      "title": "2026年の Mutter Wrapped が届きました",
+      "title": "2026年の OpenWhispr Wrapped が届きました",
       "cta": "2026年を開く"
     },
     "actions": {
@@ -8448,7 +8448,7 @@
         "sub": "2026年に販売・共有・AI学習に使われたあなたの音声、文字起こし、会議データの量です。"
       },
       "summary": {
-        "eyebrow": "2026 Mutter Wrapped",
+        "eyebrow": "2026 OpenWhispr Wrapped",
         "question": "見るものは何も\nありません。文字通り。",
         "sub": "あなただけの、プライベートな音声入力と会議メモ。"
       },
@@ -8510,7 +8510,7 @@
     "modelFootnote": "自動クリーンアップがオフでも、ディクテーションのクリーンアップモデルを使用して実行されます。",
     "openModelSettings": "モデル設定",
     "cleanupOffModelNotice": "ディクテーションの自動クリーンアップはオフですが、このモデルはリライトのショートカットで使用されます。",
-    "cleanupOnlyModelsNotice": "Mutter Text Edit など、ディクテーションの整形専用モデルではリライトを実行できません。",
+    "cleanupOnlyModelsNotice": "OpenWhispr Text Edit など、ディクテーションの整形専用モデルではリライトを実行できません。",
     "editor": {
       "createTitle": "新しいリライト",
       "editTitle": "リライトを編集",
@@ -8677,29 +8677,29 @@
       "managedErrorTitle": "組織の AI ルートを利用できません",
       "managedErrorBody": "組織で管理されている AI モデルを読み込めませんでした。言語モデル設定を確認するか管理者にお問い合わせください。",
       "needsVisionTitle": "画像認識対応モデルが必要です",
-      "needsVisionBody": "画面コンテキストには画像を読み取れるモデルが必要です。Mutter Cloud に切り替えるか、言語モデル設定で画像対応プロバイダーを設定してください。",
+      "needsVisionBody": "画面コンテキストには画像を読み取れるモデルが必要です。OpenWhispr Cloud に切り替えるか、言語モデル設定で画像対応プロバイダーを設定してください。",
       "needsVisionBodyNoCloud": "画面コンテキストには画像対応プロバイダーが必要です。言語モデル設定で構成してください。",
       "missingCleanupModelTitle": "クリーンアップモデルをダウンロード",
-      "missingCleanupModelBody": "このコンピューター向けの推奨ローカル整形モデルをダウンロードするか、Mutter Cloud に切り替えてください。",
+      "missingCleanupModelBody": "このコンピューター向けの推奨ローカル整形モデルをダウンロードするか、OpenWhispr Cloud に切り替えてください。",
       "missingAssistantModelTitle": "アシスタントモデルをダウンロード",
-      "missingAssistantModelBody": "この機能には汎用言語モデルが必要です。このコンピューター向けの推奨ローカルモデルをダウンロードするか、Mutter Cloud に切り替えてください。",
+      "missingAssistantModelBody": "この機能には汎用言語モデルが必要です。このコンピューター向けの推奨ローカルモデルをダウンロードするか、OpenWhispr Cloud に切り替えてください。",
       "cleanupOnlyTitle": "汎用言語モデルが必要です",
-      "cleanupOnlyBody": "現在のローカルモデルは音声入力の整形専用です。推奨の汎用モデルをダウンロードするか、Mutter Cloud に切り替えてください。",
+      "cleanupOnlyBody": "現在のローカルモデルは音声入力の整形専用です。推奨の汎用モデルをダウンロードするか、OpenWhispr Cloud に切り替えてください。",
       "activateDownloaded": "{{model}} を使用",
       "downloadRecommended": "{{model}} をダウンロード ({{size}})",
       "downloadingModel": "{{model}} をダウンロード中…",
-      "useCloud": "Mutter Cloud を使用",
+      "useCloud": "OpenWhispr Cloud を使用",
       "openModelSettings": "言語モデル設定を開く",
       "modelReadyToast": "モデルを有効にしました",
-      "switchedToCloudToast": "AI 処理を Mutter Cloud に切り替えました",
+      "switchedToCloudToast": "AI 処理を OpenWhispr Cloud に切り替えました",
       "machineTooSmallTitle": "このコンピューターではローカルモデルを利用できません",
-      "machineTooSmallBody": "{{model}} にはこのコンピューターで利用可能なメモリ以上の容量が必要です。Mutter Cloud または API キーをご利用ください。",
+      "machineTooSmallBody": "{{model}} にはこのコンピューターで利用可能なメモリ以上の容量が必要です。OpenWhispr Cloud または API キーをご利用ください。",
       "machineTooSmallBodyNoCloud": "{{model}} には利用可能なメモリ以上の容量が必要です。言語モデル設定で別のモデルを選択してください。",
       "machineTooSlowTitle": "このコンピューターではローカルモデルの動作が遅すぎます",
-      "machineTooSlowBody": "{{model}} はこのコンピューターでは快適に動作しません。Mutter Cloud または API キーをご利用ください。",
+      "machineTooSlowBody": "{{model}} はこのコンピューターでは快適に動作しません。OpenWhispr Cloud または API キーをご利用ください。",
       "machineTooSlowBodyNoCloud": "{{model}} はこのコンピューターでは快適に動作しません。言語モデル設定で別のモデルを選択してください。",
-      "signInTitle": "Mutter Cloud を利用するにはサインイン",
-      "signInBody": "AI 設定が Mutter Cloud になっています。サインインするか、ローカルまたは API モデルを選択してください。",
+      "signInTitle": "OpenWhispr Cloud を利用するにはサインイン",
+      "signInBody": "AI 設定が OpenWhispr Cloud になっています。サインインするか、ローカルまたは API モデルを選択してください。",
       "signInAction": "プロフィール設定を開く",
       "configureModelTitle": "AI モデルを設定",
       "configureModelBody": "この機能を使うには言語モデル設定で Cloud、API キー、またはローカルモデルを選択してください。",

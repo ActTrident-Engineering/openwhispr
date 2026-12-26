@@ -587,7 +587,7 @@
           "description": "你的工作區政策不允許完整設定轉錄與 AI。請聯絡管理員。"
         },
         "cloud": {
-          "title": "Mutter Cloud",
+          "title": "OpenWhispr Cloud",
           "description": "我們最快、最準確的語音轉寫體驗。",
           "continue": "免費繼續",
           "signIn": "免費登入",
@@ -624,7 +624,7 @@
             "device": "音訊 100% 留在本機電腦，完全私密",
             "offline": "設定完成後隨時隨地離線可用",
             "free": "業界領先的本機模型，100% 免費",
-            "flagshipModels": "包含 Mutter Ribbon 1、Cohere Transcribe 2 等"
+            "flagshipModels": "包含 OpenWhispr Ribbon 1、Cohere Transcribe 2 等"
           },
           "tradeoffs": {
             "space": "至少需要 {{minimumSpace}} GB 磁碟空間",
@@ -755,7 +755,7 @@
           "downloading": "正在下載",
           "proceed": "繼續",
           "noSpace": "可用空間不足",
-          "useCloud": "改用 Mutter Cloud"
+          "useCloud": "改用 OpenWhispr Cloud"
         },
         "retry": "重試",
         "retryRow": "重試{{row}}",
@@ -827,7 +827,7 @@
       "textareaPlaceholder": "點擊這裡，然後使用快捷鍵開始語音輸入..."
     },
     "connectivity": {
-      "title": "無法從此網路連線到 Mutter Cloud",
+      "title": "無法從此網路連線到 OpenWhispr Cloud",
       "body": "{{cause}} 你可以切換到本機引擎，或繼續並稍後再試。",
       "useLocal": "使用本機引擎",
       "continue": "仍然繼續"
@@ -877,7 +877,7 @@
     },
     "finish": {
       "title": "一切就緒",
-      "cloudDescription": "你正在使用 Mutter Cloud — 快速、準確、零資料保留，每週免費 2,000 字。希望一切都在裝置上？可在「設定」中切換到本機處理。",
+      "cloudDescription": "你正在使用 OpenWhispr Cloud — 快速、準確、零資料保留，每週免費 2,000 字。希望一切都在裝置上？可在「設定」中切換到本機處理。",
       "localDescription": "你已設定本機處理或自備金鑰。可隨時在「設定」中調整音訊處理方式。",
       "cleanupNote": "AI 文字清理使用合理的預設值，可隨時在「設定」中調整。",
       "openSettings": "開啟設定",
@@ -927,7 +927,7 @@
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "無法連線到 Mutter Cloud",
+        "title": "無法連線到 OpenWhispr Cloud",
         "generic": "網路請求失敗，請檢查你的連線。",
         "dnsBlocked": "DNS 無法解析 openwhispr.com — 廣告封鎖器或過濾器可能阻擋了它。",
         "refused": "連線被拒絕 — 可能是防火牆或 VPN。",
@@ -1058,7 +1058,7 @@
     },
     "cloudNudge": {
       "title": "你已登入",
-      "description": "聽寫仍在使用你自己的設定。你可以隨時切換至 Mutter Cloud。",
+      "description": "聽寫仍在使用你自己的設定。你可以隨時切換至 OpenWhispr Cloud。",
       "action": "開啟設定"
     }
   },
@@ -1295,7 +1295,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "AI 清理使用 Mutter Cloud，但你尚未登入。",
+      "cleanupSignedOut": "AI 清理使用 OpenWhispr Cloud，但你尚未登入。",
       "cleanupUnconfigured": "已開啟 AI 清理，但尚未設定清理模型。",
       "errorTitles": {
         "sessionExpired": "工作階段已過期",
@@ -1352,7 +1352,7 @@
         "description": "部分錄音內容無法轉錄。"
       },
       "errorDescriptions": {
-        "sessionExpired": "Mutter Cloud 工作階段無法使用。請至「設定」重新登入。",
+        "sessionExpired": "OpenWhispr Cloud 工作階段無法使用。請至「設定」重新登入。",
         "offline": "你目前離線。雲端轉錄需要網際網路連線。",
         "dailyLimitReached": "已達今日的轉錄上限。請明天再試或升級你的方案。",
         "cloudLimitReachedSaved": "你的錄音已儲存在歷史記錄中。升級即可轉錄。",
@@ -1919,7 +1919,7 @@
       "none": "無",
       "outputLabel": "輸出",
       "processing": "處理中...",
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "providerLabel": "供應商",
       "run": "執行測試",
       "customEndpoint": "自訂端點",
@@ -2055,7 +2055,7 @@
       "title": "帳號",
       "toasts": {
         "approachingLimit": {
-          "description": "本週已使用 {{used}} / {{limit}} 個 Mutter Cloud 字。升級至 Pro 即可無限使用。",
+          "description": "本週已使用 {{used}} / {{limit}} 個 OpenWhispr Cloud 字。升級至 Pro 即可無限使用。",
           "title": "即將達到雲端字數上限"
         }
       },
@@ -2119,7 +2119,7 @@
         "button": "刪除我的帳戶",
         "deleting": "正在刪除...",
         "title": "刪除您的帳戶？",
-        "description": "這將永久刪除您的 Mutter 帳戶和個人資料。工作區擁有的內容及其他本地使用者的資料會保留在此裝置上。",
+        "description": "這將永久刪除您的 OpenWhispr 帳戶和個人資料。工作區擁有的內容及其他本地使用者的資料會保留在此裝置上。",
         "confirmText": "刪除帳戶",
         "eraseDeviceLabel": "同時清除此裝置上的所有資料",
         "eraseDeviceDescription": "刪除所有本地使用者的筆記和工作區快取、已下載模型、設定、行事曆連線、憑證和錄音。",
@@ -2185,7 +2185,7 @@
       "enableTextCleanup": "啟用文字整理",
       "enableTextCleanupDescription": "AI 移除語助詞，修正文法和標點",
       "modes": {
-        "openwhispr": "Mutter Cloud",
+        "openwhispr": "OpenWhispr Cloud",
         "providers": "自備金鑰",
         "local": "本機",
         "selfHosted": "自架主機",
@@ -2196,13 +2196,13 @@
         "enterprise": "企業級",
         "enterpriseDesc": "使用你組織的雲端帳號（AWS、Azure、GCP）。"
       },
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "準確可靠，無需設定。",
       "title": "AI 文字增強",
       "toasts": {
         "switchedCloud": {
-          "description": "文字增強將使用 Mutter 雲端服務。",
-          "title": "已切換至 Mutter Cloud"
+          "description": "文字增強將使用 OpenWhispr 雲端服務。",
+          "title": "已切換至 OpenWhispr Cloud"
         },
         "switchedCustom": {
           "description": "設定你自己的供應商和 API Key。",
@@ -2578,7 +2578,7 @@
         "newChatLabel": "開啟新對話",
         "newChatDescription": "在支援的應用程式（Claude Desktop、ChatGPT Desktop）中貼上前自動開啟新對話",
         "saveCapturesLabel": "為 AI 代理儲存擷取畫面",
-        "saveCapturesDescription": "在本機保留完整解析度的標註擷取畫面與原始擷取畫面，讓代理可透過 Mutter CLI 橋接檢視與放大",
+        "saveCapturesDescription": "在本機保留完整解析度的標註擷取畫面與原始擷取畫面，讓代理可透過 OpenWhispr CLI 橋接檢視與放大",
         "retentionLabel": "保留已儲存的擷取畫面：",
         "retention7Days": "7 天",
         "retention30Days": "30 天",
@@ -2633,7 +2633,7 @@
       "usageAnalytics": "使用分析",
       "usageAnalyticsDescription": "分享匿名的效能指標，協助我們改善 Mutter。我們絕不會傳送轉錄內容——只有計時和錯誤資料。",
       "modelListUpdates": "模型清單更新",
-      "modelListUpdatesDescription": "每 15 分鐘檢查 GitHub 上 Mutter 的公開模型清單，取得新增和已停用的模型。變更會在重新啟動後完全生效。",
+      "modelListUpdatesDescription": "每 15 分鐘檢查 GitHub 上 OpenWhispr 的公開模型清單，取得新增和已停用的模型。變更會在重新啟動後完全生效。",
       "dataRetention": "資料保留",
       "dataRetentionDescription": "將轉錄和音訊本地儲存至歷史記錄。停用後，轉錄內容會被貼上但不會被儲存。",
       "transcriptRetention": "轉錄保留",
@@ -2693,7 +2693,7 @@
       "customSetupDescription": "使用你自己的供應商和 API Key。",
       "description": "選擇 Mutter 轉錄語音的方式",
       "modes": {
-        "openwhispr": "Mutter Cloud",
+        "openwhispr": "OpenWhispr Cloud",
         "providers": "雲端供應商",
         "local": "本機",
         "selfHosted": "自架主機",
@@ -2704,13 +2704,13 @@
         "enterprise": "企業雲端",
         "enterpriseDesc": "音訊會傳送到貴組織自己的雲端。"
       },
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "準確可靠，無需設定。",
       "title": "語音轉文字",
       "toasts": {
         "switchedCloud": {
-          "description": "轉錄將使用 Mutter 雲端服務。",
-          "title": "已切換至 Mutter Cloud"
+          "description": "轉錄將使用 OpenWhispr 雲端服務。",
+          "title": "已切換至 OpenWhispr Cloud"
         },
         "switchedCustom": {
           "description": "設定你自己的供應商和 API Key。",
@@ -2797,7 +2797,7 @@
         }
       },
       "meetingEnterpriseOnly": "貴組織僅允許企業雲端轉錄，尚不支援會議錄音。",
-      "meetingCloudSignedOut": "未登入時，無法使用 Mutter Cloud 開始筆記錄音。請在上方選擇其他引擎。"
+      "meetingCloudSignedOut": "未登入時，無法使用 OpenWhispr Cloud 開始筆記錄音。請在上方選擇其他引擎。"
     },
     "intelligence": {
       "gpuDevice": {
@@ -3803,7 +3803,7 @@
         "planLine": {
           "seatPrice": "每席每月 {{price}}",
           "customPricing": "客製化定價",
-          "invoicedByOpenWhispr": "由 Mutter 開立發票",
+          "invoicedByOpenWhispr": "由 OpenWhispr 開立發票",
           "paidBy": "由 {{workspace}} 付費",
           "personalApplies": "適用您的個人方案"
         },
@@ -3880,7 +3880,7 @@
           "yourRole": "您的角色",
           "yourSeat": "您的席位",
           "managedBy": "管理者",
-          "invoicedByOpenWhispr": "由 Mutter 開立發票",
+          "invoicedByOpenWhispr": "由 OpenWhispr 開立發票",
           "paidSeat": "付費席位",
           "noPaidSeat": "無付費席位"
         }
@@ -4709,7 +4709,7 @@
       "newFolder": "新增資料夾",
       "folderName": "資料夾名稱",
       "create": "建立",
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "custom": "自訂",
       "selectFolder": "選擇資料夾",
       "transcriptionFailed": "轉錄失敗",
@@ -4721,15 +4721,15 @@
       "fileTooLarge": "此檔案超過 500 MB 的大小限制。",
       "largeFileNote": "大型檔案將被分割並平行轉錄。",
       "chunkProgress": "正在轉錄第 {{completed}} 部分，共 {{total}} 部分...",
-      "paidPlanRequired": "超過 25 MB 的檔案需要付費方案才能使用雲端轉錄。大型檔案透過 Mutter Cloud 處理，確保可靠、高品質的結果。",
+      "paidPlanRequired": "超過 25 MB 的檔案需要付費方案才能使用雲端轉錄。大型檔案透過 OpenWhispr Cloud 處理，確保可靠、高品質的結果。",
       "byokTooLarge": "第三方 API 金鑰僅支援 {{size}} MB 以內的檔案。",
-      "byokTooLargeDetail": "超過 {{size}} MB 的檔案由 Mutter Cloud 負責分割、平行處理和重組——無需依賴第三方服務限制，即可獲得可靠的結果。",
-      "byokTooLargeNeedsAccount": "建立帳戶並升級至付費方案，即可使用 Mutter Cloud 轉錄更大的檔案。",
-      "byokTooLargeNeedsUpgrade": "升級至付費方案，即可使用 Mutter Cloud 轉錄更大的檔案。",
-      "switchToCloudForLargeFiles": "切換到 Mutter Cloud 來轉錄此檔案。",
+      "byokTooLargeDetail": "超過 {{size}} MB 的檔案由 OpenWhispr Cloud 負責分割、平行處理和重組——無需依賴第三方服務限制，即可獲得可靠的結果。",
+      "byokTooLargeNeedsAccount": "建立帳戶並升級至付費方案，即可使用 OpenWhispr Cloud 轉錄更大的檔案。",
+      "byokTooLargeNeedsUpgrade": "升級至付費方案，即可使用 OpenWhispr Cloud 轉錄更大的檔案。",
+      "switchToCloudForLargeFiles": "切換到 OpenWhispr Cloud 來轉錄此檔案。",
       "createAccount": "建立帳戶",
       "upgrade": "升級",
-      "switchToCloud": "Mutter Cloud",
+      "switchToCloud": "OpenWhispr Cloud",
       "orDivider": "或",
       "urlPlaceholder": "貼上 YouTube 或音訊 URL",
       "urlDownloading": "正在下載音訊...",
@@ -4781,7 +4781,7 @@
         "dictation": "已安裝並用於聽寫。往後的筆記錄音將使用這個模型。",
         "local": "已安裝。往後的筆記錄音將使用這個模型。",
         "cloud": "這次錄音使用雲端轉錄",
-        "cloudDisclosure": "這次錄音的音訊將傳送至 Mutter 進行轉錄。",
+        "cloudDisclosure": "這次錄音的音訊將傳送至 OpenWhispr 進行轉錄。",
         "download": "下載本機模型",
         "choose": "選擇轉錄方式"
       },
@@ -5569,7 +5569,7 @@
         "desktop_words": "桌面版字數",
         "mobile_words": "行動版字數"
       },
-      "shareText": "看看我在 Mutter 上的排名。",
+      "shareText": "看看我在 OpenWhispr 上的排名。",
       "shareTitle": "分享排行榜",
       "shareDescription": "複製或下載此卡片，也可以在開啟社群貼文編輯器前先複製。",
       "copyImage": "複製圖片",
@@ -6280,7 +6280,7 @@
           "auto-model-missing": "自動偵測需要能自行辨識語言的語音模型，而這台電腦上的模型做不到。請選擇一種語言，或在設定中下載模型。",
           "language-unsupported": "此語言尚不支援通話。",
           "brain-not-downloaded": "語音助理的模型尚未下載。",
-          "brain-sign-in-required": "請登入以使用 Mutter Cloud 接聽通話，或選擇其他模型。",
+          "brain-sign-in-required": "請登入以使用 OpenWhispr Cloud 接聽通話，或選擇其他模型。",
           "brain-key-missing": "請為語音助理的模型新增 API 金鑰。",
           "meeting-recording": "正在錄製會議。會議結束後即可開始通話。",
           "mic-busy": "聽寫正在使用麥克風。",
@@ -6448,13 +6448,13 @@
     },
     "mcp": {
       "description": "在 Claude、ChatGPT 和 Cursor 中與你的筆記一起聊天、搜尋和工作。",
-      "step1": "在你的 AI 工具中，使用公開 URL 新增 Mutter MCP",
+      "step1": "在你的 AI 工具中，使用公開 URL 新增 OpenWhispr MCP",
       "proRequired": "升級到付費方案，以將 Mutter 連接到 Claude、ChatGPT 和 Cursor。",
       "worksWith": "支援",
       "copyUrl": "複製 MCP URL",
       "copied": "已複製",
       "oauthTitle": "透過 OAuth 登入",
-      "oauthDescription": "在支援 OAuth 的用戶端中新增伺服器 URL，然後登入 Mutter 並授權存取。不需要 API 金鑰。",
+      "oauthDescription": "在支援 OAuth 的用戶端中新增伺服器 URL，然後登入 OpenWhispr 並授權存取。不需要 API 金鑰。",
       "apiKeyTitle": "使用 API 金鑰",
       "apiKeyDescription": "對於支援請求標頭的用戶端，請建立具有所需權限的個人 API 金鑰，並使用以下標頭。"
     },
@@ -6485,8 +6485,8 @@
           "cli": "CLI 技能",
           "api": "API 技能"
         },
-        "cliDescription": "安裝 Mutter CLI 技能，讓程式碼代理知道如何在本機或雲端讀取與管理你的筆記。",
-        "apiDescription": "為直接呼叫 HTTP REST API 或遠端 MCP 伺服器的代理安裝 Mutter API 技能。",
+        "cliDescription": "安裝 OpenWhispr CLI 技能，讓程式碼代理知道如何在本機或雲端讀取與管理你的筆記。",
+        "apiDescription": "為直接呼叫 HTTP REST API 或遠端 MCP 伺服器的代理安裝 OpenWhispr API 技能。",
         "status": {
           "installed": "已安裝",
           "updateAvailable": "有可用更新",
@@ -6604,9 +6604,9 @@
           "connection_changed": "發佈前 GitHub 連線發生了變化，因此未發佈任何內容。",
           "credential_save_failed": "無法在這台電腦上儲存 GitHub 登入資訊，未發佈任何內容。請再試一次。",
           "generic": "發生問題，未在 GitHub 上發佈任何內容。",
-          "not_installed": "此存放庫未安裝 Mutter GitHub App。請在設定中新增。未發佈任何內容。",
-          "repo_unlisted": "無法確認此存放庫是否已安裝 Mutter GitHub App。請檢查存放庫名稱。未發佈任何內容。",
-          "no_repositories": "尚未為 Mutter GitHub App 選擇存放庫。請在設定中選擇。未發佈任何內容。",
+          "not_installed": "此存放庫未安裝 OpenWhispr GitHub App。請在設定中新增。未發佈任何內容。",
+          "repo_unlisted": "無法確認此存放庫是否已安裝 OpenWhispr GitHub App。請檢查存放庫名稱。未發佈任何內容。",
+          "no_repositories": "尚未為 OpenWhispr GitHub App 選擇存放庫。請在設定中選擇。未發佈任何內容。",
           "forbidden": "您沒有在此存放庫中執行此操作的權限，未發佈任何內容。",
           "not_found": "找不到該 Issue 或提取要求，未發佈任何內容。",
           "issues_disabled": "此存放庫已關閉 Issue，未發佈任何內容。",
@@ -6827,7 +6827,7 @@
         "token_exchange_failed": "Slack 未完成連接，請重試。",
         "not_configured": "此版本中 Slack 不可用。",
         "connection_changed": "連接過程中您的帳戶或 Slack 連接發生了變化，請重試。",
-        "signed_out": "請登入 Mutter 以連接 Slack。",
+        "signed_out": "請登入 OpenWhispr 以連接 Slack。",
         "policy_blocked": "您的組織已關閉連接器。",
         "policy_unavailable": "無法檢查您的組織設定，請重試。"
       },
@@ -6859,7 +6859,7 @@
         "token_exchange_failed": "GitHub 未完成連接，請重試。",
         "not_configured": "此版本中 GitHub 不可用。",
         "connection_changed": "連接過程中您的帳戶或 GitHub 連接發生了變化，請重試。",
-        "signed_out": "請登入 Mutter 以連接 GitHub。",
+        "signed_out": "請登入 OpenWhispr 以連接 GitHub。",
         "policy_blocked": "您的組織已關閉連接器。",
         "policy_unavailable": "無法檢查您的組織設定，請重試。",
         "code_expired": "代碼已過期，請重試。",
@@ -6899,7 +6899,7 @@
         "token_exchange_failed": "Google 未完成連接，請重試。",
         "not_configured": "此版本中 Gmail 不可用。",
         "connection_changed": "連接過程中您的帳戶或 Gmail 連接發生了變化，請重試。",
-        "signed_out": "請登入 Mutter 以連接 Gmail。",
+        "signed_out": "請登入 OpenWhispr 以連接 Gmail。",
         "policy_blocked": "您的組織已關閉連接器。",
         "policy_unavailable": "無法檢查您的組織設定，請重試。",
         "permission_not_granted": "由於未授予傳送郵件的權限，Gmail 未連接。請重新連接並保持勾選該權限。",
@@ -6932,7 +6932,7 @@
         "token_exchange_failed": "Linear 未完成連接，請重試。",
         "not_configured": "此版本中 Linear 不可用。",
         "connection_changed": "連接過程中您的帳戶或 Linear 連接發生了變化，請重試。",
-        "signed_out": "請登入 Mutter 以連接 Linear。",
+        "signed_out": "請登入 OpenWhispr 以連接 Linear。",
         "policy_blocked": "您的組織已關閉連接器。",
         "policy_unavailable": "無法檢查您的組織設定，請重試。",
         "permission_not_granted": "由於未授予全部權限，Linear 未連接。請重新連接並允許所有權限。"
@@ -7029,8 +7029,8 @@
           "connection_changed": "GitHub 連線已變更。",
           "credential_save_failed": "無法在這台電腦上儲存 GitHub 登入資訊。",
           "generic": "在 GitHub 上操作未成功。",
-          "not_installed": "那裡未安裝 Mutter GitHub App。",
-          "repo_unlisted": "無法確認那裡是否已安裝 Mutter GitHub App。",
+          "not_installed": "那裡未安裝 OpenWhispr GitHub App。",
+          "repo_unlisted": "無法確認那裡是否已安裝 OpenWhispr GitHub App。",
           "no_repositories": "尚未選擇 GitHub 存放庫。",
           "forbidden": "在該存放庫中沒有權限。",
           "not_found": "找不到該 Issue 或提取要求。",
@@ -7135,7 +7135,7 @@
         "token_exchange_failed": "Salesforce 未完成連接，請重試。",
         "not_configured": "此版本中 Salesforce 不可用。",
         "connection_changed": "連接過程中您的帳戶或 Salesforce 連接發生了變化，請重試。",
-        "signed_out": "請登入 Mutter 以連接 Salesforce。",
+        "signed_out": "請登入 OpenWhispr 以連接 Salesforce。",
         "policy_blocked": "您的組織已關閉連接器。",
         "policy_unavailable": "無法檢查您的組織設定，請重試。",
         "permission_not_granted": "由於未授予全部權限，Salesforce 未連接。請重新連接並允許所有權限。",
@@ -7155,7 +7155,7 @@
         "sourceNote": "來自筆記「{{title}}」。",
         "sourceNoteUntitled": "來自一篇無標題筆記。"
       },
-      "provenance": "來源：Mutter — {{title}}{{date}}",
+      "provenance": "來源：OpenWhispr — {{title}}{{date}}",
       "briefing": {
         "untitledRecord": "所選 Salesforce 記錄",
         "retrieved": "擷取時間：{{time}}",
@@ -7617,7 +7617,7 @@
   },
   "apiKeysSection": {
     "title": "API 金鑰",
-    "description": "建立金鑰以程式化方式存取 Mutter API。",
+    "description": "建立金鑰以程式化方式存取 OpenWhispr API。",
     "empty": "尚無 API 金鑰",
     "createButton": "建立 API 金鑰",
     "create": {
@@ -8376,13 +8376,13 @@
     "review": "您的連結已儲存，等待審核。"
   },
   "wrapped": {
-    "dialogTitle": "2026 Mutter Wrapped",
+    "dialogTitle": "2026 OpenWhispr Wrapped",
     "dialogDescription": "你的 Mutter 年度回顧。",
-    "headerLabel": "Mutter Wrapped",
+    "headerLabel": "OpenWhispr Wrapped",
     "drumroll": "緊張時刻到了……",
     "banner": {
       "badge": "2026 Wrapped",
-      "title": "你的 2026 Mutter Wrapped 準備好了",
+      "title": "你的 2026 OpenWhispr Wrapped 準備好了",
       "cta": "拆開 2026"
     },
     "actions": {
@@ -8448,7 +8448,7 @@
         "sub": "2026 年被出售、共享或用於訓練 AI 模型的你的語音、轉寫與會議資料總量。"
       },
       "summary": {
-        "eyebrow": "我的 2026 Mutter Wrapped",
+        "eyebrow": "我的 2026 OpenWhispr Wrapped",
         "question": "這裡真的\n什麼都沒有。",
         "sub": "只屬於你的私密語音輸入與會議筆記。"
       },
@@ -8510,7 +8510,7 @@
     "modelFootnote": "使用你的聽寫清理模型執行，即使關閉自動聽寫清理也可使用。",
     "openModelSettings": "模型設定",
     "cleanupOffModelNotice": "自動聽寫清理已關閉，但你的改寫快捷鍵仍會使用此模型。",
-    "cleanupOnlyModelsNotice": "僅用於聽寫清理的模型（例如 Mutter Text Edit）無法執行改寫。",
+    "cleanupOnlyModelsNotice": "僅用於聽寫清理的模型（例如 OpenWhispr Text Edit）無法執行改寫。",
     "editor": {
       "createTitle": "新增改寫",
       "editTitle": "編輯改寫",
@@ -8677,29 +8677,29 @@
       "managedErrorTitle": "組織 AI 路由無法使用",
       "managedErrorBody": "無法載入組織管理的 AI 模型。請檢查語言模型設定或聯絡管理員。",
       "needsVisionTitle": "需要支援視覺的模型",
-      "needsVisionBody": "螢幕內容需要能辨識圖片的模型。請切換至 Mutter Cloud，或在語言模型設定中設定支援視覺的供應商。",
+      "needsVisionBody": "螢幕內容需要能辨識圖片的模型。請切換至 OpenWhispr Cloud，或在語言模型設定中設定支援視覺的供應商。",
       "needsVisionBodyNoCloud": "螢幕內容需要支援視覺的供應商，請在語言模型設定中進行設定。",
       "missingCleanupModelTitle": "下載清理模型",
-      "missingCleanupModelBody": "請為這台電腦下載建議的本機清理模型，或切換至 Mutter Cloud。",
+      "missingCleanupModelBody": "請為這台電腦下載建議的本機清理模型，或切換至 OpenWhispr Cloud。",
       "missingAssistantModelTitle": "下載助理模型",
-      "missingAssistantModelBody": "這項功能需要通用語言模型。請為這台電腦下載建議的本機模型，或切換至 Mutter Cloud。",
+      "missingAssistantModelBody": "這項功能需要通用語言模型。請為這台電腦下載建議的本機模型，或切換至 OpenWhispr Cloud。",
       "cleanupOnlyTitle": "需要通用語言模型",
-      "cleanupOnlyBody": "你目前的本機模型僅能處理聽寫清理。請下載建議的通用模型，或切換至 Mutter Cloud。",
+      "cleanupOnlyBody": "你目前的本機模型僅能處理聽寫清理。請下載建議的通用模型，或切換至 OpenWhispr Cloud。",
       "activateDownloaded": "使用 {{model}}",
       "downloadRecommended": "下載 {{model}} ({{size}})",
       "downloadingModel": "正在下載 {{model}}…",
-      "useCloud": "使用 Mutter Cloud",
+      "useCloud": "使用 OpenWhispr Cloud",
       "openModelSettings": "開啟語言模型設定",
       "modelReadyToast": "模型已就緒並啟用",
-      "switchedToCloudToast": "AI 處理已切換至 Mutter Cloud",
+      "switchedToCloudToast": "AI 處理已切換至 OpenWhispr Cloud",
       "machineTooSmallTitle": "此電腦無法執行該本機模型",
-      "machineTooSmallBody": "{{model}} 所需記憶體超過此電腦可用容量。請改用 Mutter Cloud 或連接 API 金鑰。",
+      "machineTooSmallBody": "{{model}} 所需記憶體超過此電腦可用容量。請改用 OpenWhispr Cloud 或連接 API 金鑰。",
       "machineTooSmallBodyNoCloud": "{{model}} 所需記憶體超過此電腦可用容量。請在語言模型設定中選擇其他模型。",
       "machineTooSlowTitle": "此本機模型在這台電腦上執行過慢",
-      "machineTooSlowBody": "{{model}} 對這台電腦負載過高，無法流暢執行。請改用 Mutter Cloud 或連接 API 金鑰。",
+      "machineTooSlowBody": "{{model}} 對這台電腦負載過高，無法流暢執行。請改用 OpenWhispr Cloud 或連接 API 金鑰。",
       "machineTooSlowBodyNoCloud": "{{model}} 對這台電腦負載過高，無法流暢執行。請在語言模型設定中選擇其他模型。",
-      "signInTitle": "登入以使用 Mutter Cloud",
-      "signInBody": "你的 AI 設定為 Mutter Cloud。請先登入，或選擇本機模型或 API 模型。",
+      "signInTitle": "登入以使用 OpenWhispr Cloud",
+      "signInBody": "你的 AI 設定為 OpenWhispr Cloud。請先登入，或選擇本機模型或 API 模型。",
       "signInAction": "開啟個人資料設定",
       "configureModelTitle": "設定 AI 模型",
       "configureModelBody": "請在語言模型設定中選擇雲端、API 金鑰或本機模型以使用此功能。",

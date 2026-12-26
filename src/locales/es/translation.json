@@ -587,7 +587,7 @@
           "description": "La política de tu espacio de trabajo no permite una configuración completa de transcripción e IA. Ponte en contacto con tu administrador."
         },
         "cloud": {
-          "title": "Mutter Cloud",
+          "title": "OpenWhispr Cloud",
           "description": "Nuestra transcripción más rápida y precisa.",
           "continue": "Continuar gratis",
           "signIn": "Iniciar sesión gratis",
@@ -624,7 +624,7 @@
             "device": "El audio es 100 % privado en tu ordenador",
             "offline": "Funciona sin conexión tras configurarlo",
             "free": "Modelos locales líderes, 100 % gratis",
-            "flagshipModels": "Mutter Ribbon 1, Cohere Transcribe 2 y más"
+            "flagshipModels": "OpenWhispr Ribbon 1, Cohere Transcribe 2 y más"
           },
           "tradeoffs": {
             "space": "Necesita al menos {{minimumSpace}} GB de espacio",
@@ -755,7 +755,7 @@
           "downloading": "Descargando",
           "proceed": "Continuar",
           "noSpace": "No hay suficiente espacio libre",
-          "useCloud": "Usar Mutter Cloud en su lugar"
+          "useCloud": "Usar OpenWhispr Cloud en su lugar"
         },
         "retry": "Reintentar",
         "retryRow": "Reintentar {{row}}",
@@ -827,7 +827,7 @@
       "textareaPlaceholder": "Haz clic aquí y usa tu atajo para dictar..."
     },
     "connectivity": {
-      "title": "No podemos conectar con Mutter Cloud desde esta red",
+      "title": "No podemos conectar con OpenWhispr Cloud desde esta red",
       "body": "{{cause}} Puedes cambiar al motor local o continuar e intentarlo más tarde.",
       "useLocal": "Usar motor local",
       "continue": "Continuar de todos modos"
@@ -877,7 +877,7 @@
     },
     "finish": {
       "title": "Todo listo",
-      "cloudDescription": "Estás en Mutter Cloud: rápido, preciso, sin retención de datos y con 2.000 palabras gratis a la semana. ¿Prefieres que todo quede en tu equipo? Cambia al procesamiento local en Ajustes.",
+      "cloudDescription": "Estás en OpenWhispr Cloud: rápido, preciso, sin retención de datos y con 2.000 palabras gratis a la semana. ¿Prefieres que todo quede en tu equipo? Cambia al procesamiento local en Ajustes.",
       "localDescription": "Has configurado el procesamiento local o tu propia clave. Ajusta cómo se procesa tu audio cuando quieras en Ajustes.",
       "cleanupNote": "La limpieza de texto con IA funciona con valores predeterminados razonables. Puedes ajustarla en Ajustes.",
       "openSettings": "Abrir Ajustes",
@@ -927,7 +927,7 @@
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "No se puede conectar con Mutter Cloud",
+        "title": "No se puede conectar con OpenWhispr Cloud",
         "generic": "La solicitud de red falló. Comprueba tu conexión.",
         "dnsBlocked": "El DNS no resuelve openwhispr.com: puede que un bloqueador de anuncios o un filtro lo esté bloqueando.",
         "refused": "La conexión fue rechazada: probablemente un firewall o una VPN.",
@@ -1058,7 +1058,7 @@
     },
     "cloudNudge": {
       "title": "Has iniciado sesión",
-      "description": "El dictado sigue usando tu propia configuración. Puedes cambiar a Mutter Cloud cuando quieras.",
+      "description": "El dictado sigue usando tu propia configuración. Puedes cambiar a OpenWhispr Cloud cuando quieras.",
       "action": "Abrir Ajustes"
     }
   },
@@ -1295,7 +1295,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "La limpieza con IA usa Mutter Cloud, pero no has iniciado sesión.",
+      "cleanupSignedOut": "La limpieza con IA usa OpenWhispr Cloud, pero no has iniciado sesión.",
       "cleanupUnconfigured": "La limpieza con IA está activada, pero no hay un modelo de limpieza configurado.",
       "errorTitles": {
         "sessionExpired": "Sesión expirada",
@@ -1352,7 +1352,7 @@
         "description": "No se pudo transcribir una parte de la grabación."
       },
       "errorDescriptions": {
-        "sessionExpired": "Tu sesión de Mutter Cloud no está disponible. Vuelve a iniciar sesión desde Ajustes.",
+        "sessionExpired": "Tu sesión de OpenWhispr Cloud no está disponible. Vuelve a iniciar sesión desde Ajustes.",
         "offline": "Estás sin conexión. La transcripción en la nube requiere conexión a Internet.",
         "dailyLimitReached": "Has alcanzado el límite de transcripción de hoy. Inténtalo mañana o mejora tu plan.",
         "cloudLimitReachedSaved": "Tu grabación se guardó en el historial. Mejora tu plan para transcribirla.",
@@ -1712,7 +1712,7 @@
   },
   "apiKeysSection": {
     "title": "Claves API",
-    "description": "Crea claves para acceder a la API de Mutter de forma programática.",
+    "description": "Crea claves para acceder a la API de OpenWhispr de forma programática.",
     "empty": "Aún no hay claves API",
     "createButton": "Crear clave API",
     "create": {
@@ -1971,7 +1971,7 @@
       "none": "Ninguno",
       "outputLabel": "Salida",
       "processing": "Procesando...",
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "providerLabel": "Proveedor",
       "run": "Ejecutar prueba",
       "customEndpoint": "Endpoint personalizado",
@@ -2155,7 +2155,7 @@
       "title": "Cuenta",
       "toasts": {
         "approachingLimit": {
-          "description": "Has usado {{used}} de {{limit}} palabras de Mutter Cloud esta semana. Mejora a Pro para uso ilimitado.",
+          "description": "Has usado {{used}} de {{limit}} palabras de OpenWhispr Cloud esta semana. Mejora a Pro para uso ilimitado.",
           "title": "Cerca del límite de palabras de la nube"
         }
       },
@@ -2171,7 +2171,7 @@
         "button": "Eliminar mi cuenta",
         "deleting": "Eliminando...",
         "title": "¿Eliminar tu cuenta?",
-        "description": "Esto elimina permanentemente tu cuenta de Mutter y tus datos personales. El contenido de los espacios de trabajo y los datos de otros usuarios locales permanecen en este dispositivo.",
+        "description": "Esto elimina permanentemente tu cuenta de OpenWhispr y tus datos personales. El contenido de los espacios de trabajo y los datos de otros usuarios locales permanecen en este dispositivo.",
         "confirmText": "Eliminar cuenta",
         "eraseDeviceLabel": "Eliminar también todos los datos de este dispositivo",
         "eraseDeviceDescription": "Elimina las notas y cachés de espacios de todos los usuarios locales, modelos descargados, ajustes, calendarios, credenciales y grabaciones.",
@@ -2237,7 +2237,7 @@
       "enableTextCleanup": "Activar corrección de texto",
       "enableTextCleanupDescription": "La IA elimina muletillas, corrige gramática y puntuación",
       "modes": {
-        "openwhispr": "Mutter Cloud",
+        "openwhispr": "OpenWhispr Cloud",
         "providers": "Trae tu propia clave",
         "local": "Local",
         "selfHosted": "Autoalojado",
@@ -2248,13 +2248,13 @@
         "enterprise": "Empresarial",
         "enterpriseDesc": "Usa la cuenta en la nube de tu organización (AWS, Azure, GCP)."
       },
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "Resultados fiables. Sin configuración.",
       "title": "Mejora de texto con IA",
       "toasts": {
         "switchedCloud": {
-          "description": "La mejora de texto usará el servicio en la nube de Mutter.",
-          "title": "Cambiado a Mutter Cloud"
+          "description": "La mejora de texto usará el servicio en la nube de OpenWhispr.",
+          "title": "Cambiado a OpenWhispr Cloud"
         },
         "switchedCustom": {
           "description": "Configura tu propio proveedor y clave API.",
@@ -2630,7 +2630,7 @@
         "newChatLabel": "Iniciar un nuevo chat",
         "newChatDescription": "Abre una conversación nueva antes de pegar en aplicaciones compatibles (Claude Desktop, ChatGPT Desktop)",
         "saveCapturesLabel": "Guardar capturas para los agentes de IA",
-        "saveCapturesDescription": "Conserva en local las capturas anotadas y originales a resolución completa para que los agentes puedan inspeccionarlas y ampliarlas mediante el puente CLI de Mutter",
+        "saveCapturesDescription": "Conserva en local las capturas anotadas y originales a resolución completa para que los agentes puedan inspeccionarlas y ampliarlas mediante el puente CLI de OpenWhispr",
         "retentionLabel": "Conservar las capturas guardadas:",
         "retention7Days": "7 días",
         "retention30Days": "30 días",
@@ -2685,7 +2685,7 @@
       "usageAnalytics": "Analíticas de uso",
       "usageAnalyticsDescription": "Ayúdanos a mejorar Mutter compartiendo métricas de rendimiento anónimas. Nunca enviamos contenido de transcripciones, solo datos de tiempo y errores.",
       "modelListUpdates": "Actualizaciones de la lista de modelos",
-      "modelListUpdatesDescription": "Consulta cada 15 minutos la lista pública de modelos de Mutter en GitHub para ver modelos nuevos y retirados. Los cambios se aplican por completo tras reiniciar.",
+      "modelListUpdatesDescription": "Consulta cada 15 minutos la lista pública de modelos de OpenWhispr en GitHub para ver modelos nuevos y retirados. Los cambios se aplican por completo tras reiniciar.",
       "dataRetention": "Retención de datos",
       "dataRetentionDescription": "Almacenar transcripciones y audio localmente en tu historial. Cuando está desactivado, las transcripciones se pegan pero no se guardan.",
       "transcriptRetention": "Retención de transcripciones",
@@ -2745,7 +2745,7 @@
       "customSetupDescription": "Usa tu propio proveedor y clave API.",
       "description": "Elige cómo Mutter transcribe tu voz",
       "modes": {
-        "openwhispr": "Mutter Cloud",
+        "openwhispr": "OpenWhispr Cloud",
         "providers": "Proveedores en la nube",
         "local": "Local",
         "selfHosted": "Autoalojado",
@@ -2756,13 +2756,13 @@
         "enterprise": "Nube empresarial",
         "enterpriseDesc": "El audio se envía a la nube propia de tu organización."
       },
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "openwhisprCloudDescription": "Resultados fiables. Sin configuración.",
       "title": "Voz a texto",
       "toasts": {
         "switchedCloud": {
-          "description": "La transcripción usará el servicio en la nube de Mutter.",
-          "title": "Cambiado a Mutter Cloud"
+          "description": "La transcripción usará el servicio en la nube de OpenWhispr.",
+          "title": "Cambiado a OpenWhispr Cloud"
         },
         "switchedCustom": {
           "description": "Configura tu propio proveedor y clave API.",
@@ -2849,7 +2849,7 @@
         }
       },
       "meetingEnterpriseOnly": "Tu organización solo permite la transcripción en nube empresarial, que aún no cubre la grabación de reuniones.",
-      "meetingCloudSignedOut": "Las grabaciones de notas no pueden iniciarse con Mutter Cloud sin haber iniciado sesión. Elige otro motor arriba."
+      "meetingCloudSignedOut": "Las grabaciones de notas no pueden iniciarse con OpenWhispr Cloud sin haber iniciado sesión. Elige otro motor arriba."
     },
     "intelligence": {
       "gpuDevice": {
@@ -3856,7 +3856,7 @@
         "planLine": {
           "seatPrice": "{{price}} por plaza al mes",
           "customPricing": "Precios personalizados",
-          "invoicedByOpenWhispr": "Facturado por Mutter",
+          "invoicedByOpenWhispr": "Facturado por OpenWhispr",
           "paidBy": "Pagado por {{workspace}}",
           "personalApplies": "Se aplica tu plan personal"
         },
@@ -3933,7 +3933,7 @@
           "yourRole": "Tu rol",
           "yourSeat": "Tu puesto",
           "managedBy": "Gestionado por",
-          "invoicedByOpenWhispr": "Facturado por Mutter",
+          "invoicedByOpenWhispr": "Facturado por OpenWhispr",
           "paidSeat": "Puesto de pago",
           "noPaidSeat": "Sin puesto de pago"
         }
@@ -4763,7 +4763,7 @@
       "newFolder": "Nueva carpeta",
       "folderName": "Nombre de la carpeta",
       "create": "Crear",
-      "openwhisprCloud": "Mutter Cloud",
+      "openwhisprCloud": "OpenWhispr Cloud",
       "custom": "Personalizado",
       "selectFolder": "Seleccionar carpeta",
       "transcriptionFailed": "Error en la transcripción",
@@ -4775,15 +4775,15 @@
       "fileTooLarge": "Este archivo supera el límite de 500 MB.",
       "largeFileNote": "Los archivos grandes se dividen y transcriben en paralelo.",
       "chunkProgress": "Transcribiendo parte {{completed}} de {{total}}...",
-      "paidPlanRequired": "La transcripción en la nube para archivos de más de 25 MB requiere un plan de pago. Los archivos grandes se procesan con Mutter Cloud para resultados fiables y de alta calidad.",
+      "paidPlanRequired": "La transcripción en la nube para archivos de más de 25 MB requiere un plan de pago. Los archivos grandes se procesan con OpenWhispr Cloud para resultados fiables y de alta calidad.",
       "byokTooLarge": "Las claves API de terceros solo admiten archivos de hasta {{size}} MB.",
-      "byokTooLargeDetail": "Para archivos de más de {{size}} MB, Mutter Cloud se encarga de dividir, procesar en paralelo y reensamblar, obteniendo resultados fiables sin depender de los límites de proveedores de terceros.",
-      "byokTooLargeNeedsAccount": "Crea una cuenta y cambia a un plan de pago para transcribir archivos más grandes con Mutter Cloud.",
-      "byokTooLargeNeedsUpgrade": "Cambia a un plan de pago para transcribir archivos más grandes con Mutter Cloud.",
-      "switchToCloudForLargeFiles": "Cambia a Mutter Cloud para transcribir este archivo.",
+      "byokTooLargeDetail": "Para archivos de más de {{size}} MB, OpenWhispr Cloud se encarga de dividir, procesar en paralelo y reensamblar, obteniendo resultados fiables sin depender de los límites de proveedores de terceros.",
+      "byokTooLargeNeedsAccount": "Crea una cuenta y cambia a un plan de pago para transcribir archivos más grandes con OpenWhispr Cloud.",
+      "byokTooLargeNeedsUpgrade": "Cambia a un plan de pago para transcribir archivos más grandes con OpenWhispr Cloud.",
+      "switchToCloudForLargeFiles": "Cambia a OpenWhispr Cloud para transcribir este archivo.",
       "createAccount": "Crear cuenta",
       "upgrade": "Mejorar plan",
-      "switchToCloud": "Mutter Cloud",
+      "switchToCloud": "OpenWhispr Cloud",
       "orDivider": "o",
       "urlPlaceholder": "Pega una URL de YouTube o de audio",
       "urlDownloading": "Descargando audio...",
@@ -4835,7 +4835,7 @@
         "dictation": "Ya está instalado y se usa para el dictado. Será tu modelo para la grabación de notas.",
         "local": "Ya está instalado. Será tu modelo para la grabación de notas.",
         "cloud": "Usar la nube para esta grabación",
-        "cloudDisclosure": "El audio de esta grabación se enviará a Mutter para su transcripción.",
+        "cloudDisclosure": "El audio de esta grabación se enviará a OpenWhispr para su transcripción.",
         "download": "Descargar un modelo local",
         "choose": "Elegir transcripción"
       },
@@ -5645,7 +5645,7 @@
         "desktop_words": "Palabras en escritorio",
         "mobile_words": "Palabras en móvil"
       },
-      "shareText": "Mira mi posición en Mutter.",
+      "shareText": "Mira mi posición en OpenWhispr.",
       "shareTitle": "Compartir clasificación",
       "shareDescription": "Copia o descarga esta tarjeta, o cópiala antes de abrir el editor de una red social.",
       "copyImage": "Copiar imagen",
@@ -6356,7 +6356,7 @@
           "auto-model-missing": "La detección automática necesita un modelo de voz que reconozca el idioma por sí solo, y los de este equipo no lo hacen. Elige un idioma o descarga uno en Ajustes.",
           "language-unsupported": "Las llamadas aún no están disponibles en este idioma.",
           "brain-not-downloaded": "El modelo del Asistente de voz aún no está descargado.",
-          "brain-sign-in-required": "Inicia sesión para responder llamadas con Mutter Cloud o elige otro modelo.",
+          "brain-sign-in-required": "Inicia sesión para responder llamadas con OpenWhispr Cloud o elige otro modelo.",
           "brain-key-missing": "Añade una clave de API para el modelo del Asistente de voz.",
           "meeting-recording": "Se está grabando una reunión. Las llamadas podrán empezar cuando termine.",
           "mic-busy": "El dictado está usando el micrófono.",
@@ -6524,13 +6524,13 @@
     },
     "mcp": {
       "description": "Chatea, busca y trabaja con tus notas en Claude, ChatGPT y Cursor.",
-      "step1": "En tu herramienta de IA, añade Mutter MCP usando la URL pública",
+      "step1": "En tu herramienta de IA, añade OpenWhispr MCP usando la URL pública",
       "proRequired": "Actualiza a un plan de pago para conectar Mutter con Claude, ChatGPT y Cursor.",
       "worksWith": "Funciona con",
       "copyUrl": "Copiar URL de MCP",
       "copied": "Copiado",
       "oauthTitle": "Iniciar sesión con OAuth",
-      "oauthDescription": "En un cliente compatible con OAuth, añade la URL del servidor, inicia sesión en Mutter y autoriza el acceso. No necesitas una clave API.",
+      "oauthDescription": "En un cliente compatible con OAuth, añade la URL del servidor, inicia sesión en OpenWhispr y autoriza el acceso. No necesitas una clave API.",
       "apiKeyTitle": "Usar una clave API",
       "apiKeyDescription": "Para clientes que acepten encabezados de solicitud, crea una clave API personal con los permisos necesarios y usa el encabezado siguiente."
     },
@@ -6561,8 +6561,8 @@
           "cli": "Skill CLI",
           "api": "Skill API"
         },
-        "cliDescription": "Instala la skill CLI de Mutter para que tu agente de código sepa leer y gestionar tus notas en local o en la nube.",
-        "apiDescription": "Instala la skill API de Mutter para agentes que llaman directamente a la API REST HTTP o al servidor MCP remoto.",
+        "cliDescription": "Instala la skill CLI de OpenWhispr para que tu agente de código sepa leer y gestionar tus notas en local o en la nube.",
+        "apiDescription": "Instala la skill API de OpenWhispr para agentes que llaman directamente a la API REST HTTP o al servidor MCP remoto.",
         "status": {
           "installed": "Instalada",
           "updateAvailable": "Actualización disponible",
@@ -6680,9 +6680,9 @@
           "connection_changed": "La conexión de GitHub cambió antes de publicar, así que no se publicó nada.",
           "credential_save_failed": "No se pudo guardar el inicio de sesión de GitHub en este equipo. No se publicó nada. Inténtalo de nuevo.",
           "generic": "Algo salió mal. No se publicó nada en GitHub.",
-          "not_installed": "La aplicación Mutter de GitHub no está instalada en este repositorio. Añádela en Configuración. No se publicó nada.",
-          "repo_unlisted": "No se pudo confirmar que la aplicación Mutter de GitHub esté instalada en este repositorio. Comprueba el nombre del repositorio. No se publicó nada.",
-          "no_repositories": "Aún no hay repositorios elegidos para la aplicación Mutter de GitHub. Elígelos en Configuración. No se publicó nada.",
+          "not_installed": "La aplicación OpenWhispr de GitHub no está instalada en este repositorio. Añádela en Configuración. No se publicó nada.",
+          "repo_unlisted": "No se pudo confirmar que la aplicación OpenWhispr de GitHub esté instalada en este repositorio. Comprueba el nombre del repositorio. No se publicó nada.",
+          "no_repositories": "Aún no hay repositorios elegidos para la aplicación OpenWhispr de GitHub. Elígelos en Configuración. No se publicó nada.",
           "forbidden": "No tienes permiso para hacer esto en el repositorio. No se publicó nada.",
           "not_found": "No se encontró el issue o la pull request. No se publicó nada.",
           "issues_disabled": "Los issues están desactivados en este repositorio. No se publicó nada.",
@@ -6903,7 +6903,7 @@
         "token_exchange_failed": "Slack no terminó de conectarse. Inténtalo de nuevo.",
         "not_configured": "Slack no está disponible en esta versión.",
         "connection_changed": "Tu cuenta o la conexión de Slack cambiaron durante la conexión. Inténtalo de nuevo.",
-        "signed_out": "Inicia sesión en Mutter para conectar Slack.",
+        "signed_out": "Inicia sesión en OpenWhispr para conectar Slack.",
         "policy_blocked": "Tu organización ha desactivado los conectores.",
         "policy_unavailable": "No se pudieron comprobar los ajustes de tu organización. Inténtalo de nuevo."
       },
@@ -6935,7 +6935,7 @@
         "token_exchange_failed": "GitHub no terminó de conectarse. Inténtalo de nuevo.",
         "not_configured": "GitHub no está disponible en esta versión.",
         "connection_changed": "Tu cuenta o la conexión de GitHub cambiaron durante la conexión. Inténtalo de nuevo.",
-        "signed_out": "Inicia sesión en Mutter para conectar GitHub.",
+        "signed_out": "Inicia sesión en OpenWhispr para conectar GitHub.",
         "policy_blocked": "Tu organización ha desactivado los conectores.",
         "policy_unavailable": "No se pudieron comprobar los ajustes de tu organización. Inténtalo de nuevo.",
         "code_expired": "El código caducó. Inténtalo de nuevo.",
@@ -6975,7 +6975,7 @@
         "token_exchange_failed": "Google no terminó de conectarse. Inténtalo de nuevo.",
         "not_configured": "Gmail no está disponible en esta versión.",
         "connection_changed": "Tu cuenta o la conexión de Gmail cambiaron durante la conexión. Inténtalo de nuevo.",
-        "signed_out": "Inicia sesión en Mutter para conectar Gmail.",
+        "signed_out": "Inicia sesión en OpenWhispr para conectar Gmail.",
         "policy_blocked": "Tu organización ha desactivado los conectores.",
         "policy_unavailable": "No se pudieron comprobar los ajustes de tu organización. Inténtalo de nuevo.",
         "permission_not_granted": "Gmail no se conectó porque no se concedió el permiso para enviar correos. Vuelve a conectar y deja ese permiso marcado.",
@@ -7008,7 +7008,7 @@
         "token_exchange_failed": "Linear no terminó de conectarse. Inténtalo de nuevo.",
         "not_configured": "Linear no está disponible en esta versión.",
         "connection_changed": "Tu cuenta o la conexión de Linear cambiaron durante la conexión. Inténtalo de nuevo.",
-        "signed_out": "Inicia sesión en Mutter para conectar Linear.",
+        "signed_out": "Inicia sesión en OpenWhispr para conectar Linear.",
         "policy_blocked": "Tu organización ha desactivado los conectores.",
         "policy_unavailable": "No se pudieron comprobar los ajustes de tu organización. Inténtalo de nuevo.",
         "permission_not_granted": "Linear no se conectó porque no se concedieron todos los permisos. Vuelve a conectar y permítelos todos."
@@ -7105,8 +7105,8 @@
           "connection_changed": "La conexión de GitHub cambió.",
           "credential_save_failed": "No se pudo guardar el inicio de sesión de GitHub en este equipo.",
           "generic": "No funcionó en GitHub.",
-          "not_installed": "La aplicación Mutter de GitHub no está instalada ahí.",
-          "repo_unlisted": "No se pudo confirmar que la aplicación Mutter de GitHub esté instalada ahí.",
+          "not_installed": "La aplicación OpenWhispr de GitHub no está instalada ahí.",
+          "repo_unlisted": "No se pudo confirmar que la aplicación OpenWhispr de GitHub esté instalada ahí.",
           "no_repositories": "Aún no hay repositorios de GitHub elegidos.",
           "forbidden": "Sin permiso en ese repositorio.",
           "not_found": "No se encontró ese issue o pull request.",
@@ -7211,7 +7211,7 @@
         "token_exchange_failed": "Salesforce no terminó de conectarse. Inténtalo de nuevo.",
         "not_configured": "Salesforce no está disponible en esta versión.",
         "connection_changed": "Tu cuenta o la conexión de Salesforce cambiaron durante la conexión. Inténtalo de nuevo.",
-        "signed_out": "Inicia sesión en Mutter para conectar Salesforce.",
+        "signed_out": "Inicia sesión en OpenWhispr para conectar Salesforce.",
         "policy_blocked": "Tu organización ha desactivado los conectores.",
         "policy_unavailable": "No se pudieron comprobar los ajustes de tu organización. Inténtalo de nuevo.",
         "permission_not_granted": "Salesforce no se conectó porque no se concedieron todos los permisos. Vuelve a conectar y permítelos todos.",
@@ -7231,7 +7231,7 @@
         "sourceNote": "De la nota «{{title}}».",
         "sourceNoteUntitled": "De una nota sin título."
       },
-      "provenance": "Fuente: Mutter — {{title}}{{date}}",
+      "provenance": "Fuente: OpenWhispr — {{title}}{{date}}",
       "briefing": {
         "untitledRecord": "Registro de Salesforce seleccionado",
         "retrieved": "Obtenido: {{time}}",
@@ -8400,13 +8400,13 @@
     "review": "Tu enlace se ha guardado para su revisión."
   },
   "wrapped": {
-    "dialogTitle": "2026 Mutter Wrapped",
+    "dialogTitle": "2026 OpenWhispr Wrapped",
     "dialogDescription": "Tu resumen anual de Mutter.",
-    "headerLabel": "Mutter Wrapped",
+    "headerLabel": "OpenWhispr Wrapped",
     "drumroll": "Redoble de tambores...",
     "banner": {
       "badge": "2026 Wrapped",
-      "title": "Tu Mutter Wrapped 2026 está listo",
+      "title": "Tu OpenWhispr Wrapped 2026 está listo",
       "cta": "Abrir 2026"
     },
     "actions": {
@@ -8472,7 +8472,7 @@
         "sub": "De tu voz, transcripciones o reuniones vendidos, compartidos o usados para entrenar IA en 2026."
       },
       "summary": {
-        "eyebrow": "Mi Mutter Wrapped 2026",
+        "eyebrow": "Mi OpenWhispr Wrapped 2026",
         "question": "Nada que ver\naquí. Literal.",
         "sub": "Dictado privado y notas de reuniones que solo te pertenecen a ti."
       },
@@ -8534,7 +8534,7 @@
     "modelFootnote": "Usa tu modelo de limpieza de dictado, incluso cuando la limpieza automática está desactivada.",
     "openModelSettings": "Ajustes del modelo",
     "cleanupOffModelNotice": "La limpieza automática está desactivada, pero este modelo sigue usándose para tus reescrituras.",
-    "cleanupOnlyModelsNotice": "Los modelos creados solo para limpiar dictados, como Mutter Text Edit, no pueden ejecutar reescrituras.",
+    "cleanupOnlyModelsNotice": "Los modelos creados solo para limpiar dictados, como OpenWhispr Text Edit, no pueden ejecutar reescrituras.",
     "editor": {
       "createTitle": "Nueva reescritura",
       "editTitle": "Editar reescritura",
@@ -8701,29 +8701,29 @@
       "managedErrorTitle": "Ruta de IA de la organización no disponible",
       "managedErrorBody": "No se pudo cargar el modelo de IA administrado por tu organización. Revisa los ajustes de Modelo de lenguaje o contacta con tu administrador.",
       "needsVisionTitle": "Necesita un modelo con visión",
-      "needsVisionBody": "Contexto de pantalla requiere un modelo que lea imágenes. Cambia a Mutter Cloud o configura un proveedor con visión en Modelo de lenguaje.",
+      "needsVisionBody": "Contexto de pantalla requiere un modelo que lea imágenes. Cambia a OpenWhispr Cloud o configura un proveedor con visión en Modelo de lenguaje.",
       "needsVisionBodyNoCloud": "Contexto de pantalla requiere un proveedor con visión. Configúralo en los ajustes de Modelo de lenguaje.",
       "missingCleanupModelTitle": "Descargar un modelo de limpieza",
-      "missingCleanupModelBody": "Descarga el modelo local de limpieza recomendado para tu equipo o cambia a Mutter Cloud.",
+      "missingCleanupModelBody": "Descarga el modelo local de limpieza recomendado para tu equipo o cambia a OpenWhispr Cloud.",
       "missingAssistantModelTitle": "Descargar un modelo de asistente",
-      "missingAssistantModelBody": "Esta función necesita un modelo de lenguaje de propósito general. Descarga el modelo local recomendado para tu equipo o cambia a Mutter Cloud.",
+      "missingAssistantModelBody": "Esta función necesita un modelo de lenguaje de propósito general. Descarga el modelo local recomendado para tu equipo o cambia a OpenWhispr Cloud.",
       "cleanupOnlyTitle": "Necesita un modelo de propósito general",
-      "cleanupOnlyBody": "Tu modelo local actual solo limpia dictados. Descarga el modelo general recomendado o cambia a Mutter Cloud.",
+      "cleanupOnlyBody": "Tu modelo local actual solo limpia dictados. Descarga el modelo general recomendado o cambia a OpenWhispr Cloud.",
       "activateDownloaded": "Usar {{model}}",
       "downloadRecommended": "Descargar {{model}} ({{size}})",
       "downloadingModel": "Descargando {{model}}…",
-      "useCloud": "Usar Mutter Cloud",
+      "useCloud": "Usar OpenWhispr Cloud",
       "openModelSettings": "Abrir ajustes de Modelo de lenguaje",
       "modelReadyToast": "Modelo listo y activado",
-      "switchedToCloudToast": "Procesamiento de IA cambiado a Mutter Cloud",
+      "switchedToCloudToast": "Procesamiento de IA cambiado a OpenWhispr Cloud",
       "machineTooSmallTitle": "Modelo local no disponible en este equipo",
-      "machineTooSmallBody": "{{model}} requiere más memoria de la disponible en este equipo. Usa Mutter Cloud o una clave API.",
+      "machineTooSmallBody": "{{model}} requiere más memoria de la disponible en este equipo. Usa OpenWhispr Cloud o una clave API.",
       "machineTooSmallBodyNoCloud": "{{model}} requiere más memoria de la disponible en este equipo. Elige otro modelo en Modelo de lenguaje.",
       "machineTooSlowTitle": "El modelo local es demasiado lento en este equipo",
-      "machineTooSlowBody": "{{model}} es demasiado pesado para ejecutarse con fluidez aquí. Usa Mutter Cloud o una clave API.",
+      "machineTooSlowBody": "{{model}} es demasiado pesado para ejecutarse con fluidez aquí. Usa OpenWhispr Cloud o una clave API.",
       "machineTooSlowBodyNoCloud": "{{model}} es demasiado pesado para ejecutarse con fluidez aquí. Elige otro modelo en Modelo de lenguaje.",
-      "signInTitle": "Inicia sesión para usar Mutter Cloud",
-      "signInBody": "Tus ajustes de IA usan Mutter Cloud. Inicia sesión o elige un modelo local o con clave API.",
+      "signInTitle": "Inicia sesión para usar OpenWhispr Cloud",
+      "signInBody": "Tus ajustes de IA usan OpenWhispr Cloud. Inicia sesión o elige un modelo local o con clave API.",
       "signInAction": "Abrir ajustes de Perfil",
       "configureModelTitle": "Configurar un modelo de IA",
       "configureModelBody": "Elige un modelo Cloud, de API o local en los ajustes de Modelo de lenguaje para usar esta función.",
