@@ -153,6 +153,8 @@ function desktopShot(name) {
         "$g.CopyFromScreen($b.Left,$b.Top,0,0,$bmp.Size);" +
         `$bmp.Save('${file.replace(/'/g, "''")}')`;
       execFileSync("powershell", ["-NoProfile", "-Command", ps], { timeout: 20000 });
+    } else if (process.platform === "darwin") {
+      execFileSync("screencapture", ["-x", file], { timeout: 20000 });
     } else {
       execFileSync("import", ["-window", "root", file], { timeout: 20000 });
     }
@@ -168,6 +170,90 @@ const clickLabel = (s, label) =>
   s.evaluate(
     `(() => { const el = document.querySelector('[aria-label=${JSON.stringify(label)}]'); if (!el) return false; el.click(); return true; })()`
   );
+
+// The redesign's look, read from the live page rather than the source: the black
+// canvas, white headline text, the one orange accent actually painted on screen,
+// the Mutter motion and the bundled Geist font. Colours go through a 1-pixel canvas
+// so hex, rgb(), color() and oklch() values all compare the same way.
+const THEME_PROBE = `(() => {
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 1;
+  const cx = cv.getContext("2d", { willReadFrequently: true });
+  const px = (c) => {
+    cx.clearRect(0, 0, 1, 1);
+    cx.fillStyle = "rgba(0,0,0,0)";
+    cx.fillStyle = c;
+    cx.fillRect(0, 0, 1, 1);
+    return Array.from(cx.getImageData(0, 0, 1, 1).data);
+  };
+  const isOrange = ([r, g, b, a]) => a >= 100 && r >= 240 && g >= 90 && g <= 125 && b <= 45;
+  const opaqueBg = (el) => {
+    for (let n = el; n; n = n.parentElement) {
+      const c = px(getComputedStyle(n).backgroundColor);
+      if (c[3] >= 250) return c;
+    }
+    return px(getComputedStyle(document.body).backgroundColor);
+  };
+  const root = getComputedStyle(document.documentElement);
+  const nav = document.querySelector('nav[aria-label="Main"]');
+  const points = [[0.62, 0.5], [0.97, 0.06], [0.97, 0.94], [0.5, 0.97], [0.35, 0.3]];
+  const samples = points.map(([x, y]) => {
+    const el = document.elementFromPoint(Math.round(innerWidth * x), Math.round(innerHeight * y));
+    return el ? opaqueBg(el) : null;
+  });
+  const els = Array.from(document.querySelectorAll("body *"));
+  let orange = 0;
+  let orangeUi = 0;
+  const orangeSamples = [];
+  let animated = new Set();
+  for (const el of els) {
+    const st = getComputedStyle(el);
+    if (st.animationName && st.animationName.includes("mutter-")) animated.add(st.animationName);
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1 || st.visibility === "hidden" || st.opacity === "0") continue;
+    const hit = [st.color, st.backgroundColor, st.borderTopColor, st.borderLeftColor, st.fill, st.stroke]
+      .some((c) => c && c !== "none" && isOrange(px(c)));
+    if (hit) {
+      orange++;
+      if (!el.closest("svg")) {
+        orangeUi++;
+        if (orangeSamples.length < 4) orangeSamples.push(el.tagName.toLowerCase() + ":" + (el.innerText || "").trim().slice(0, 30));
+      }
+    }
+  }
+  const heads = els.filter((el) => /^H[1-3]$/.test(el.tagName) || (el.classList && el.classList.contains("mutter-title")));
+  const head = heads.find((el) => el.getBoundingClientRect().height > 0) || null;
+  return {
+    tokens: { bg: root.getPropertyValue("--mutter-bg").trim().toLowerCase(), accent: root.getPropertyValue("--mutter-accent").trim().toLowerCase() },
+    railBg: nav ? opaqueBg(nav.parentElement) : null,
+    bgSamples: samples,
+    headText: head ? { text: head.innerText.slice(0, 60), color: px(getComputedStyle(head).color) } : null,
+    orange, orangeUi, orangeSamples,
+    animations: Array.from(animated).slice(0, 6),
+    geist: Array.from(document.fonts).some((f) => f.family.includes("Geist") && f.status === "loaded"),
+    bodyFont: getComputedStyle(document.body).fontFamily.slice(0, 40),
+  };
+})()`;
+
+async function checkTheme(session, where, { rail, orangeControl = false }) {
+  const t = await session.evaluate(THEME_PROBE).catch((error) => ({ error: error.message }));
+  results.theme = results.theme || {};
+  results.theme[where] = t;
+  if (t.error) {
+    check(`${where}: theme probe ran`, false, t.error);
+    return;
+  }
+  // #000 canvas up to the #1F1F1F top surface.
+  const dark = (c) => !!c && c[0] <= 34 && c[1] <= 34 && c[2] <= 34;
+  check(`${where}: Mutter colour tokens (black #000000, orange #ff6b1a)`, t.tokens.bg === "#000000" && t.tokens.accent === "#ff6b1a", JSON.stringify(t.tokens));
+  if (rail) check(`${where}: side rail is painted black`, dark(t.railBg) && t.railBg[0] === 0, JSON.stringify(t.railBg));
+  check(`${where}: page background is black/near-black`, t.bgSamples.filter(dark).length >= 3, JSON.stringify(t.bgSamples));
+  check(`${where}: headline text is white`, !!t.headText && t.headText.color.slice(0, 3).every((v) => v >= 220), JSON.stringify(t.headText));
+  check(`${where}: orange accent is on screen`, t.orange >= 1, `${t.orange} elements, ${t.orangeUi} outside the logo ${JSON.stringify(t.orangeSamples)}`);
+  if (orangeControl) check(`${where}: main action is orange`, t.orangeUi >= 1, JSON.stringify(t.orangeSamples));
+  check(`${where}: Mutter animations applied`, t.animations.length >= 1, JSON.stringify(t.animations));
+  check(`${where}: bundled Geist font in use`, t.geist && /Geist/.test(t.bodyFont), t.bodyFont);
+}
 
 async function waitForPanel() {
   const target = await waitFor(
@@ -231,6 +317,8 @@ async function runFirst() {
   desktopShot("01-desktop-first-launch");
   const firstText = await text(panel);
   check("first launch opens onboarding (no main rail yet)", !(await hasRail(panel)), firstText.slice(0, 160));
+  check("onboarding is Mutter's (\"Talk. Mutter types.\")", firstText.includes("Mutter types"), firstText.slice(0, 160));
+  await checkTheme(panel, "onboarding", { rail: false, orangeControl: true });
 
   const saved = await panel.evaluate(`(async () => {
     const rows = ${JSON.stringify(SEED)};
@@ -274,6 +362,7 @@ async function runFirst() {
   await shot(panel, "02-home");
   const home = await text(panel);
   check("home lists the saved dictations", home.includes("final deck by Friday"), home.slice(0, 200));
+  await checkTheme(panel, "home", { rail: true });
 
   check("history tab opens", await clickLabel(panel, "History"));
   await sleep(3000);
@@ -284,6 +373,7 @@ async function runFirst() {
     history.includes("Grocery list") && history.includes("मीटिंग") && /retry/i.test(history),
     history.slice(0, 300)
   );
+  await checkTheme(panel, "history", { rail: true });
 
   // Retry with no speech key: the app should say what is missing, not crash or hang.
   const retried = await panel.evaluate(

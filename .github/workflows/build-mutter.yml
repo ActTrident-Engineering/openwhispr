@@ -246,8 +246,8 @@ jobs:
           path: smoke
           retention-days: 14
 
-  # Hosted Apple-silicon runners were never assigned in earlier runs ("capacity
-  # constraints"), so an Intel build runs beside the arm64 one.
+  # Hosted Apple-silicon runners were never assigned to this repo ("capacity
+  # constraints"), so both Mac builds run on the Intel runner (arm64 cross-built).
   macos:
     name: macOS ${{ matrix.arch }} on ${{ matrix.runner }} (unsigned)
     runs-on: ${{ matrix.runner }}
@@ -353,4 +353,60 @@ jobs:
             dist/*.dmg
             dist/*.zip
           if-no-files-found: error
+          retention-days: 14
+
+  # Installs the Intel app from its dmg and runs the same two-phase smoke test.
+  # The arm64 app can't run here: no Apple-silicon runner is ever assigned.
+  smoke-macos:
+    name: Smoke test (installed Intel Mac app)
+    needs: macos
+    runs-on: macos-15-intel
+    timeout-minutes: 40
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: mutter-macos-x64-macos-15-intel
+          path: macbuild
+
+      - name: Install from the dmg
+        run: |
+          DMG=$(ls macbuild/*.dmg | head -n1)
+          echo "dmg: $DMG"
+          hdiutil attach -nobrowse -noautoopen -mountpoint /Volumes/MutterSmoke "$DMG"
+          ls /Volumes/MutterSmoke
+          ditto /Volumes/MutterSmoke/Mutter.app /Applications/Mutter.app
+          hdiutil detach /Volumes/MutterSmoke
+          xattr -dr com.apple.quarantine /Applications/Mutter.app || true
+          echo "MUTTER_EXE=/Applications/Mutter.app/Contents/MacOS/Mutter" >> "$GITHUB_ENV"
+
+      - name: Make a spoken test clip
+        continue-on-error: true
+        run: |
+          say -o "$RUNNER_TEMP/speech.aiff" "Can you send me the report by Thursday? No wait, Friday. Thanks."
+          afconvert -f WAVE -d LEI16@16000 -c 1 "$RUNNER_TEMP/speech.aiff" "$RUNNER_TEMP/speech.wav"
+          echo "SMOKE_SPEECH_WAV=$RUNNER_TEMP/speech.wav" >> "$GITHUB_ENV"
+
+      - name: First launch
+        run: node scripts/mutter-smoke.mjs first "$MUTTER_EXE" smoke
+
+      - name: Relaunch and check saved state
+        if: ${{ !cancelled() }}
+        run: node scripts/mutter-smoke.mjs second "$MUTTER_EXE" smoke
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutter-smoke-macos
+          path: smoke
           retention-days: 14
