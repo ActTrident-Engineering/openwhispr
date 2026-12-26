@@ -165,6 +165,9 @@ function desktopShot(name) {
 }
 
 const text = (s) => s.evaluate("document.body ? document.body.innerText : ''");
+const OPEN_DIALOG = `[...document.querySelectorAll('[role="dialog"],[role="alertdialog"]')].filter((d) => d.getBoundingClientRect().height > 0)`;
+const hasOpenDialog = (s) => s.evaluate(`${OPEN_DIALOG}.length > 0`);
+const dialogText = (s) => s.evaluate(`${OPEN_DIALOG}.map((d) => d.innerText.slice(0, 120)).join(" | ")`);
 const hasRail = (s) => s.evaluate("!!document.querySelector('nav[aria-label=\"Main\"]')");
 const clickLabel = (s, label) =>
   s.evaluate(
@@ -355,7 +358,11 @@ async function runFirst() {
   })()`);
   check("keeps the raw recording of a failed dictation", audio.ok, JSON.stringify(audio));
 
-  await panel.evaluate(`(() => {
+  // What finishing Mutter's onboarding stores (MutterOnboarding finish()), minus the
+  // shortcut registration: without markBundleMigrated a Mac shows the "Welcome back"
+  // dialog meant for people moving from an older bundle.
+  await panel.evaluate(`(async () => {
+    await window.electronAPI.markBundleMigrated?.();
     localStorage.setItem("onboardingCompleted", "true");
     localStorage.setItem("authenticationSkipped", "true");
     localStorage.setItem("skipAuth", "true");
@@ -368,6 +375,7 @@ async function runFirst() {
   await shot(panel, "02-home");
   const home = await text(panel);
   check("home lists the saved dictations", home.includes("final deck by Friday"), home.slice(0, 200));
+  check("no dialog covers Home after onboarding", !(await hasOpenDialog(panel)), await dialogText(panel));
   await checkTheme(panel, "home", { rail: true });
 
   check("history tab opens", await clickLabel(panel, "History"));
@@ -428,6 +436,7 @@ async function runSecond() {
   await shot(panel, "10-restart-home");
   desktopShot("10-desktop-restart");
   check("restart skips onboarding (finished state kept)", await hasRail(panel));
+  check("no dialog covers Home after a restart", !(await hasOpenDialog(panel)), await dialogText(panel));
   const rows = await panel.evaluate("window.electronAPI.getTranscriptions(50)");
   const texts = (rows || []).map((r) => r.text || "");
   const failedRows = (rows || []).filter((r) => r.status === "failed");
