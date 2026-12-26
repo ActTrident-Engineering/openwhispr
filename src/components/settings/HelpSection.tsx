@@ -161,9 +161,15 @@ export default function HelpSection({ onOpenExploreGuide }: HelpSectionProps = {
     <div className="space-y-5">
       <header className="space-y-1">
         <h2 className="text-lg font-medium text-primary">
-          {t("settingsModal.sections.help.label")}
+          {SHOW_UPSTREAM_SUPPORT
+            ? t("settingsModal.sections.help.label")
+            : t("mutter.about.navLabel")}
         </h2>
-        <p className="text-sm text-secondary">{t("settingsModal.sections.help.description")}</p>
+        <p className="text-sm text-secondary">
+          {SHOW_UPSTREAM_SUPPORT
+            ? t("settingsModal.sections.help.description")
+            : t("mutter.about.description")}
+        </p>
       </header>
 
       <AboutMutter />

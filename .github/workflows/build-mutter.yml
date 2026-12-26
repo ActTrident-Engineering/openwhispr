@@ -88,6 +88,9 @@ jobs:
       CXXFLAGS: "-march=x86-64 -mtune=generic"
       CC: clang-15
       CXX: clang++-15
+      # release.yml checks the packaged SQLite on older CPUs under QEMU; these
+      # test builds skip that check (afterPack wants it set either way).
+      OPENWHISPR_VERIFY_SQLITE_BASELINE: "0"
     steps:
       - uses: actions/checkout@v7
 

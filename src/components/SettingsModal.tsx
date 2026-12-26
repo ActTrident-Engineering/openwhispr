@@ -115,9 +115,13 @@ export default function SettingsModal({
     () =>
       nav.map(({ id, group }) => ({
         id,
-        label: t(`settingsModal.sections.${id}.label`),
+        // Mutter: Help holds About and the OpenWhispr credit, so it is named that.
+        label: id === "help" ? t("mutter.about.navLabel") : t(`settingsModal.sections.${id}.label`),
         icon: SECTION_ICONS[id],
-        description: t(`settingsModal.sections.${id}.description`),
+        description:
+          id === "help"
+            ? t("mutter.about.description")
+            : t(`settingsModal.sections.${id}.description`),
         group: t(`settingsModal.groups.${group}`),
       })),
     [nav, t]

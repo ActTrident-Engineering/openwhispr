@@ -9269,7 +9269,9 @@
       "version": "Version {{version}}",
       "creditTitle": "Built on OpenWhispr",
       "credit": "Mutter is a fork of OpenWhispr, used under the MIT licence. Copyright (c) 2024 OpenWhispr Team.",
-      "viewProject": "View OpenWhispr"
+      "viewProject": "View OpenWhispr",
+      "navLabel": "About",
+      "description": "Version, licence and credits."
     },
     "updates": {
       "off": "Automatic updates are off in this build. New versions come as a fresh download."
