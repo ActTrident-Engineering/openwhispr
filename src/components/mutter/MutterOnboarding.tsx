@@ -227,17 +227,14 @@ export default function MutterOnboarding({
     }
   });
   const index = steps.indexOf(step);
-  const go = useCallback(
-    (next: StepId) => {
-      setStep(next);
-      try {
-        localStorage.setItem(STEP_KEY, next);
-      } catch {
-        // Resume is a convenience only.
-      }
-    },
-    []
-  );
+  const go = useCallback((next: StepId) => {
+    setStep(next);
+    try {
+      localStorage.setItem(STEP_KEY, next);
+    } catch {
+      // Resume is a convenience only.
+    }
+  }, []);
   const next = () => go(steps[Math.min(steps.length - 1, index + 1)]);
   const back = () => go(steps[Math.max(0, index - 1)]);
 
@@ -434,7 +431,9 @@ export default function MutterOnboarding({
           <p className="text-center text-[13px] text-[#8A8A8A]">
             {permissions.micPermissionGranted
               ? t("mutter.onboarding.mic.granted")
-              : (permissions.micPermissionError ?? permissionNote ?? t("mutter.onboarding.mic.hint"))}
+              : (permissions.micPermissionError ??
+                permissionNote ??
+                t("mutter.onboarding.mic.hint"))}
           </p>
         </div>
       );
@@ -723,7 +722,10 @@ export default function MutterOnboarding({
           <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#111111]">
             {[
               [t("mutter.onboarding.done.shortcut"), keys.join(" + ")],
-              [t("mutter.onboarding.done.language"), languageLabel(store.preferredLanguage || "auto")],
+              [
+                t("mutter.onboarding.done.language"),
+                languageLabel(store.preferredLanguage || "auto"),
+              ],
               [
                 t("mutter.onboarding.done.speech"),
                 keyFor(provider) ? providerName(provider) : t("mutter.onboarding.done.noKey"),
@@ -765,7 +767,10 @@ export default function MutterOnboarding({
   return (
     <div className="flex h-screen flex-col bg-black text-white">
       <header
-        className={cn("relative flex h-12 shrink-0 items-center px-4", platform === "darwin" && "ps-20")}
+        className={cn(
+          "relative flex h-12 shrink-0 items-center px-4",
+          platform === "darwin" && "ps-20"
+        )}
         style={{ WebkitAppRegion: "drag" } as React.CSSProperties}
         data-window-drag-zone=""
       >

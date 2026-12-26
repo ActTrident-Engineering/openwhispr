@@ -1,14 +1,15 @@
 {
-  "appId": "com.gizmolabs.openwhispr",
+  "appId": "com.mutter.desktop",
   "afterPack": "scripts/afterPack.js",
   "afterSign": "scripts/afterSign.js",
   "extraMetadata": {
-    "windowsTrayIdentity": true
+    "windowsTrayIdentity": false
   },
-  "productName": "OpenWhispr",
+  "productName": "Mutter",
+  "copyright": "Mutter is built on OpenWhispr. Copyright (c) 2024 OpenWhispr Team. MIT licence.",
   "protocols": {
-    "name": "OpenWhispr Protocol",
-    "schemes": ["openwhispr"]
+    "name": "Mutter Protocol",
+    "schemes": ["mutter"]
   },
   "directories": {
     "output": "dist"
@@ -110,6 +111,7 @@
   ],
   "extraResources": [
     ".env",
+    "LICENSE",
     {
       "from": "src/assets",
       "to": "src/assets",
@@ -183,35 +185,22 @@
     "hardenedRuntime": true,
     "entitlements": "resources/mac/entitlements.mac.plist",
     "entitlementsInherit": "resources/mac/entitlements.mac.plist",
-    "identity": "Gizmo Labs Inc. (T832773L2J)",
-    "notarize": true,
-    "extraResources": [
-      {
-        "from": "src/assets/Assets.car",
-        "to": "Assets.car"
-      }
-    ],
+    "identity": null,
+    "notarize": false,
     "extendInfo": {
       "LSUIElement": false,
-      "CFBundleIconName": "openwhispr",
-      "NSMicrophoneUsageDescription": "OpenWhispr uses the microphone to capture your voice for transcription.",
-      "NSAudioCaptureUsageDescription": "OpenWhispr uses system audio to capture other participants' audio from calls and meetings.",
-      "NSAccessibilityUsageDescription": "OpenWhispr needs accessibility permissions to paste transcribed text into other applications.",
-      "NSCalendarsUsageDescription": "OpenWhispr reads your calendar to detect upcoming meetings and link meeting notes to events.",
-      "NSCalendarsFullAccessUsageDescription": "OpenWhispr reads your calendar to detect upcoming meetings and link meeting notes to events.",
-      "NSAppleEventsUsageDescription": "OpenWhispr uses Apple Events to import your notes from Apple Notes when you request a quick import."
+      "NSMicrophoneUsageDescription": "Mutter uses the microphone to capture your voice for transcription.",
+      "NSAudioCaptureUsageDescription": "Mutter uses system audio to capture other participants' audio from calls and meetings.",
+      "NSAccessibilityUsageDescription": "Mutter needs accessibility permissions to paste transcribed text into other applications.",
+      "NSCalendarsUsageDescription": "Mutter reads your calendar to detect upcoming meetings and link meeting notes to events.",
+      "NSCalendarsFullAccessUsageDescription": "Mutter reads your calendar to detect upcoming meetings and link meeting notes to events.",
+      "NSAppleEventsUsageDescription": "Mutter uses Apple Events to import your notes from Apple Notes when you request a quick import."
     }
   },
   "win": {
     "target": ["nsis"],
     "icon": "src/assets/icon.ico",
-    "forceCodeSigning": true,
-    "azureSignOptions": {
-      "endpoint": "https://eus.codesigning.azure.net/",
-      "certificateProfileName": "openwhispr-release",
-      "codeSigningAccountName": "OpenWhispr",
-      "publisherName": "CN=Gizmo Labs Inc., O=Gizmo Labs Inc., L=Wilmington, S=Delaware, C=US"
-    }
+    "forceCodeSigning": false
   },
   "linux": {
     "target": ["AppImage", "deb", "rpm", "tar.gz"],
@@ -294,7 +283,7 @@
     "include": "resources/nsis/installer.nsh"
   },
   "dmg": {
-    "title": "OpenWhispr",
+    "title": "Mutter",
     "icon": "src/assets/icon.icns",
     "background": "resources/mac/dmg-background.png",
     "iconSize": 112,
@@ -317,11 +306,5 @@
       }
     ]
   },
-  "publish": {
-    "provider": "github",
-    "owner": "OpenWhispr",
-    "repo": "openwhispr",
-    "private": false,
-    "releaseType": "draft"
-  }
+  "publish": null
 }

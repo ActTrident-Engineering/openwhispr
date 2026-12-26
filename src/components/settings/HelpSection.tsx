@@ -6,6 +6,7 @@ import { useCopyFeedback } from "../../hooks/useCopyFeedback";
 import { AUTH_URL } from "../../lib/auth";
 import {
   DISCORD_URL,
+  GITHUB_REPO_URL,
   HELP_CENTER_URL,
   SUPPORT_EMAIL,
   githubIssueUrl,
@@ -21,6 +22,63 @@ import { requestSignIn } from "../../utils/requestSignIn";
 import { BookOpen, Check, Copy, ExternalLink, Mail, Sparkles } from "../icons";
 import { BillingBlock, BillingBox, BillingRow, PillButton } from "./billing/BillingUi";
 import { FeedbackForm } from "./FeedbackForm";
+import { MutterMark } from "../mutter/MutterMark";
+
+// Mutter: OpenWhispr's help center, support inbox, issue tracker and Discord
+// belong to the upstream project, so they stay in the code but are not shown.
+const SHOW_UPSTREAM_SUPPORT = false;
+
+function AboutMutter(): ReactElement {
+  const { t } = useTranslation();
+  const [version, setVersion] = useState("");
+  useEffect(() => {
+    let alive = true;
+    window.electronAPI
+      ?.getAppVersion?.()
+      .then((result: { version?: string } | string | undefined) => {
+        const value = typeof result === "string" ? result : result?.version;
+        if (alive && value) setVersion(value);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return (
+    <BillingBox>
+      <div className="flex items-center gap-4 p-5">
+        <MutterMark size={40} />
+        <div className="flex min-w-0 flex-col gap-1">
+          <p dir="auto" className="text-[15px] font-semibold text-white">
+            {t("mutter.about.title")}
+          </p>
+          {version && (
+            <p className="mutter-mono text-[12px] text-[#8A8A8A]">
+              {t("mutter.about.version", { version })}
+            </p>
+          )}
+        </div>
+      </div>
+      <BillingRow>
+        <div className="flex min-w-0 flex-col gap-0.5">
+          <p dir="auto" className="text-sm text-primary">
+            {t("mutter.about.creditTitle")}
+          </p>
+          <p dir="auto" className="text-xs leading-relaxed text-secondary">
+            {t("mutter.about.credit")}
+          </p>
+        </div>
+        <PillButton
+          variant="secondary"
+          icon={ExternalLink}
+          onClick={() => openExternalLink(GITHUB_REPO_URL)}
+        >
+          {t("mutter.about.viewProject")}
+        </PillButton>
+      </BillingRow>
+    </BillingBox>
+  );
+}
 
 function DiscordIcon({ className }: { className?: string }): ReactElement {
   return (
@@ -108,109 +166,115 @@ export default function HelpSection({ onOpenExploreGuide }: HelpSectionProps = {
         <p className="text-sm text-secondary">{t("settingsModal.sections.help.description")}</p>
       </header>
 
-      <BillingBox>
-        <LinkRow
-          icon={<BookOpen className="size-4" />}
-          title={t("help.helpCenter.title")}
-          description={t("help.helpCenter.description")}
-          action={t("help.open")}
-          url={HELP_CENTER_URL}
-        />
-        {onOpenExploreGuide && (
-          <BillingRow>
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface-tertiary text-primary/80">
-                <Sparkles className="size-4" />
-              </span>
-              <div className="flex min-w-0 flex-col gap-0.5">
-                <p id={exploreGuideTitleId} dir="auto" className="text-sm text-primary">
-                  {t("help.exploreGuide.title")}
-                </p>
-                <p dir="auto" className="text-xs text-secondary">
-                  {t("help.exploreGuide.description")}
-                </p>
-              </div>
-            </div>
-            <PillButton
-              variant="secondary"
-              aria-describedby={exploreGuideTitleId}
-              onClick={onOpenExploreGuide}
-            >
-              {t("help.open")}
-            </PillButton>
-          </BillingRow>
-        )}
-      </BillingBox>
+      <AboutMutter />
 
-      <BillingBlock title={t("help.feedback.title")}>
-        <BillingBox>
-          {formEmail ? (
-            <FeedbackForm email={formEmail} diagnostics={diagnostics} />
-          ) : (
-            <div className="flex flex-col gap-4 p-5">
-              <div className="flex flex-col gap-1">
-                <p dir="auto" className="text-sm font-medium text-primary">
-                  {t("help.feedback.email.title")}
-                </p>
-                <p dir="auto" className="text-xs leading-relaxed text-secondary">
-                  {t(
-                    canSignIn
-                      ? "help.feedback.email.description"
-                      : isSignedIn && !localOnly
-                        ? "help.feedback.email.unverifiedDescription"
-                        : "help.feedback.email.localOnlyDescription"
-                  )}
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <PillButton variant="primary" icon={Mail} onClick={() => void emailSupport()}>
-                  {t("help.feedback.email.send")}
-                </PillButton>
-                {/* A mailto: handed to a browser with no mail site set opens nothing, and the OS still reports success. */}
+      {SHOW_UPSTREAM_SUPPORT && (
+        <>
+          <BillingBox>
+            <LinkRow
+              icon={<BookOpen className="size-4" />}
+              title={t("help.helpCenter.title")}
+              description={t("help.helpCenter.description")}
+              action={t("help.open")}
+              url={HELP_CENTER_URL}
+            />
+            {onOpenExploreGuide && (
+              <BillingRow>
+                <div className="flex min-w-0 items-center gap-3">
+                  <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface-tertiary text-primary/80">
+                    <Sparkles className="size-4" />
+                  </span>
+                  <div className="flex min-w-0 flex-col gap-0.5">
+                    <p id={exploreGuideTitleId} dir="auto" className="text-sm text-primary">
+                      {t("help.exploreGuide.title")}
+                    </p>
+                    <p dir="auto" className="text-xs text-secondary">
+                      {t("help.exploreGuide.description")}
+                    </p>
+                  </div>
+                </div>
                 <PillButton
                   variant="secondary"
-                  icon={copied ? Check : Copy}
-                  onClick={() => void copySupportEmail()}
+                  aria-describedby={exploreGuideTitleId}
+                  onClick={onOpenExploreGuide}
                 >
-                  {copied ? t("common.copied") : t("help.feedback.email.copyAddress")}
+                  {t("help.open")}
                 </PillButton>
-                {canSignIn && (
-                  <PillButton variant="secondary" onClick={requestSignIn}>
-                    {t("help.feedback.email.signIn")}
-                  </PillButton>
-                )}
-              </div>
-            </div>
-          )}
-        </BillingBox>
-      </BillingBlock>
+              </BillingRow>
+            )}
+          </BillingBox>
 
-      <BillingBlock title={t("help.community.title")}>
-        <BillingBox>
-          <LinkRow
-            icon={
-              <img
-                src={githubMark}
-                alt=""
-                aria-hidden="true"
-                draggable={false}
-                className="size-4 select-none icon-monochrome"
+          <BillingBlock title={t("help.feedback.title")}>
+            <BillingBox>
+              {formEmail ? (
+                <FeedbackForm email={formEmail} diagnostics={diagnostics} />
+              ) : (
+                <div className="flex flex-col gap-4 p-5">
+                  <div className="flex flex-col gap-1">
+                    <p dir="auto" className="text-sm font-medium text-primary">
+                      {t("help.feedback.email.title")}
+                    </p>
+                    <p dir="auto" className="text-xs leading-relaxed text-secondary">
+                      {t(
+                        canSignIn
+                          ? "help.feedback.email.description"
+                          : isSignedIn && !localOnly
+                            ? "help.feedback.email.unverifiedDescription"
+                            : "help.feedback.email.localOnlyDescription"
+                      )}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <PillButton variant="primary" icon={Mail} onClick={() => void emailSupport()}>
+                      {t("help.feedback.email.send")}
+                    </PillButton>
+                    {/* A mailto: handed to a browser with no mail site set opens nothing, and the OS still reports success. */}
+                    <PillButton
+                      variant="secondary"
+                      icon={copied ? Check : Copy}
+                      onClick={() => void copySupportEmail()}
+                    >
+                      {copied ? t("common.copied") : t("help.feedback.email.copyAddress")}
+                    </PillButton>
+                    {canSignIn && (
+                      <PillButton variant="secondary" onClick={requestSignIn}>
+                        {t("help.feedback.email.signIn")}
+                      </PillButton>
+                    )}
+                  </div>
+                </div>
+              )}
+            </BillingBox>
+          </BillingBlock>
+
+          <BillingBlock title={t("help.community.title")}>
+            <BillingBox>
+              <LinkRow
+                icon={
+                  <img
+                    src={githubMark}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="size-4 select-none icon-monochrome"
+                  />
+                }
+                title={t("help.community.github.title")}
+                description={t("help.community.github.description")}
+                action={t("help.community.github.action")}
+                url={githubIssueUrl(diagnostics)}
               />
-            }
-            title={t("help.community.github.title")}
-            description={t("help.community.github.description")}
-            action={t("help.community.github.action")}
-            url={githubIssueUrl(diagnostics)}
-          />
-          <LinkRow
-            icon={<DiscordIcon className="size-4" />}
-            title={t("help.community.discord.title")}
-            description={t("help.community.discord.description")}
-            action={t("help.community.discord.action")}
-            url={DISCORD_URL}
-          />
-        </BillingBox>
-      </BillingBlock>
+              <LinkRow
+                icon={<DiscordIcon className="size-4" />}
+                title={t("help.community.discord.title")}
+                description={t("help.community.discord.description")}
+                action={t("help.community.discord.action")}
+                url={DISCORD_URL}
+              />
+            </BillingBox>
+          </BillingBlock>
+        </>
+      )}
     </div>
   );
 }

@@ -1773,9 +1773,7 @@ export default function ControlPanel({
 
       <div className="flex flex-1 overflow-hidden bg-black">
         <MutterRail
-          activeView={
-            activeView === "history" || activeView === "dictionary" ? activeView : "home"
-          }
+          activeView={activeView === "history" || activeView === "dictionary" ? activeView : "home"}
           onViewChange={(view) => handleSelectControlPanelView(view)}
           onOpenSettings={() => openSettings()}
         />

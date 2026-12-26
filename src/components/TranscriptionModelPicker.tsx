@@ -417,12 +417,13 @@ interface TranscriptionModelPickerProps {
   afterLocalModels?: ReactNode;
 }
 
+// Mutter: Groq and Sarvam lead the list, as in onboarding.
 const CLOUD_PROVIDER_TABS = [
-  { id: "openai", name: "OpenAI" },
   { id: "groq", name: "Groq" },
+  { id: "sarvam", name: "Sarvam AI" },
+  { id: "openai", name: "OpenAI" },
   { id: "xai", name: "xAI" },
   { id: "mistral", name: "Mistral" },
-  { id: "sarvam", name: "Sarvam AI" },
   { id: "gemini", name: "Gemini" },
   { id: "corti", name: "Corti" },
   { id: "tinfoil", name: "Tinfoil" },

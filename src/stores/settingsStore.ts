@@ -2114,7 +2114,7 @@ registerSecretGetter("selfHostedSttHeaders", "selfHostedSttHeaders");
 export const MAX_TRANSLATION_TARGETS = 5;
 
 export const useSettingsStore = create<SettingsState>()((set, get) => ({
-  agentName: readString("agentName", "OpenWhispr").trim() || "OpenWhispr",
+  agentName: readString("agentName", "Mutter").trim() || "Mutter",
   uiLanguage: "en",
   useLocalWhisper: readBoolean("useLocalWhisper", false),
   whisperModel: readString("whisperModel", "base"),
@@ -4990,8 +4990,8 @@ export async function initializeSettings(): Promise<void> {
           key === "audioRetentionDays"
             ? AUDIO_RETENTION_FOREVER_DAYS
             : key === "annotateCaptureRetentionDays"
-            ? 30
-            : (latest as unknown as Record<string, unknown>)[key];
+              ? 30
+              : (latest as unknown as Record<string, unknown>)[key];
       } else if (key === "audioRetentionDays") {
         value = Math.round(parsed);
       } else if (key === "annotateCaptureRetentionDays") {

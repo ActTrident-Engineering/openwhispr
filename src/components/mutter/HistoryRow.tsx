@@ -138,7 +138,13 @@ export function HistoryRow({
           ) : playing ? (
             <Pause size={15} fill="currentColor" strokeWidth={0} aria-hidden="true" />
           ) : hasAudio ? (
-            <Play size={15} fill="currentColor" strokeWidth={0} className="ms-0.5" aria-hidden="true" />
+            <Play
+              size={15}
+              fill="currentColor"
+              strokeWidth={0}
+              className="ms-0.5"
+              aria-hidden="true"
+            />
           ) : (
             <MicOff size={15} strokeWidth={1.8} aria-hidden="true" />
           )}
@@ -200,7 +206,9 @@ export function HistoryRow({
               className={cn(
                 "h-8 px-3 text-[13px]",
                 // Failed rows always show it; on others it appears with the row.
-                !isFailed && compact && "opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100"
+                !isFailed &&
+                  compact &&
+                  "opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100"
               )}
               aria-label={t("mutter.history.retryLabel")}
             >
@@ -265,7 +273,9 @@ export function HistoryRow({
             <WordReveal text={text} className="text-[15.5px] leading-[1.65] text-[#EDEDED]" />
           ) : (
             <p className="text-[14px] text-[#A3A3A3]">
-              {isFailed ? item.error_message || t("mutter.history.failedHint") : t("mutter.history.emptyTitle")}
+              {isFailed
+                ? item.error_message || t("mutter.history.failedHint")
+                : t("mutter.history.emptyTitle")}
             </p>
           )}
           {showRaw && (

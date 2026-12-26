@@ -31,11 +31,7 @@ function FinalWords({ text }: { text: string }) {
         if (!part || /^\s+$/.test(part)) return part;
         const order = Math.min(word++, 40);
         return (
-          <span
-            key={index}
-            className="mutter-word"
-            style={{ "--w": order } as React.CSSProperties}
-          >
+          <span key={index} className="mutter-word" style={{ "--w": order } as React.CSSProperties}>
             {part}
           </span>
         );

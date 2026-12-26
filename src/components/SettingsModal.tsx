@@ -102,8 +102,8 @@ export default function SettingsModal({
 
   const nav = useMemo(
     () =>
-      buildSettingsNav({ isSignedIn: signedIn, hasWorkspace, canManageSettings }).filter(
-        (entry) => MUTTER_SECTIONS.has(entry.id)
+      buildSettingsNav({ isSignedIn: signedIn, hasWorkspace, canManageSettings }).filter((entry) =>
+        MUTTER_SECTIONS.has(entry.id)
       ),
     [signedIn, hasWorkspace, canManageSettings]
   );

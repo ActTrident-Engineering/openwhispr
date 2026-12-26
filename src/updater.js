@@ -3,13 +3,18 @@ const UpdateHttpExecutor = require("./helpers/updateHttpExecutor");
 
 // electron-updater can only replace an AppImage on Linux; deb, rpm and tar.gz
 // installs are updated by the package manager instead.
-const isUpdaterSupported = process.platform !== "linux" || Boolean(process.env.APPIMAGE);
+const platformSupportsUpdater = process.platform !== "linux" || Boolean(process.env.APPIMAGE);
 
 // For Squirrel.Mac to unpack a downloaded update and check its signature.
 const STAGING_LIMIT_MS = 60 * 1000;
 
 class UpdateManager {
-  constructor({ getPolicy = null, saveBeforeInstall = null } = {}) {
+  // `feed` is electron-updater's feed config. Mutter passes null (no update
+  // feed: OpenWhispr's is switched off), which turns update checks off;
+  // undefined leaves electron-updater on its packaged app-update.yml.
+  constructor({ getPolicy = null, saveBeforeInstall = null, feed } = {}) {
+    this.feed = feed;
+    this.isUpdaterSupported = feed !== null && platformSupportsUpdater;
     this.saveBeforeInstall = saveBeforeInstall;
     this.updateAvailable = false;
     this.updateDownloaded = false;
@@ -72,12 +77,7 @@ class UpdateManager {
     );
     autoUpdater.httpExecutor = this.httpExecutor;
 
-    autoUpdater.setFeedURL({
-      provider: "github",
-      owner: "OpenWhispr",
-      repo: "openwhispr",
-      private: false,
-    });
+    if (this.feed) autoUpdater.setFeedURL(this.feed);
 
     // Use arch-specific update channel on macOS to prevent arm64/x64
     // from downloading mismatched artifacts. Both builds publish to the
@@ -262,7 +262,7 @@ class UpdateManager {
         };
       }
 
-      if (!isUpdaterSupported) {
+      if (!this.isUpdaterSupported) {
         return {
           updateAvailable: false,
           message: "Updates are installed through the system package manager",
@@ -330,7 +330,7 @@ class UpdateManager {
         };
       }
 
-      if (!isUpdaterSupported)
+      if (!this.isUpdaterSupported)
         return {
           success: false,
           message: "Updates are installed through the system package manager",
@@ -399,7 +399,7 @@ class UpdateManager {
         };
       }
 
-      if (!isUpdaterSupported)
+      if (!this.isUpdaterSupported)
         return {
           success: false,
           message: "Updates are installed through the system package manager",
@@ -512,7 +512,7 @@ class UpdateManager {
         effectiveAutoUpdatesEnabled: this._automaticUpdatesSelected(),
         stagedUpdate: this.hasStagedUpdate(),
         isDevelopment: process.env.NODE_ENV === "development",
-        isSupported: isUpdaterSupported,
+        isSupported: this.isUpdaterSupported,
       };
     } catch (error) {
       console.error("❌ Error getting update status:", error);
@@ -532,7 +532,7 @@ class UpdateManager {
   // What the toggle shows: the organization's choice, else the member's.
   _automaticUpdatesSelected() {
     return (
-      isUpdaterSupported &&
+      this.isUpdaterSupported &&
       this.updateMode !== "it_managed" &&
       (this.updateMode === "always_on" || this.autoUpdatesEnabled === true)
     );
@@ -736,7 +736,7 @@ class UpdateManager {
   }
 
   checkForUpdatesOnStartup() {
-    if (process.env.NODE_ENV !== "development" && isUpdaterSupported) {
+    if (process.env.NODE_ENV !== "development" && this.isUpdaterSupported) {
       this.startupCheckTimeout = setTimeout(() => {
         this.startupCheckTimeout = null;
         this._autoCheckForUpdates("Startup");

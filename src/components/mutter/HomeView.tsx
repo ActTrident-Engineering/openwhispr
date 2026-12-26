@@ -148,7 +148,12 @@ export default function HomeView({
             </p>
             <p className="mt-0.5 text-[13.5px] text-[#A3A3A3]">{t("mutter.home.setupBody")}</p>
           </div>
-          <MButton variant="primary" size="md" iconRight={ArrowRight} onClick={onOpenSpeechSettings}>
+          <MButton
+            variant="primary"
+            size="md"
+            iconRight={ArrowRight}
+            onClick={onOpenSpeechSettings}
+          >
             {t("mutter.home.setupAction")}
           </MButton>
         </div>
@@ -180,7 +185,13 @@ export default function HomeView({
           className="mb-3"
           right={
             history.length > 0 ? (
-              <MButton size="sm" variant="ghost" iconRight={ArrowRight} onClick={onOpenHistory} className="h-7 px-2.5 text-[13px]">
+              <MButton
+                size="sm"
+                variant="ghost"
+                iconRight={ArrowRight}
+                onClick={onOpenHistory}
+                className="h-7 px-2.5 text-[13px]"
+              >
                 {t("mutter.home.viewAll")}
               </MButton>
             ) : undefined
@@ -201,7 +212,13 @@ export default function HomeView({
         ) : (
           <ListBlock>
             {recent.map((item) => (
-              <HistoryRow key={item.id} item={item} playback={playback} handlers={handlers} compact />
+              <HistoryRow
+                key={item.id}
+                item={item}
+                playback={playback}
+                handlers={handlers}
+                compact
+              />
             ))}
           </ListBlock>
         )}

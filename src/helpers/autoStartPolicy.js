@@ -10,7 +10,7 @@ const HIDDEN_LAUNCH_FLAG = "--hidden";
 // windowsSandboxStartup.js), so a failure that survives the repair isn't
 // offered the same repair again.
 const SANDBOX_REPAIRED_FLAG = "--openwhispr-permissions-repaired";
-const BASE_WINDOWS_APP_ID = "com.gizmolabs.openwhispr";
+const BASE_WINDOWS_APP_ID = "com.mutter.desktop";
 
 function isCanonicalWindowsLaunchItemName(name, canonicalName) {
   if (!name) return false;

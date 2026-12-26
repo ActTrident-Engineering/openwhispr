@@ -56,11 +56,11 @@ try {
 
 const VALID_CHANNELS = new Set(["development", "staging", "production"]);
 const DEFAULT_OAUTH_PROTOCOL_BY_CHANNEL = {
-  development: "openwhispr-dev",
-  staging: "openwhispr-staging",
-  production: "openwhispr",
+  development: "mutter-dev",
+  staging: "mutter-staging",
+  production: "mutter",
 };
-const BASE_WINDOWS_APP_ID = "com.gizmolabs.openwhispr";
+const BASE_WINDOWS_APP_ID = "com.mutter.desktop";
 const DEFAULT_AUTH_BRIDGE_PORT = 5199;
 
 function isElectronBinaryExec() {
@@ -99,7 +99,7 @@ function configureChannelUserDataPath() {
     return;
   }
 
-  const isolatedPath = path.join(app.getPath("appData"), `OpenWhispr-${APP_CHANNEL}`);
+  const isolatedPath = path.join(app.getPath("appData"), `Mutter-${APP_CHANNEL}`);
   app.setPath("userData", isolatedPath);
 }
 
@@ -300,8 +300,8 @@ const quitSave = createQuitSave({
 });
 
 // Ensure macOS menus use the proper casing for the app name
-if (process.platform === "darwin" && app.getName() !== "OpenWhispr") {
-  app.setName("OpenWhispr");
+if (process.platform === "darwin" && app.getName() !== "Mutter") {
+  app.setName("Mutter");
 }
 
 // Add global error handling for uncaught exceptions
@@ -808,6 +808,9 @@ function initializeCoreManagers() {
   updateManager = new UpdateManager({
     getPolicy: (options) => ipcHandlers?.getUpdatePolicy?.(options) ?? { success: false },
     saveBeforeInstall: quitSave.leave,
+    // Mutter: OpenWhispr's GitHub release feed is switched off. Set Mutter's own
+    // { provider, owner, repo } here when it has one, and updates resume.
+    feed: null,
   });
   updateManager.setWindowManager(windowManager);
   windowsKeyManager = new WindowsKeyManager();

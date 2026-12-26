@@ -10,15 +10,15 @@ const KEY_FIELD: Record<string, string> = {
 export function useSpeechSetupNeeded(): { needed: boolean; provider: string } {
   return useSettingsStore(
     useShallow((s) => {
-    const state = s as unknown as Record<string, unknown>;
-    const provider = String(state.cloudTranscriptionProvider || "groq");
-    if (s.transcriptionMode === "local" || s.transcriptionMode === "self-hosted") {
-      return { needed: false, provider };
-    }
-    if (s.transcriptionMode === "openwhispr") return { needed: true, provider };
-    const field = KEY_FIELD[provider] ?? `${provider}ApiKey`;
-    const key = state[field];
-    return { needed: typeof key === "string" ? key.trim() === "" : false, provider };
+      const state = s as unknown as Record<string, unknown>;
+      const provider = String(state.cloudTranscriptionProvider || "groq");
+      if (s.transcriptionMode === "local" || s.transcriptionMode === "self-hosted") {
+        return { needed: false, provider };
+      }
+      if (s.transcriptionMode === "openwhispr") return { needed: true, provider };
+      const field = KEY_FIELD[provider] ?? `${provider}ApiKey`;
+      const key = state[field];
+      return { needed: typeof key === "string" ? key.trim() === "" : false, provider };
     })
   );
 }

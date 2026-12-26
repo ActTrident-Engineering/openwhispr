@@ -86,7 +86,11 @@ export const SettingsRow: React.FC<SettingsRowProps> = ({
     >
       <div className="min-w-0 flex-1">
         {htmlFor ? (
-          <label id={labelId} htmlFor={htmlFor} className="block text-[14px] font-medium text-white">
+          <label
+            id={labelId}
+            htmlFor={htmlFor}
+            className="block text-[14px] font-medium text-white"
+          >
             {label}
           </label>
         ) : (
@@ -136,11 +140,7 @@ export function SettingsPanelRow({
 }
 
 export function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="mutter-kicker mb-2 ps-1">
-      {children}
-    </div>
-  );
+  return <div className="mutter-kicker mb-2 ps-1">{children}</div>;
 }
 
 export function SectionHeader({
@@ -186,10 +186,15 @@ export function InferenceModeSelector({
   onSelect: (mode: InferenceMode) => void;
 }) {
   const { t } = useTranslation();
+  // Mutter: OpenWhispr Cloud needs an OpenWhispr account, so it is listed only
+  // while it is still the selected mode (e.g. settings carried over).
+  const visibleModes = modes.filter(
+    (mode) => mode.id !== "openwhispr" || activeMode === "openwhispr"
+  );
 
   return (
     <SettingsPanel className="overflow-hidden">
-      {modes.map((mode) => {
+      {visibleModes.map((mode) => {
         const isActive = activeMode === mode.id;
         const isDisabled = !!mode.disabled;
         const isDimmed = isDisabled && !mode.signInRequired;
@@ -205,28 +210,24 @@ export function InferenceModeSelector({
               }`}
             >
               <div
-                className={`w-8 h-8 rounded-md flex items-center justify-center shrink-0 transition-colors ${
-                  isActive
-                    ? "bg-brand-solid/10 dark:bg-brand-solid/15"
-                    : "bg-surface-secondary/60 dark:bg-surface-tertiary group-hover:bg-surface-secondary"
+                className={`w-8 h-8 rounded-[10px] flex items-center justify-center shrink-0 transition-colors ${
+                  isActive ? "bg-[#FF6B1A]" : "bg-[#1F1F1F]"
                 }`}
               >
-                <div
-                  className={`transition-colors ${isActive ? "text-brand-solid" : "text-secondary"}`}
-                >
+                <div className={`transition-colors ${isActive ? "text-black" : "text-[#A3A3A3]"}`}>
                   {mode.icon}
                 </div>
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-medium text-primary">{mode.label}</span>
+                  <span className="text-[14px] font-medium text-white">{mode.label}</span>
                   {isActive && !isDisabled && (
-                    <span className="text-xs font-medium text-brand-solid bg-brand-solid/10 dark:bg-brand-solid/15 px-1.5 py-px rounded-sm">
+                    <span className="mutter-kicker text-[#FF6B1A]">
                       {selectedLabel ?? t("common.active")}
                     </span>
                   )}
                   {mode.signInRequired && (
-                    <span className="text-xs font-medium text-brand-solid bg-brand-solid/10 dark:bg-brand-solid/15 px-1.5 py-px rounded-sm group-hover:underline">
+                    <span className="text-xs font-medium text-[#A3A3A3] group-hover:underline">
                       {t("common.signInRequired")}
                     </span>
                   )}
@@ -236,18 +237,16 @@ export function InferenceModeSelector({
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-secondary/80 mt-0.5">{mode.description}</p>
+                <p className="text-[12.5px] text-[#8A8A8A] mt-0.5">{mode.description}</p>
               </div>
               <div
-                className={`w-4 h-4 rounded-full border-2 shrink-0 transition-colors ${
-                  isActive
-                    ? "border-brand-solid bg-brand-solid"
-                    : "border-hover dark:border-default"
+                className={`w-[18px] h-[18px] rounded-full border-2 shrink-0 transition-colors ${
+                  isActive ? "border-[#FF6B1A] bg-[#FF6B1A]" : "border-white/[0.22]"
                 }`}
               >
                 {isActive && (
                   <div className="w-full h-full flex items-center justify-center">
-                    <div className="w-1.5 h-1.5 rounded-full bg-text-on-solid" />
+                    <div className="w-1.5 h-1.5 rounded-full bg-black" />
                   </div>
                 )}
               </div>

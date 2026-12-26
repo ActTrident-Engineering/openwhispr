@@ -57,7 +57,11 @@ export default function HistoryPage({
       ? t("mutter.history.today")
       : bucket === "yesterday"
         ? t("mutter.history.yesterday")
-        : date.toLocaleDateString(i18n.language, { weekday: "long", day: "numeric", month: "long" });
+        : date.toLocaleDateString(i18n.language, {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          });
 
   return (
     <div className="mx-auto w-full max-w-[920px] px-11 pb-16 pt-9">
@@ -73,9 +77,17 @@ export default function HistoryPage({
         }
       />
 
-      <div className="mutter-rise mt-7 flex flex-wrap items-center gap-3" style={{ ["--i" as string]: 1 }}>
+      <div
+        className="mutter-rise mt-7 flex flex-wrap items-center gap-3"
+        style={{ ["--i" as string]: 1 }}
+      >
         <label className="relative flex h-10 min-w-[240px] flex-1 items-center rounded-full border border-white/[0.08] bg-[#111111] transition-colors focus-within:border-white/[0.2]">
-          <Search size={15} strokeWidth={1.8} className="ms-4 shrink-0 text-[#737373]" aria-hidden="true" />
+          <Search
+            size={15}
+            strokeWidth={1.8}
+            className="ms-4 shrink-0 text-[#737373]"
+            aria-hidden="true"
+          />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
@@ -116,8 +128,16 @@ export default function HistoryPage({
         ) : groups.length === 0 ? (
           <EmptyState
             icon={HistoryIcon}
-            title={query || filter !== "all" ? t("mutter.history.noMatches") : t("mutter.history.emptyTitle")}
-            body={query || filter !== "all" ? t("mutter.history.noMatchesBody") : t("mutter.history.emptyBody")}
+            title={
+              query || filter !== "all"
+                ? t("mutter.history.noMatches")
+                : t("mutter.history.emptyTitle")
+            }
+            body={
+              query || filter !== "all"
+                ? t("mutter.history.noMatchesBody")
+                : t("mutter.history.emptyBody")
+            }
           />
         ) : (
           groups.map((group, index) => (
@@ -130,7 +150,9 @@ export default function HistoryPage({
                 rule
                 className="mb-3"
                 right={
-                  <span className="mutter-mono text-[11px] text-[#737373]">{group.items.length}</span>
+                  <span className="mutter-mono text-[11px] text-[#737373]">
+                    {group.items.length}
+                  </span>
                 }
               >
                 {dayLabel(group.bucket, group.date)}

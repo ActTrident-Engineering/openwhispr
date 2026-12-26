@@ -35,13 +35,7 @@ const BAR_WEIGHT = Array.from({ length: BAR_COUNT }, (_, i) => {
 });
 
 /** Live orange bars driven by the recorder's input level. */
-function MutterWaveform({
-  getLevel,
-  active,
-}: {
-  getLevel: () => number | null;
-  active: boolean;
-}) {
+function MutterWaveform({ getLevel, active }: { getLevel: () => number | null; active: boolean }) {
   const barRefs = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {

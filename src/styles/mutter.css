@@ -69,7 +69,10 @@
   --shadow-brand-glass: 0 0 #0000;
   --shadow-brand-tile: 0 0 #0000;
   --gradient-brand-glass: linear-gradient(var(--color-brand-solid), var(--color-brand-solid));
-  --gradient-calendar-today: linear-gradient(var(--color-surface-tertiary), var(--color-surface-tertiary));
+  --gradient-calendar-today: linear-gradient(
+    var(--color-surface-tertiary),
+    var(--color-surface-tertiary)
+  );
 }
 
 ::selection {

@@ -392,7 +392,12 @@ function detectCliAgentId(win) {
 
 function isOpenWhisprWindow(win) {
   const tokens = extractAppTokens(win);
-  return tokens.has("openwhispr") || tokens.has("com.gizmolabs.openwhispr");
+  return (
+    tokens.has("openwhispr") ||
+    tokens.has("com.gizmolabs.openwhispr") ||
+    tokens.has("mutter") ||
+    tokens.has("com.mutter.desktop")
+  );
 }
 
 /**

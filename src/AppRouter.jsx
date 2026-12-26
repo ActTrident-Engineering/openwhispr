@@ -393,9 +393,7 @@ function LoadingFallback({ message, error = false, action }) {
     <div className="min-h-screen bg-black flex items-center justify-center">
       <div className="mutter-fade flex flex-col items-center gap-4">
         <MutterMark size={48} />
-        {!error && (
-          <div className="mutter-spinner size-5" />
-        )}
+        {!error && <div className="mutter-spinner size-5" />}
         {fallbackMessage && (
           <p className="text-[13px] font-medium text-secondary dark:text-primary/60 tracking-[-0.01em]">
             {fallbackMessage}

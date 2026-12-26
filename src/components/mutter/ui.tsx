@@ -19,11 +19,10 @@ const BUTTON_VARIANT: Record<ButtonVariant, string> = {
   primary:
     "bg-[#FF6B1A] text-black hover:bg-[#FF7A30] active:bg-[#E65F17] border border-transparent",
   white: "bg-white text-black hover:bg-[#E9E9E9] border border-transparent",
-  quiet:
-    "bg-[#151515] text-white border border-white/10 hover:bg-[#1C1C1C] hover:border-white/15",
-  ghost: "bg-transparent text-[#A3A3A3] hover:text-white hover:bg-white/[0.06] border border-transparent",
-  danger:
-    "bg-[#FF4D4D]/10 text-[#FF6B6B] border border-[#FF4D4D]/25 hover:bg-[#FF4D4D]/15",
+  quiet: "bg-[#151515] text-white border border-white/10 hover:bg-[#1C1C1C] hover:border-white/15",
+  ghost:
+    "bg-transparent text-[#A3A3A3] hover:text-white hover:bg-white/[0.06] border border-transparent",
+  danger: "bg-[#FF4D4D]/10 text-[#FF6B6B] border border-[#FF4D4D]/25 hover:bg-[#FF4D4D]/15",
 };
 
 const ICON_SIZE: Record<ButtonSize, number> = { lg: 18, md: 17, sm: 15 };
@@ -145,7 +144,13 @@ export function Kicker({
 }
 
 /** One rounded #111 block; children are rows separated by hairlines. */
-export function ListBlock({ children, className }: { children: React.ReactNode; className?: string }) {
+export function ListBlock({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div
       className={cn(
@@ -261,7 +266,12 @@ export function Chips<T extends string>({
           >
             {option.label}
             {option.count != null && (
-              <span className={cn("mutter-mono text-[12px]", active ? "text-black/60" : "text-[#737373]")}>
+              <span
+                className={cn(
+                  "mutter-mono text-[12px]",
+                  active ? "text-black/60" : "text-[#737373]"
+                )}
+              >
                 {option.count}
               </span>
             )}
@@ -377,7 +387,13 @@ export function EmptyState({
 }
 
 /** Keycap for shortcuts: flat surface, hairline, mono label. */
-export function Keycap({ children, active = false }: { children: React.ReactNode; active?: boolean }) {
+export function Keycap({
+  children,
+  active = false,
+}: {
+  children: React.ReactNode;
+  active?: boolean;
+}) {
   return (
     <kbd
       className={cn(

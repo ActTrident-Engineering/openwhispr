@@ -1,8 +1,30 @@
 <p align="center">
-  <img src="src/assets/logo.svg" alt="OpenWhispr" width="120" />
+  <img src="src/assets/logo.svg" alt="Mutter" width="96" />
 </p>
 
-<h1 align="center">OpenWhispr</h1>
+<h1 align="center">Mutter for desktop</h1>
+
+<p align="center">
+  Talk, and your words land where you type. Mutter is a desktop dictation app for Windows, macOS and Linux.
+</p>
+
+> **Mutter is built on [OpenWhispr](https://github.com/OpenWhispr/openwhispr)**, used under the MIT licence
+> (Copyright (c) 2024 OpenWhispr Team, see [LICENSE](LICENSE)). Thank you to the OpenWhispr team.
+
+### What Mutter changes
+
+- A black, flat interface with one orange accent, matching the Mutter phone app.
+- A dictation pill that rests as a small handle and opens into a capsule while you talk.
+- Home (today's words, time saved, streak), History (search, filters, play the saved audio, Retry) and a one-question-per-screen onboarding.
+- Bring your own key by default (Groq, Sarvam or OpenAI), with all 77 languages plus auto-detect.
+- Recordings are kept until you delete them (Settings, Privacy & Data, "Keep audio for").
+- OpenWhispr's update feed, cloud account and notes/meetings/chat screens are switched off or hidden; their code is unchanged.
+
+Builds come from `.github/workflows/build-mutter.yml` (unsigned).
+
+---
+
+## About OpenWhispr (upstream)
 
 <p align="center">
   <a href="https://github.com/OpenWhispr/openwhispr/blob/main/LICENSE"><img src="https://img.shields.io/github/license/OpenWhispr/openwhispr?style=flat" alt="License" /></a>

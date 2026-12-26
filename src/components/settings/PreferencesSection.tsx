@@ -30,9 +30,7 @@ const FOCUS_RING_CLASS =
 
 const segmentedButtonClass = (isSelected: boolean) =>
   `flex items-center gap-1 px-3 py-1.5 rounded-[7px] text-[12.5px] font-medium transition-colors duration-100 whitespace-nowrap ${FOCUS_RING_CLASS} ${
-    isSelected
-      ? "bg-white/[0.10] text-white"
-      : "text-[#8A8A8A] hover:text-white"
+    isSelected ? "bg-white/[0.10] text-white" : "text-[#8A8A8A] hover:text-white"
   }`;
 
 type AfterDictationMode = "paste" | "copy" | "history";
@@ -231,53 +229,53 @@ export default function PreferencesSection({
         <SettingsPanel>
           {/* Mutter is dark only, so the theme switch is hidden (kept for reference). */}
           {SHOW_THEME_SWITCH && (
-          <SettingsPanelRow>
-            <SettingsRow
-              label={t("settingsPage.general.appearance.theme")}
-              description={t("settingsPage.general.appearance.themeDescription")}
-            >
-              <div
-                className={SEGMENTED_CONTAINER_CLASS}
-                role="group"
-                aria-label={t("settingsPage.general.appearance.theme")}
+            <SettingsPanelRow>
+              <SettingsRow
+                label={t("settingsPage.general.appearance.theme")}
+                description={t("settingsPage.general.appearance.themeDescription")}
               >
-                {(
-                  [
-                    {
-                      value: "light",
-                      icon: Sun,
-                      label: t("settingsPage.general.appearance.light"),
-                    },
-                    {
-                      value: "dark",
-                      icon: Moon,
-                      label: t("settingsPage.general.appearance.dark"),
-                    },
-                    {
-                      value: "auto",
-                      icon: Monitor,
-                      label: t("settingsPage.general.appearance.auto"),
-                    },
-                  ] as const
-                ).map((option) => {
-                  const Icon = option.icon;
-                  const isSelected = theme === option.value;
-                  return (
-                    <button
-                      key={option.value}
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => setTheme(option.value)}
-                      className={segmentedButtonClass(isSelected)}
-                    >
-                      <Icon className={`w-3 h-3 ${isSelected ? "text-brand-solid" : ""}`} />
-                      {option.label}
-                    </button>
-                  );
-                })}
-              </div>
-            </SettingsRow>
-          </SettingsPanelRow>
+                <div
+                  className={SEGMENTED_CONTAINER_CLASS}
+                  role="group"
+                  aria-label={t("settingsPage.general.appearance.theme")}
+                >
+                  {(
+                    [
+                      {
+                        value: "light",
+                        icon: Sun,
+                        label: t("settingsPage.general.appearance.light"),
+                      },
+                      {
+                        value: "dark",
+                        icon: Moon,
+                        label: t("settingsPage.general.appearance.dark"),
+                      },
+                      {
+                        value: "auto",
+                        icon: Monitor,
+                        label: t("settingsPage.general.appearance.auto"),
+                      },
+                    ] as const
+                  ).map((option) => {
+                    const Icon = option.icon;
+                    const isSelected = theme === option.value;
+                    return (
+                      <button
+                        key={option.value}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => setTheme(option.value)}
+                        className={segmentedButtonClass(isSelected)}
+                      >
+                        <Icon className={`w-3 h-3 ${isSelected ? "text-brand-solid" : ""}`} />
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </SettingsRow>
+            </SettingsPanelRow>
           )}
 
           <SettingsPanelRow>

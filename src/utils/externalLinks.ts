@@ -26,7 +26,12 @@ export function createExternalLinkHandler(url: string) {
 
 // Tags an outbound link with OpenWhispr UTM attribution. Non-http(s) and
 // already-attributed URLs pass through unchanged so existing links can't break.
+// Mutter: links leave the app untagged. Flip MUTTER_TAG_LINKS to restore
+// OpenWhispr's UTM attribution.
+const MUTTER_TAG_LINKS = false;
+
 export function withUtm(url: string, campaign = "app"): string {
+  if (!MUTTER_TAG_LINKS) return url;
   try {
     const u = new URL(url);
     if (u.protocol !== "http:" && u.protocol !== "https:") return url;

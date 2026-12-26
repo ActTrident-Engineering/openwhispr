@@ -187,7 +187,7 @@ test("#3763: user launch item helpers surface legacy HKCU names without touching
       afterSettings: {
         openAtLogin: true,
         launchItems: [
-          { name: "com.gizmolabs.openwhispr", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
+          { name: "com.mutter.desktop", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
           { name: "LegacyFlagged", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
           { name: "LegacyUnflagged", scope: "user", args: [] },
           { name: "MachineItem", scope: "machine", args: [] },
@@ -204,13 +204,13 @@ test("#3763: user launch item helpers surface legacy HKCU names without touching
       beforeSettings: {
         openAtLogin: false,
         launchItems: [
-          { name: "com.gizmolabs.openwhispr", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
+          { name: "com.mutter.desktop", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
         ],
       },
       afterSettings: {
         openAtLogin: true,
         launchItems: [
-          { name: "com.gizmolabs.openwhispr", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
+          { name: "com.mutter.desktop", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
         ],
       },
     }),
@@ -221,14 +221,14 @@ test("#3763: user launch item helpers surface legacy HKCU names without touching
       beforeSettings: {
         openAtLogin: false,
         launchItems: [
-          { name: "com.gizmolabs.openwhispr", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
+          { name: "com.mutter.desktop", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
           { name: "OpenWhispr", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
         ],
       },
       afterSettings: {
         openAtLogin: true,
         launchItems: [
-          { name: "com.gizmolabs.openwhispr", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
+          { name: "com.mutter.desktop", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
           { name: "OpenWhispr", scope: "user", args: [HIDDEN_LAUNCH_FLAG] },
         ],
       },

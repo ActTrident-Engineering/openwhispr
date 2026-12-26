@@ -2,7 +2,7 @@
   "settings": {
     "language": {
       "uiLabel": "Interface language",
-      "uiDescription": "Choose the language used throughout OpenWhispr's interface",
+      "uiDescription": "Choose the language used throughout Mutter's interface",
       "transcriptionLabel": "Transcription language",
       "transcriptionDescription": "Language you speak for dictation and note recording, or auto-detect",
       "englishVariantLabel": "English spelling (dictation)",
@@ -69,7 +69,7 @@
     },
     "competitorImport": {
       "title": "Import from another app",
-      "description": "Bring your dictionary, snippets, rules, dictation history, or notes when switching to OpenWhispr.",
+      "description": "Bring your dictionary, snippets, rules, dictation history, or notes when switching to Mutter.",
       "detectedHeading": "Detected on this computer",
       "detectedBadge": "Detected",
       "quickImport": "Import from {{source}}",
@@ -162,7 +162,7 @@
       "preview": {
         "title": "Import from {{source}}",
         "description": "Select what to import from {{fileName}}.",
-        "nothingNew": "Everything in this export is already in OpenWhispr.",
+        "nothingNew": "Everything in this export is already in Mutter.",
         "selectAtLeastOne": "Select at least one category to import.",
         "newCount": "{{count}} new",
         "duplicates": "{{count}} already present",
@@ -195,7 +195,7 @@
         "NO_DATA_ROWS": "The file has headers but no data rows.",
         "ACCOUNT_CHANGED": "Your active account changed before the import finished. Please preview again.",
         "generic": "Could not read the import data. Check permissions and try again.",
-        "ACCESS_DENIED": "OpenWhispr doesn't have permission to read this app automatically. Grant access in System Settings or choose an exported file manually.",
+        "ACCESS_DENIED": "Mutter doesn't have permission to read this app automatically. Grant access in System Settings or choose an exported file manually.",
         "LOCAL_HISTORY_DISABLED": "This export only contains dictation history, which is currently disabled in Privacy & Data."
       }
     }
@@ -207,12 +207,12 @@
     },
     "openControlPanel": "Open Control Panel",
     "hideControlPanel": "Hide Control Panel",
-    "quit": "Quit OpenWhispr",
-    "tooltip": "OpenWhispr - Voice Dictation"
+    "quit": "Quit Mutter",
+    "tooltip": "Mutter - Voice Dictation"
   },
   "menu": {
-    "appLabel": "OpenWhispr",
-    "quit": "Quit OpenWhispr",
+    "appLabel": "Mutter",
+    "quit": "Quit Mutter",
     "speech": "Speech",
     "settings": "Settings...",
     "help": "Help",
@@ -233,9 +233,9 @@
     "unsavedChanges": {
       "title": "Unsaved changes",
       "message": "Some of your latest changes aren't saved",
-      "detail": "OpenWhispr couldn't save your latest note edits or meeting transcript. Keep it open to copy them somewhere safe, or quit and lose them.",
-      "retryDetail": "OpenWhispr couldn't save your latest note edits or meeting transcript while quitting. Try saving again, or quit and lose them.",
-      "stay": "Keep OpenWhispr Open",
+      "detail": "Mutter couldn't save your latest note edits or meeting transcript. Keep it open to copy them somewhere safe, or quit and lose them.",
+      "retryDetail": "Mutter couldn't save your latest note edits or meeting transcript while quitting. Try saving again, or quit and lose them.",
+      "stay": "Keep Mutter Open",
       "quit": "Quit Anyway"
     },
     "openLink": {
@@ -243,8 +243,8 @@
       "message": "Failed to open the link in your browser:\n{{url}}\n\nError: {{error}}"
     },
     "loadFailure": {
-      "title": "OpenWhispr failed to load",
-      "message": "OpenWhispr could not load its UI.",
+      "title": "Mutter failed to load",
+      "message": "Mutter could not load its UI.",
       "detail": {
         "window": "Window: {{windowName}}",
         "error": "Error {{errorCode}}: {{errorDescription}}",
@@ -255,30 +255,30 @@
   },
   "startup": {
     "error": {
-      "title": "OpenWhispr Startup Error",
+      "title": "Mutter Startup Error",
       "message": "Failed to start the application:\n\n{{error}}\n\nPlease report this issue."
     },
     "sandboxError": {
-      "title": "OpenWhispr can't start",
-      "message": "Windows stopped OpenWhispr's sandboxed processes, so its window couldn't open.",
-      "cause": "This usually means the OpenWhispr folder is missing a permission that Windows sandboxed apps need.",
-      "repairHint": "Repair adds that permission to the folder and restarts OpenWhispr.",
-      "reinstallHint": "Reinstalling OpenWhispr adds that permission.",
-      "programFilesHint": "OpenWhispr is installed in Program Files, which already gives Windows sandboxed apps the permission they need, so something else stopped them. The help page explains what to check and how to report it.",
-      "codeIntegrityHint": "Smart App Control or an App Control policy blocked part of OpenWhispr.",
+      "title": "Mutter can't start",
+      "message": "Windows stopped Mutter's sandboxed processes, so its window couldn't open.",
+      "cause": "This usually means the Mutter folder is missing a permission that Windows sandboxed apps need.",
+      "repairHint": "Repair adds that permission to the folder and restarts Mutter.",
+      "reinstallHint": "Reinstalling Mutter adds that permission.",
+      "programFilesHint": "Mutter is installed in Program Files, which already gives Windows sandboxed apps the permission they need, so something else stopped them. The help page explains what to check and how to report it.",
+      "codeIntegrityHint": "Smart App Control or an App Control policy blocked part of Mutter.",
       "processes": "Processes that stopped:",
       "processLine": "{{process}}: {{reason}}, exit code {{exitCode}}",
       "noProcesses": "No process reported why it stopped.",
       "error": "Error: {{error}}",
       "logPath": "Details were saved to {{path}}",
       "afterRepair": {
-        "message": "OpenWhispr still can't start after repairing permissions.",
-        "detail": "The folder permission was added, but Windows still stopped OpenWhispr's sandboxed processes. The help page explains what else to check and how to report it."
+        "message": "Mutter still can't start after repairing permissions.",
+        "detail": "The folder permission was added, but Windows still stopped Mutter's sandboxed processes. The help page explains what else to check and how to report it."
       },
       "repairFailed": {
-        "message": "OpenWhispr couldn't repair the folder permissions.",
-        "detail": "Run this command in Command Prompt, as administrator if OpenWhispr is installed for all users, then start OpenWhispr again:",
-        "reinstall": "Reinstalling OpenWhispr also adds this permission.",
+        "message": "Mutter couldn't repair the folder permissions.",
+        "detail": "Run this command in Command Prompt, as administrator if Mutter is installed for all users, then start Mutter again:",
+        "reinstall": "Reinstalling Mutter also adds this permission.",
         "reason": "Reason: {{reason}}",
         "reasons": {
           "timedOut": "icacls didn't finish in time.",
@@ -296,17 +296,17 @@
     },
     "globeHotkey": {
       "title": "Globe Shortcut Unavailable",
-      "message": "OpenWhispr could not activate the Globe key shortcut.",
+      "message": "Mutter could not activate the Globe key shortcut.",
       "details": {
         "unknown": "Unknown error occurred while starting the Globe listener.",
         "fallback": "The Globe key shortcut will remain disabled; existing keyboard shortcuts continue to work.",
         "devHint": "Run `npm run compile:globe` and rebuild the app to regenerate the listener binary.",
-        "reinstallHint": "Try reinstalling OpenWhispr or contact support if the issue persists."
+        "reinstallHint": "Try reinstalling Mutter or contact support if the issue persists."
       }
     },
     "localDataWipe": {
-      "title": "OpenWhispr couldn't remove all of its data",
-      "message": "Your organization asked OpenWhispr to remove its data from this device, and some of it couldn't be deleted, so OpenWhispr won't open. Restart your computer and open OpenWhispr again to try once more. If this keeps happening, contact your IT team."
+      "title": "Mutter couldn't remove all of its data",
+      "message": "Your organization asked Mutter to remove its data from this device, and some of it couldn't be deleted, so Mutter won't open. Restart your computer and open Mutter again to try once more. If this keeps happening, contact your IT team."
     }
   },
   "hotkey": {
@@ -323,13 +323,13 @@
       "holdNeedsReleaseKey": "Hold-to-talk needs a key macOS can see you release: Globe, a right-side key like Right Option, or a shortcut with a modifier. Tap works with any key.",
       "holdNeedsRegularKey": "To use Hold, add a regular key to the shortcut, such as Control+Alt+Space. Your desktop can't report holding modifier keys alone.",
       "holdNeedsGnomePortal": "To use Hold, GNOME needs its global shortcuts portal, which comes with GNOME 48 and newer. Tap works without it.",
-      "holdKeyNotRecognized": "To use Hold, choose another shortcut: OpenWhispr's key listener doesn't recognize a key in \"{{hotkey}}\". Tap works with it.",
+      "holdKeyNotRecognized": "To use Hold, choose another shortcut: Mutter's key listener doesn't recognize a key in \"{{hotkey}}\". Tap works with it.",
       "registrationFailed": "Could not register \"{{hotkey}}\". It may be in use by another application.",
       "windowsKeyListenerMissing": "\"{{hotkey}}\" needs the Windows key listener, which this install is missing. Choose a shortcut with a regular key.",
       "updateFailedCheckFormat": "Failed to update shortcut to \"{{hotkey}}\". Check the format is valid.",
       "trySuggestions": "Try: {{suggestions}}",
       "slotConflict": "This shortcut is already used for {{slot}}.",
-      "cosmicConfigReadOnly": "OpenWhispr couldn't save your shortcut to COSMIC's shortcut config. Check that ~/.config/cosmic is writable.",
+      "cosmicConfigReadOnly": "Mutter couldn't save your shortcut to COSMIC's shortcut config. Check that ~/.config/cosmic is writable.",
       "updateFailed": "Failed to update shortcut: {{error}}"
     },
     "updated": "Shortcut updated to: {{hotkey}}",
@@ -380,8 +380,8 @@
     "close": "Close"
   },
   "windows": {
-    "pttUnavailable": "OpenWhispr's key listener isn't available.",
-    "listenerBlocked": "Windows blocked OpenWhispr's key listener, which antivirus software can do. Until you restart OpenWhispr, dictation uses \"{{hotkey}}\" in Tap mode, and Hold and modifier-only shortcuts are off."
+    "pttUnavailable": "Mutter's key listener isn't available.",
+    "listenerBlocked": "Windows blocked Mutter's key listener, which antivirus software can do. Until you restart Mutter, dictation uses \"{{hotkey}}\" in Tap mode, and Hold and modifier-only shortcuts are off."
   },
   "common": {
     "continue": "Continue",
@@ -439,14 +439,14 @@
     "managedDeviceAndWorkspace": "Managed device and workspace",
     "deviceLocalOnly": "This device uses local processing only. Cloud features are unavailable, including for previously signed-in accounts.",
     "deviceSignInRequired": "Your organization requires sign-in on this device.",
-    "devicePolicyInvalid": "The device policy could not be read or is invalid. Contact your administrator. OpenWhispr can't be used until the policy is corrected.",
+    "devicePolicyInvalid": "The device policy could not be read or is invalid. Contact your administrator. Mutter can't be used until the policy is corrected.",
     "deviceWorkspaceUnavailable": "This device requires local processing, but the saved account's workspace policy is unavailable. Log out to continue without that account, or contact your administrator.",
     "beta": "Beta"
   },
   "onboarding": {
     "rehaul": {
       "permissions": {
-        "title": "Set up OpenWhispr in 3 minutes",
+        "title": "Set up Mutter in 3 minutes",
         "microphoneDescription": "Listens only while you record.",
         "accessibilityDescription": "Pastes text into any app.",
         "systemAudioTitle": "System Audio",
@@ -459,7 +459,7 @@
         "title": "Which languages do you speak?",
         "titleLineOne": "Which languages",
         "titleLineTwo": "do you speak?",
-        "description": "Select all that apply. This helps OpenWhispr recognize language switches more accurately."
+        "description": "Select all that apply. This helps Mutter recognize language switches more accurately."
       },
       "dictationHotkey": {
         "title": "Choose your dictation shortcut",
@@ -469,9 +469,9 @@
         "activation": "Tap or hold?"
       },
       "assistantHotkey": {
-        "title": "Set up OpenWhispr Assistant",
+        "title": "Set up Mutter Assistant",
         "titleLineOne": "Set up",
-        "titleLineTwo": "OpenWhispr Assistant",
+        "titleLineTwo": "Mutter Assistant",
         "description": "Your shortcut for screen-aware AI that thinks deeper, edits text, and takes action.",
         "highlights": {
           "models": {
@@ -503,15 +503,15 @@
         "title": "Try your first dictation",
         "titleLineOne": "Try your",
         "titleLineTwo": "first dictation",
-        "description": "Press {{hotkey}} and start speaking. OpenWhispr will turn your voice into text.",
-        "founder": "Hey, I’m Gabe, the founder. Thanks for trying OpenWhispr!",
-        "prompt": "Click the box below, press your shortcut, and tell me: what would you love OpenWhispr to do for you?",
-        "placeholder": "Click here, then press your shortcut. OpenWhispr types into any text box."
+        "description": "Press {{hotkey}} and start speaking. Mutter will turn your voice into text.",
+        "founder": "Hey, I’m Gabe, the founder. Thanks for trying Mutter!",
+        "prompt": "Click the box below, press your shortcut, and tell me: what would you love Mutter to do for you?",
+        "placeholder": "Click here, then press your shortcut. Mutter types into any text box."
       },
       "assistantDemo": {
-        "title": "Meet OpenWhispr Assistant",
+        "title": "Meet Mutter Assistant",
         "titleLineOne": "Meet",
-        "titleLineTwo": "OpenWhispr Assistant",
+        "titleLineTwo": "Mutter Assistant",
         "email": {
           "subject": "Coffee next week?",
           "senderName": "Maria Alvarez",
@@ -532,19 +532,19 @@
         },
         "scenarios": {
           "calendarScreen": {
-            "description": "Press {{hotkey}} and say what you want to reply. OpenWhispr reads your screen, checks your calendar, and turns a rough thought into a reply with times you’re free.",
+            "description": "Press {{hotkey}} and say what you want to reply. Mutter reads your screen, checks your calendar, and turns a rough thought into a reply with times you’re free.",
             "prompt": "Try saying: “Reply that I’d love to, and share a few times next week when I’m free.”"
           },
           "screen": {
-            "description": "Press {{hotkey}} and say what you want to reply, even if you’re not sure how to word it. OpenWhispr reads the email on your screen and writes it for you.",
+            "description": "Press {{hotkey}} and say what you want to reply, even if you’re not sure how to word it. Mutter reads the email on your screen and writes it for you.",
             "prompt": "Try saying: “Reply let’s share just the highlights for now, and yes, loop Sarah in.”"
           },
           "calendar": {
-            "description": "Press {{hotkey}} and say what you want to reply. OpenWhispr checks your calendar for open times and turns a rough thought into a ready-to-send email.",
+            "description": "Press {{hotkey}} and say what you want to reply. Mutter checks your calendar for open times and turns a rough thought into a ready-to-send email.",
             "prompt": "Try saying: “Reply to Maria that I’d love to catch up on the launch, and share a few times next week when I’m free.”"
           },
           "general": {
-            "description": "Press {{hotkey}} and say what you want to reply, even if you’re not sure how to word it. OpenWhispr turns a quick rough thought into a ready-to-send email.",
+            "description": "Press {{hotkey}} and say what you want to reply, even if you’re not sure how to word it. Mutter turns a quick rough thought into a ready-to-send email.",
             "prompt": "Try saying: “Reply to Alex that we should share just the highlights for now, and yes, loop Sarah in.”"
           }
         }
@@ -556,13 +556,13 @@
         "typing": "Typing…"
       },
       "notes": {
-        "title": "Record meetings without a bot with OpenWhispr Notes",
+        "title": "Record meetings without a bot with Mutter Notes",
         "titleLineOne": "Record meetings without a bot",
-        "titleLineTwoPrefix": "with OpenWhispr",
+        "titleLineTwoPrefix": "with Mutter",
         "titleLineTwoBrand": "Notes",
-        "description": "OpenWhispr turns your conversation into clear notes. No meeting bot joins your call.",
+        "description": "Mutter turns your conversation into clear notes. No meeting bot joins your call.",
         "hero": {
-          "description": "Record your meeting and let OpenWhispr turn the conversation into clear, organized notes.",
+          "description": "Record your meeting and let Mutter turn the conversation into clear, organized notes.",
           "chat": "Chat with your meeting notes",
           "transcript": "Review the full transcript",
           "speakers": "See who said what"
@@ -578,16 +578,16 @@
         }
       },
       "setupChoice": {
-        "title": "Choose your OpenWhispr setup",
+        "title": "Choose your Mutter setup",
         "titleLineOne": "Choose your",
-        "titleLineTwo": "OpenWhispr setup",
+        "titleLineTwo": "Mutter setup",
         "description": "Pick the option that fits how you work.",
         "unavailable": {
           "title": "No setup option is available",
           "description": "Your workspace policy does not allow a complete transcription and AI setup. Contact your administrator."
         },
         "cloud": {
-          "title": "OpenWhispr Cloud",
+          "title": "Mutter Cloud",
           "description": "Our fastest and most accurate transcription.",
           "continue": "Continue for free",
           "signIn": "Sign in for free",
@@ -624,7 +624,7 @@
             "device": "Audio stays 100% private on your computer",
             "offline": "Works offline anywhere after setup",
             "free": "Industry-leading on-device models, 100% free",
-            "flagshipModels": "OpenWhispr Ribbon 1, Cohere Transcribe 2 & more"
+            "flagshipModels": "Mutter Ribbon 1, Cohere Transcribe 2 & more"
           },
           "tradeoffs": {
             "space": "Needs at least {{minimumSpace}} GB of disk space",
@@ -755,7 +755,7 @@
           "downloading": "Downloading",
           "proceed": "Proceed",
           "noSpace": "Not enough free space",
-          "useCloud": "Use OpenWhispr Cloud instead"
+          "useCloud": "Use Mutter Cloud instead"
         },
         "retry": "Retry",
         "retryRow": "Retry {{row}}",
@@ -800,14 +800,14 @@
       "accessibilityTitle": "Accessibility",
       "accessibilityDescription": "Types the finished text straight into whatever app you're in — docs, email, chat.",
       "testAndGrant": "Test & Grant",
-      "requiredForApp": "Required for OpenWhispr to work",
+      "requiredForApp": "Required for Mutter to work",
       "microphoneRequired": "Microphone access required",
       "openSystemSettings": "Open System Settings",
       "systemAudioTitle": "System Audio",
       "systemAudioDescription": "Lets the meeting recorder hear the other side of your calls — meetings, lectures, podcasts. You can turn this on later in Settings.",
       "optional": "Optional",
       "recommended": "Recommended",
-      "accessibilityTroubleshooting": "In System Settings → Accessibility, switch OpenWhispr's toggle off and back on. If OpenWhispr isn't in the list at all, click + and add it from your Applications folder. Still stuck? Email support@openwhispr.com."
+      "accessibilityTroubleshooting": "In System Settings → Accessibility, switch Mutter's toggle off and back on. If Mutter isn't in the list at all, click + and add it from your Applications folder. Still stuck? Email support@openwhispr.com."
     },
     "transcription": {
       "title": "Transcription Setup",
@@ -827,18 +827,18 @@
       "textareaPlaceholder": "Click here and use your shortcut to dictate..."
     },
     "connectivity": {
-      "title": "We can't reach OpenWhispr Cloud from this network",
+      "title": "We can't reach Mutter Cloud from this network",
       "body": "{{cause}} You can switch to the local engine, or continue and try again later.",
       "useLocal": "Use local engine",
       "continue": "Continue anyway"
     },
     "useCase": {
-      "title": "How will you use OpenWhispr?",
+      "title": "How will you use Mutter?",
       "titleLineOne": "How will you",
-      "titleLineTwo": "use OpenWhispr?",
+      "titleLineTwo": "use Mutter?",
       "description": "Choose all that apply. We’ll tailor your setup.",
       "noteLabel": "Anything else you'd like us to know?",
-      "notePlaceholder": "Tell us how you plan to use OpenWhispr (Optional)",
+      "notePlaceholder": "Tell us how you plan to use Mutter (Optional)",
       "proceedToSetup": "Proceed to setup",
       "options": {
         "dictation": {
@@ -871,13 +871,13 @@
     "meeting": {
       "title": "Meeting notes",
       "description": "Capture and summarize your meetings",
-      "autoDetect": "OpenWhispr automatically detects when you're in a meeting and offers to start notes — nothing is recorded without you.",
+      "autoDetect": "Mutter automatically detects when you're in a meeting and offers to start notes — nothing is recorded without you.",
       "hotkeyLabel": "Meeting shortcut",
       "hotkeyHint": "Optional — press it in any meeting to start a note instantly."
     },
     "finish": {
       "title": "You're all set",
-      "cloudDescription": "You're on OpenWhispr Cloud — fast, accurate, zero data retention, 2,000 words free every week. Prefer everything on-device? Switch to local processing in Settings.",
+      "cloudDescription": "You're on Mutter Cloud — fast, accurate, zero data retention, 2,000 words free every week. Prefer everything on-device? Switch to local processing in Settings.",
       "localDescription": "You're set up with local processing or your own key. Adjust how your audio is processed anytime in Settings.",
       "cleanupNote": "AI text cleanup runs with sensible defaults. You can adjust it anytime in Settings.",
       "openSettings": "Open Settings",
@@ -913,21 +913,21 @@
       "return": "Return to onboarding",
       "missingApp": "Or use + to select the app",
       "failed": "Could not check access.",
-      "microphone": "Turn on OpenWhispr in Microphone.",
-      "accessibility": "Drag OpenWhispr into Accessibility, then turn it on.",
-      "selectApp": "In Privacy & Security, open System & App Protection Override and select OpenWhispr.",
-      "systemAudio": "Turn on OpenWhispr under System Audio Recording Only.",
-      "screenContext": "Drag OpenWhispr into Screen & System Audio Recording, then turn it on.",
+      "microphone": "Turn on Mutter in Microphone.",
+      "accessibility": "Drag Mutter into Accessibility, then turn it on.",
+      "selectApp": "In Privacy & Security, open System & App Protection Override and select Mutter.",
+      "systemAudio": "Turn on Mutter under System Audio Recording Only.",
+      "screenContext": "Drag Mutter into Screen & System Audio Recording, then turn it on.",
       "settings": "Open Settings",
       "check": "Check again",
-      "restart": "Restart OpenWhispr",
-      "restartRequired": "Restart OpenWhispr to apply screen access."
+      "restart": "Restart Mutter",
+      "restartRequired": "Restart Mutter to apply screen access."
     }
   },
   "streaming": {
     "errors": {
       "cloudUnreachable": {
-        "title": "Can't reach OpenWhispr Cloud",
+        "title": "Can't reach Mutter Cloud",
         "generic": "Network request failed. Check your connection.",
         "dnsBlocked": "DNS isn't resolving openwhispr.com — an ad blocker or filter may be blocking it.",
         "refused": "Connection was refused — likely a firewall or VPN.",
@@ -940,14 +940,14 @@
   "controlPanel": {
     "updateRequiredByOrg": {
       "title": "Update required",
-      "description": "Your organization requires OpenWhispr {{version}} or newer. Please update the app.",
-      "contactIT": "Your organization requires OpenWhispr {{version}} or newer. Contact IT to install an approved version."
+      "description": "Your organization requires Mutter {{version}} or newer. Please update the app.",
+      "contactIT": "Your organization requires Mutter {{version}} or newer. Contact IT to install an approved version."
     },
     "update": {
       "readyTitle": "Update ready to install",
       "readyDescription": "Click 'Install Update' to restart with the latest version.",
       "installTitle": "Install Update",
-      "installDescription": "OpenWhispr will restart to apply the update. Any in-progress work will be saved.",
+      "installDescription": "Mutter will restart to apply the update. Any in-progress work will be saved.",
       "couldNotInstallTitle": "Couldn't install update",
       "couldNotInstallDescription": "Something went wrong. Please try again.",
       "couldNotDownloadTitle": "Couldn't download update",
@@ -962,7 +962,7 @@
     },
     "accessibilityMissing": {
       "title": "Accessibility permissions needed",
-      "description": "We've detected that OpenWhispr needs accessibility permissions to work properly. Please enable them below."
+      "description": "We've detected that Mutter needs accessibility permissions to work properly. Please enable them below."
     },
     "billing": {
       "pastDueTitle": "We couldn't process your payment",
@@ -1058,7 +1058,7 @@
     },
     "cloudNudge": {
       "title": "You're signed in",
-      "description": "Dictation still runs on your own setup. You can switch to OpenWhispr Cloud anytime.",
+      "description": "Dictation still runs on your own setup. You can switch to Mutter Cloud anytime.",
       "action": "Open Settings"
     }
   },
@@ -1170,7 +1170,7 @@
           "modelNotFound": "AWS Bedrock could not find the selected model in region {{region}}. Check the model ID and whether it is available in that region.",
           "configurationRejected": "AWS Bedrock rejected the model configuration for region {{region}}. Check the model ID, inference profile, and region.",
           "notConfigured": "AWS Bedrock is not configured correctly. Check the region and AWS credentials.",
-          "serviceUnavailable": "AWS Bedrock is temporarily unavailable due to high demand. This is an AWS service issue, not an OpenWhispr outage. Please try again in a few minutes.",
+          "serviceUnavailable": "AWS Bedrock is temporarily unavailable due to high demand. This is an AWS service issue, not an Mutter outage. Please try again in a few minutes.",
           "throttled": "AWS Bedrock is temporarily limiting requests because it is receiving too many. Please wait a moment and try again. If this continues, ask your AWS administrator to check your Bedrock usage and quotas.",
           "timeout": "AWS Bedrock did not respond in time. Please try again. If this continues, check your internet connection and AWS Bedrock service status.",
           "network": "AWS Bedrock could not be reached. Check your internet connection and try again.",
@@ -1275,7 +1275,7 @@
       "translit": "Transliterate into Latin script"
     },
     "elevenlabs": {
-      "keytermsNote": "OpenWhispr sends eligible words from your dictionary to ElevenLabs. ElevenLabs charges 20% more when those words are included."
+      "keytermsNote": "Mutter sends eligible words from your dictionary to ElevenLabs. ElevenLabs charges 20% more when those words are included."
     },
     "zoom": {
       "premiumNote": "English Pro requires Zoom Scribe premium model access."
@@ -1295,7 +1295,7 @@
   },
   "hooks": {
     "audioRecording": {
-      "cleanupSignedOut": "AI cleanup uses OpenWhispr Cloud, but you're signed out.",
+      "cleanupSignedOut": "AI cleanup uses Mutter Cloud, but you're signed out.",
       "cleanupUnconfigured": "AI cleanup is on, but no cleanup model is set up.",
       "errorTitles": {
         "sessionExpired": "Session Expired",
@@ -1352,7 +1352,7 @@
         "description": "Part of the recording couldn't be transcribed."
       },
       "errorDescriptions": {
-        "sessionExpired": "Your OpenWhispr Cloud session is unavailable. Please sign in again from Settings.",
+        "sessionExpired": "Your Mutter Cloud session is unavailable. Please sign in again from Settings.",
         "offline": "You're offline. Cloud transcription requires an internet connection.",
         "dailyLimitReached": "You've reached today's transcription limit. Try again tomorrow or upgrade your plan.",
         "cloudLimitReachedSaved": "Your recording is saved in History. Upgrade to transcribe it.",
@@ -1366,7 +1366,7 @@
         "managedRouteInvalid": "Managed transcription couldn't start due to a configuration mismatch. Try again or contact your administrator.",
         "managedAuthRejected": "Your organization's managed transcription credentials were rejected. Contact your administrator.",
         "managedRequestRejected": "Your organization's transcription service refused this audio (HTTP {{status}}). Try again or contact your administrator.",
-        "managedResponseMalformed": "Your organization's transcription service sent a response OpenWhispr couldn't read. Try again or contact your administrator.",
+        "managedResponseMalformed": "Your organization's transcription service sent a response Mutter couldn't read. Try again or contact your administrator.",
         "managedChunkTooLarge": "This audio couldn't be split small enough for your organization's transcription service. Contact your administrator.",
         "streamingOnlyProvider": "This provider only supports live transcription. Choose another provider for file uploads and retries.",
         "providerKeyMissing": "No API key is set for your transcription provider. Add it in Settings → Speech to Text.",
@@ -1399,25 +1399,25 @@
       },
       "selectionEditing": {
         "notAppliedTitle": "Selection edit not applied",
-        "changed": "The selected text or target app changed while OpenWhispr was processing. Nothing was replaced.",
+        "changed": "The selected text or target app changed while Mutter was processing. Nothing was replaced.",
         "expired": "The selection edit took too long and expired. Select the text and try again.",
-        "pasteFailed": "OpenWhispr generated the edit but could not replace the selected text.",
-        "modifiersHeld": "OpenWhispr generated the edit, but a modifier key (like Ctrl or Shift) was still held down, so it was not applied. The edit is on the clipboard.",
-        "modifiersHeldClipboardFailed": "OpenWhispr generated the edit, but a modifier key (like Ctrl or Shift) was still held down, so it was not applied, and it could not be copied to the clipboard either.",
-        "unavailable": "OpenWhispr could not safely read the selected text. Check accessibility or input automation permissions and try again.",
+        "pasteFailed": "Mutter generated the edit but could not replace the selected text.",
+        "modifiersHeld": "Mutter generated the edit, but a modifier key (like Ctrl or Shift) was still held down, so it was not applied. The edit is on the clipboard.",
+        "modifiersHeldClipboardFailed": "Mutter generated the edit, but a modifier key (like Ctrl or Shift) was still held down, so it was not applied, and it could not be copied to the clipboard either.",
+        "unavailable": "Mutter could not safely read the selected text. Check accessibility or input automation permissions and try again.",
         "tooLarge": "The selection is too large to edit safely. Select 6,000 characters or fewer.",
         "reasoningFailed": "The AI could not complete the selection edit. Your original text was not changed.",
         "invalidResponse": "The AI returned an invalid edit response. Nothing was replaced. Select the text and try again.",
         "emptyResponse": "The AI returned an empty edit. Nothing was replaced. Try a more specific instruction.",
         "truncatedResponse": "The AI stopped before completing the edit. Nothing was replaced. Try selecting less text.",
-        "wlCopyMissing": "OpenWhispr generated the edit, but on this desktop Wayland apps can only read pasted text through wl-copy. Install wl-clipboard to apply edits.",
-        "wlCopyFailed": "OpenWhispr generated the edit, but wl-copy couldn't copy it for Wayland apps, so it wasn't applied."
+        "wlCopyMissing": "Mutter generated the edit, but on this desktop Wayland apps can only read pasted text through wl-copy. Install wl-clipboard to apply edits.",
+        "wlCopyFailed": "Mutter generated the edit, but wl-copy couldn't copy it for Wayland apps, so it wasn't applied."
       },
       "pastePermission": {
-        "appControlCopied": "Press {{shortcut}} to paste the copied text. For auto-paste, allow OpenWhispr in System & App Protection Override.",
+        "appControlCopied": "Press {{shortcut}} to paste the copied text. For auto-paste, allow Mutter in System & App Protection Override.",
         "title": "Allow automatic pasting",
-        "description": "Enable OpenWhispr in System Settings → Privacy & Security → Accessibility.",
-        "settingsFailed": "Couldn't open Settings. Open System Settings → Privacy & Security → Accessibility and enable OpenWhispr.",
+        "description": "Enable Mutter in System Settings → Privacy & Security → Accessibility.",
+        "settingsFailed": "Couldn't open Settings. Open System Settings → Privacy & Security → Accessibility and enable Mutter.",
         "manualPaste": "Copy your text below, then press {{shortcut}} to paste it.",
         "openSettings": "Open Settings",
         "copyToClipboard": "Copy to clipboard",
@@ -1429,7 +1429,7 @@
       "pasteFailed": {
         "title": "Couldn't paste automatically"
       },
-      "interruptedRecordingRecovered": "Recovered after OpenWhispr closed before this dictation finished.",
+      "interruptedRecordingRecovered": "Recovered after Mutter closed before this dictation finished.",
       "waylandClipboard": {
         "title": "Transcription not pasted",
         "wlCopyMissing": "On this desktop, Wayland apps can only read pasted text through wl-copy. Install wl-clipboard to paste your dictations.",
@@ -1507,7 +1507,7 @@
       "micErrors": {
         "accessFailed": "Microphone access failed. Please try again.",
         "noMicrophones": "No microphones were detected. Connect or select a microphone in {{settingsPath}}.",
-        "permissionDenied": "Permission was denied. Open {{privacyPath}} and allow OpenWhispr.",
+        "permissionDenied": "Permission was denied. Open {{privacyPath}} and allow Mutter.",
         "couldNotStart": "Could not start the selected microphone. Choose an input device in {{settingsPath}}, then rerun the test.",
         "noActiveInput": "No active audio input was found. Pick a microphone in {{settingsPath}}.",
         "unknown": "Microphone access failed: {{error}}. Select a different input device and try again.",
@@ -1536,8 +1536,8 @@
         "accessibilityNeeded": "Please grant accessibility permissions in System Settings to enable automatic text pasting.",
         "windowsReady": "Windows does not require special permissions for automatic pasting. You're all set!",
         "linuxReadyWithMethod": "Automatic pasting is available using {{method}}. You are all set!",
-        "waylandClipboardMode": "Automatic pasting is not available on this Wayland session. OpenWhispr will copy text to your clipboard and you can paste with Ctrl+V.",
-        "optionalPasteTool": "For automatic pasting, install {{tool}}:\n\n{{installCmd}}{{waylandNote}}\n\nWithout this, you can still use OpenWhispr - text will be copied to your clipboard and you can paste with Ctrl+V."
+        "waylandClipboardMode": "Automatic pasting is not available on this Wayland session. Mutter will copy text to your clipboard and you can paste with Ctrl+V.",
+        "optionalPasteTool": "For automatic pasting, install {{tool}}:\n\n{{installCmd}}{{waylandNote}}\n\nWithout this, you can still use Mutter - text will be copied to your clipboard and you can paste with Ctrl+V."
       },
       "alerts": {
         "accessibilityNeeded": "Accessibility permissions needed! Please grant them in System Settings."
@@ -1550,7 +1550,7 @@
         "defaultPasteTool": "xdotool",
         "xdotoolXwayland": "xdotool (XWayland apps)"
       },
-      "accessibilityTestText": "OpenWhispr accessibility test",
+      "accessibilityTestText": "Mutter accessibility test",
       "warning": {
         "messages": {
           "macos": "Check Sound settings to select your input device",
@@ -1628,7 +1628,7 @@
       "emailRequired": "Enter your work email to use SSO.",
       "failed": "Single sign-on failed. Please try again.",
       "companySignInTitle": "Use your company sign-in",
-      "requiredDescription": "{{domain}} requires SSO for OpenWhispr.",
+      "requiredDescription": "{{domain}} requires SSO for Mutter.",
       "availableDescription": "Your {{domain}} account is ready for company SSO.",
       "useEmailInstead": "Use email and password instead"
     },
@@ -1640,9 +1640,9 @@
       "protocolUnavailable": "Browser sign-in unavailable — re-register the openwhispr:// protocol in your system's Default Apps settings."
     },
     "welcomeSubtitle": "The power of your voice. On your terms.",
-    "welcomeTitle": "Welcome to OpenWhispr",
+    "welcomeTitle": "Welcome to Mutter",
     "sessionExpired": "Session expired. Please restart the sign-up process.",
-    "unconfirmedSession": "We couldn't confirm your sign-in, so nothing was changed. Try again once OpenWhispr can reach its servers."
+    "unconfirmedSession": "We couldn't confirm your sign-in, so nothing was changed. Try again once Mutter can reach its servers."
   },
   "calendar": {
     "title": "Google Calendar",
@@ -1754,7 +1754,7 @@
   },
   "apiKeysSection": {
     "title": "API Keys",
-    "description": "Create keys to access the OpenWhispr API programmatically.",
+    "description": "Create keys to access the Mutter API programmatically.",
     "empty": "No API keys yet",
     "createButton": "Create API Key",
     "create": {
@@ -1960,14 +1960,14 @@
     "recheckChecking": "Checking...",
     "title": "Automatic Pasting",
     "usingMethodPrefix": "Using",
-    "waylandClipboardDescription": "Automatic pasting isn't available on this Wayland session. OpenWhispr will copy text to your clipboard so you can paste manually with Ctrl+V.",
+    "waylandClipboardDescription": "Automatic pasting isn't available on this Wayland session. Mutter will copy text to your clipboard so you can paste manually with Ctrl+V.",
     "waylandClipboardTitle": "Clipboard Mode on Wayland",
     "windowsReady": "Windows supports automatic pasting out of the box. No setup required!",
-    "withoutToolPrefix": "Without this tool, OpenWhispr will copy text to your clipboard. You can then paste manually with Ctrl+V.",
+    "withoutToolPrefix": "Without this tool, Mutter will copy text to your clipboard. You can then paste manually with Ctrl+V.",
     "wtypeFallbackDescription": "wtype is the preferred auto-paste method for this wlroots compositor. A fallback is available, but may be less reliable.",
     "xwaylandAppsOnly": "automatic pasting works for XWayland apps only",
     "wlClipboardTitle": "Install wl-clipboard to paste into Wayland apps",
-    "wlClipboardDescription": "On this desktop, Wayland apps can only read text that OpenWhispr copies through wl-copy. To paste dictation into them, install wl-clipboard:"
+    "wlClipboardDescription": "On this desktop, Wayland apps can only read text that Mutter copies through wl-copy. To paste dictation into them, install wl-clipboard:"
   },
   "promptStudio": {
     "common": {
@@ -2013,7 +2013,7 @@
       "none": "None",
       "outputLabel": "Output",
       "processing": "Processing...",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "Mutter Cloud",
       "providerLabel": "Provider",
       "run": "Run Test",
       "customEndpoint": "Custom endpoint",
@@ -2112,7 +2112,7 @@
         "description": "Check your connection and try again.",
         "retry": "Retry"
       },
-      "staleList": "Couldn't reach OpenWhispr. Showing your workspaces from the last time you were connected.",
+      "staleList": "Couldn't reach Mutter. Showing your workspaces from the last time you were connected.",
       "tab": {
         "general": "General",
         "members": "Members",
@@ -2806,7 +2806,7 @@
       "offline": "Offline",
       "offlineAccount": {
         "title": "Showing your last sign-in",
-        "description": "Sync and account changes are paused until OpenWhispr can reach its servers."
+        "description": "Sync and account changes are paused until Mutter can reach its servers."
       },
       "planLabels": {
         "free": "Free",
@@ -2869,13 +2869,13 @@
         "failedTitle": "Couldn't sign out",
         "signOut": "Sign Out",
         "signingOut": "Signing out...",
-        "unsavedDescription": "OpenWhispr couldn't save your latest note edits or meeting transcript. Cancel to keep your account signed in, or sign out and lose them.",
+        "unsavedDescription": "Mutter couldn't save your latest note edits or meeting transcript. Cancel to keep your account signed in, or sign out and lose them.",
         "signOutAnyway": "Sign Out Anyway"
       },
       "title": "Account",
       "toasts": {
         "approachingLimit": {
-          "description": "You've used {{used}} of {{limit}} OpenWhispr Cloud words this week. Upgrade to Pro for unlimited use.",
+          "description": "You've used {{used}} of {{limit}} Mutter Cloud words this week. Upgrade to Pro for unlimited use.",
           "title": "Approaching Cloud word limit"
         }
       },
@@ -2891,7 +2891,7 @@
         "button": "Delete My Account",
         "deleting": "Deleting...",
         "title": "Delete Your Account?",
-        "description": "This permanently deletes your OpenWhispr account and personal data. Workspace-owned content and data belonging to other local users stay on this device.",
+        "description": "This permanently deletes your Mutter account and personal data. Workspace-owned content and data belonging to other local users stay on this device.",
         "confirmText": "Delete Account",
         "eraseDeviceLabel": "Also erase all data from this device",
         "eraseDeviceDescription": "Deletes every local user's notes and workspace cache, downloaded models, settings, calendar connections, credentials, and recordings.",
@@ -2943,13 +2943,13 @@
       "description": "Clean up transcriptions, handle commands, and fix errors while preserving your tone.",
       "assemblyAiCleanup": {
         "pickerOn": "Standard cleanup is included with AssemblyAI Dictation.",
-        "pickerOff": "Text cleanup is off. OpenWhispr will paste your original wording.",
+        "pickerOff": "Text cleanup is off. Mutter will paste your original wording.",
         "description": "AssemblyAI returns both polished text and your original wording. Leave cleanup on to paste polished text, or turn it off to paste your original wording.",
         "standard": "Standard dictation cleanup",
         "included": "Included with your dictation model. No separate cleanup model is needed.",
         "advanced": "Advanced cleanup",
         "summary": "Saved provider for custom prompts, Tone & Style, and rewrites",
-        "advancedHelp": "AssemblyAI handles standard dictation cleanup. Choose which provider OpenWhispr uses when a custom prompt, Tone & Style, or a rewrite needs a separate cleanup model.",
+        "advancedHelp": "AssemblyAI handles standard dictation cleanup. Choose which provider Mutter uses when a custom prompt, Tone & Style, or a rewrite needs a separate cleanup model.",
         "saved": "Saved",
         "modelNeeded": "Local cleanup model needed",
         "modelHelp": "Choose and download a local cleanup model to apply your tone, custom prompt, or rewrites. AssemblyAI provides standard cleanup."
@@ -2957,7 +2957,7 @@
       "enableTextCleanup": "Enable text cleanup",
       "enableTextCleanupDescription": "Use AI to remove filler words, fix grammar, and polish punctuation",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "Mutter Cloud",
         "providers": "Bring your own key",
         "local": "Local",
         "selfHosted": "Self-Hosted",
@@ -2968,13 +2968,13 @@
         "selfHostedDesc": "Your own server on your network.",
         "enterpriseDesc": "Use your organization's cloud account (AWS, Azure, GCP)."
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "Mutter Cloud",
       "openwhisprCloudDescription": "Reliable accuracy. No setup needed.",
       "title": "AI Text Enhancement",
       "toasts": {
         "switchedCloud": {
-          "description": "Text enhancement will use OpenWhispr's cloud service.",
-          "title": "Switched to OpenWhispr Cloud"
+          "description": "Text enhancement will use Mutter's cloud service.",
+          "title": "Switched to Mutter Cloud"
         },
         "switchedCustom": {
           "description": "Configure your own provider and API key.",
@@ -3096,11 +3096,11 @@
         "linuxPttSetupDescription": "Your user needs access to keyboard input devices.",
         "linuxPttSetupNote": "After running the command, log out of your Linux user account, then log back in.",
         "hyprlandConfigWriteWarningTitle": "Hyprland keybinds will not persist",
-        "hyprlandConfigWriteWarningDescription": "OpenWhispr cannot write to {{path}}, so keybinds will not survive a Hyprland config reload. Make sure the file exists and is writable.",
-        "hyprlandUnbindDescription": "On Hyprland, OpenWhispr claims the selected shortcut. Any existing Hyprland bind that uses the same key combination will be unbound when OpenWhispr registers its shortcut.",
+        "hyprlandConfigWriteWarningDescription": "Mutter cannot write to {{path}}, so keybinds will not survive a Hyprland config reload. Make sure the file exists and is writable.",
+        "hyprlandUnbindDescription": "On Hyprland, Mutter claims the selected shortcut. Any existing Hyprland bind that uses the same key combination will be unbound when Mutter registers its shortcut.",
         "waylandXWaylandOnlyTitle": "Wayland apps need a compositor shortcut or input access",
-        "waylandXWaylandOnlyDescription": "On this Wayland desktop, OpenWhispr only hears shortcuts while an XWayland window has focus. Bind this command in your compositor config to dictate anywhere:",
-        "waylandInputGroupOption": "Or grant keyboard input access so OpenWhispr's own Tap and Hold shortcuts work directly (log out and back in after):"
+        "waylandXWaylandOnlyDescription": "On this Wayland desktop, Mutter only hears shortcuts while an XWayland window has focus. Bind this command in your compositor config to dictate anywhere:",
+        "waylandInputGroupOption": "Or grant keyboard input access so Mutter's own Tap and Hold shortcuts work directly (log out and back in after):"
       },
       "meetingHotkey": {
         "title": "Meeting Mode Shortcut",
@@ -3121,7 +3121,7 @@
       },
       "notifications": {
         "title": "Notifications",
-        "description": "Control which notifications OpenWhispr can show",
+        "description": "Control which notifications Mutter can show",
         "meetingDetection": "Meeting detection",
         "meetingDetectionDescription": "Notify when a meeting is detected so you can start recording",
         "ignoredApps": "Ignored apps",
@@ -3139,12 +3139,12 @@
       },
       "startup": {
         "launchAtLogin": "Launch at login",
-        "launchAtLoginDescription": "Start OpenWhispr in the background when you log in",
+        "launchAtLoginDescription": "Start Mutter in the background when you log in",
         "startMinimized": "Start minimized",
         "startMinimizedDescription": "Launch without showing the control panel window",
         "needsApproval": {
           "title": "Approval needed in System Settings",
-          "description": "macOS registered OpenWhispr as a login item but is waiting for you to allow it under Login Items.",
+          "description": "macOS registered Mutter as a login item but is waiting for you to allow it under Login Items.",
           "action": "Open Login Items"
         }
       },
@@ -3196,7 +3196,7 @@
           "group": {
             "step1Title": "Add your user to the input group",
             "step2Title": "Log out and back in",
-            "step2Desc": "Group changes only take effect after a new login session. Log out of your desktop and log back in, then reopen OpenWhispr."
+            "step2Desc": "Group changes only take effect after a new login session. Log out of your desktop and log back in, then reopen Mutter."
           },
           "service": {
             "step1Title": "Create the service directory",
@@ -3220,7 +3220,7 @@
           "manualTitle": "Add this to your configuration",
           "manualDesc": "Configure it yourself, then rebuild.",
           "flakeTitle": "Installing via our flake?",
-          "flakeDesc": "If you install OpenWhispr from the flake, programs.openwhispr.enable turns on ydotool, the uinput module and the group memberships for you.",
+          "flakeDesc": "If you install Mutter from the flake, programs.openwhispr.enable turns on ydotool, the uinput module and the group memberships for you.",
           "rebuildNote": "Run sudo nixos-rebuild switch, then log out and back in so the group change and the /dev/uinput rule take effect. Replace <you> with your username."
         },
         "wlCopyDesc": "Clipboard tool that Wayland apps read pasted text from on this desktop"
@@ -3256,7 +3256,7 @@
           },
           "installUpdate": {
             "confirmText": "Install & Restart",
-            "description": "OpenWhispr will restart to apply the update.",
+            "description": "Mutter will restart to apply the update.",
             "title": "Install Update"
           },
           "noUpdates": {
@@ -3298,7 +3298,7 @@
       },
       "app": {
         "title": "Appearance & Startup",
-        "description": "Theme, interface language, and how OpenWhispr launches"
+        "description": "Theme, interface language, and how Mutter launches"
       },
       "dictation": {
         "title": "Dictation",
@@ -3334,8 +3334,8 @@
         "enableDescription": "Freeze your screen on shortcut, circle UI elements while dictating, and route directly to Claude, ChatGPT, Gemini, Antigravity, Cursor, or Grok",
         "policyBlocked": "Screen annotation is disabled by your organization’s policy.",
         "permissionTitle": "Screen Recording permission required",
-        "permissionDescription": "Grant Screen Recording access in System Settings so OpenWhispr can capture the display you annotate.",
-        "permissionRelaunch": "Permission granted — relaunch OpenWhispr for macOS to apply Screen Recording access.",
+        "permissionDescription": "Grant Screen Recording access in System Settings so Mutter can capture the display you annotate.",
+        "permissionRelaunch": "Permission granted — relaunch Mutter for macOS to apply Screen Recording access.",
         "permissionButton": "Grant Access",
         "advancedOptions": "Advanced options",
         "defaultTargetLabel": "Default AI agent:",
@@ -3350,7 +3350,7 @@
         "newChatLabel": "Start a new chat",
         "newChatDescription": "Open a fresh conversation before pasting in supported apps (Claude Desktop, ChatGPT Desktop)",
         "saveCapturesLabel": "Save captures for AI agents",
-        "saveCapturesDescription": "Keep full-resolution annotated and raw screenshots locally so agents can inspect and zoom via the OpenWhispr CLI bridge",
+        "saveCapturesDescription": "Keep full-resolution annotated and raw screenshots locally so agents can inspect and zoom via the Mutter CLI bridge",
         "retentionLabel": "Keep saved captures:",
         "retention7Days": "7 days",
         "retention30Days": "30 days",
@@ -3366,16 +3366,16 @@
     "permissions": {
       "accessibilityDescription": "Required for auto-paste to work after transcription",
       "appControlTitle": "Auto-paste",
-      "appControlHint": "Click {{grantAccess}} first. In Privacy & Security → System & App Protection Override, click + and select OpenWhispr under Recently Requested. If offered, choose only the apps you need. With auto-paste on, you can still paste with ⌘V if you skip this permission.",
-      "appControlReview": "In Privacy & Security → System & App Protection Override, check that OpenWhispr can control the app you want to paste into.",
+      "appControlHint": "Click {{grantAccess}} first. In Privacy & Security → System & App Protection Override, click + and select Mutter under Recently Requested. If offered, choose only the apps you need. With auto-paste on, you can still paste with ⌘V if you skip this permission.",
+      "appControlReview": "In Privacy & Security → System & App Protection Override, check that Mutter can control the app you want to paste into.",
       "accessibilityTitle": "Accessibility",
-      "description": "Test and manage system permissions required for OpenWhispr to function correctly",
+      "description": "Test and manage system permissions required for Mutter to function correctly",
       "microphoneDescription": "Captures your voice for dictation and transcription",
       "microphoneTitle": "Microphone",
       "resetAccessibility": {
-        "description": "This will remove OpenWhispr from accessibility permissions. You'll need to re-grant access in System Settings > Privacy & Security > Accessibility.",
+        "description": "This will remove Mutter from accessibility permissions. You'll need to re-grant access in System Settings > Privacy & Security > Accessibility.",
         "label": "Reset accessibility permissions",
-        "rowDescription": "Fix issues after reinstalling or rebuilding the app by removing and re-adding OpenWhispr in System Settings",
+        "rowDescription": "Fix issues after reinstalling or rebuilding the app by removing and re-adding Mutter in System Settings",
         "title": "Reset Accessibility Permissions"
       },
       "optional": "Optional",
@@ -3396,9 +3396,9 @@
       "description": "Control what data leaves your device. Everything is off by default.",
       "title": "Privacy",
       "usageAnalytics": "Usage analytics",
-      "usageAnalyticsDescription": "Help us improve OpenWhispr by sharing anonymous performance metrics. We never send transcription content — only timing and error data.",
+      "usageAnalyticsDescription": "Help us improve Mutter by sharing anonymous performance metrics. We never send transcription content — only timing and error data.",
       "modelListUpdates": "Model list updates",
-      "modelListUpdatesDescription": "Check OpenWhispr's public model list on GitHub every 15 minutes for new and retired models. Changes take full effect after restart.",
+      "modelListUpdatesDescription": "Check Mutter's public model list on GitHub every 15 minutes for new and retired models. Changes take full effect after restart.",
       "insightsSync": "Sync personal Insights",
       "insightsSyncDescription": "Sync word counts, the date and exact time of each dictation, durations, and model types across your devices. Transcript content is never included. When you're signed in, clearing history also removes these counters from this device and your account.",
       "insightsSyncRequiresAccount": "Sign in to sync content-free Insights data across your devices.",
@@ -3463,9 +3463,9 @@
     "transcription": {
       "customSetup": "Custom Setup",
       "customSetupDescription": "Use your own provider and API key.",
-      "description": "Choose how OpenWhispr transcribes your voice",
+      "description": "Choose how Mutter transcribes your voice",
       "modes": {
-        "openwhispr": "OpenWhispr Cloud",
+        "openwhispr": "Mutter Cloud",
         "providers": "Cloud Providers",
         "local": "Local",
         "selfHosted": "Self-Hosted",
@@ -3476,13 +3476,13 @@
         "enterprise": "Enterprise cloud",
         "enterpriseDesc": "Audio goes to your organization's own cloud."
       },
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "Mutter Cloud",
       "openwhisprCloudDescription": "Reliable accuracy. No setup needed.",
       "title": "Speech to Text",
       "toasts": {
         "switchedCloud": {
-          "description": "Transcription will use OpenWhispr's cloud service.",
-          "title": "Switched to OpenWhispr Cloud"
+          "description": "Transcription will use Mutter's cloud service.",
+          "title": "Switched to Mutter Cloud"
         },
         "switchedCustom": {
           "description": "Configure your own provider and API key.",
@@ -3569,7 +3569,7 @@
         }
       },
       "meetingEnterpriseOnly": "Your organization only allows enterprise cloud transcription, which does not cover meeting recording yet.",
-      "meetingCloudSignedOut": "Note recordings can't start on OpenWhispr Cloud while you're signed out. Choose another engine above."
+      "meetingCloudSignedOut": "Note recordings can't start on Mutter Cloud while you're signed out. Choose another engine above."
     },
     "intelligence": {
       "gpuDevice": {
@@ -3591,7 +3591,7 @@
       "headerErrors": {
         "missingName": "Enter a header name.",
         "invalidName": "Header names can't contain spaces, colons or other separators.",
-        "reserved": "OpenWhispr sets this header itself.",
+        "reserved": "Mutter sets this header itself.",
         "invalidValue": "This value has a character a header can't carry, such as a curly quote."
       }
     },
@@ -3897,7 +3897,7 @@
         "planLine": {
           "seatPrice": "{{price}} per seat per month",
           "customPricing": "Custom pricing",
-          "invoicedByOpenWhispr": "Invoiced by OpenWhispr",
+          "invoicedByOpenWhispr": "Invoiced by Mutter",
           "paidBy": "Paid by {{workspace}}",
           "personalApplies": "Your personal plan applies"
         },
@@ -3974,7 +3974,7 @@
           "yourRole": "Your role",
           "yourSeat": "Your seat",
           "managedBy": "Managed by",
-          "invoicedByOpenWhispr": "Invoiced by OpenWhispr",
+          "invoicedByOpenWhispr": "Invoiced by Mutter",
           "paidSeat": "Paid seat",
           "noPaidSeat": "No paid seat"
         }
@@ -4012,7 +4012,7 @@
         },
         "ask": {
           "subject": "Upgrade {{workspace}}?",
-          "body": "Hi {{owner}},\n\nCould you upgrade {{workspace}} in OpenWhispr? Everyone in it would get unlimited cloud dictation. It's in Settings, under Plan & Billing.",
+          "body": "Hi {{owner}},\n\nCould you upgrade {{workspace}} in Mutter? Everyone in it would get unlimited cloud dictation. It's in Settings, under Plan & Billing.",
           "failed": "Couldn't open your mail app. Write to {{email}} to ask."
         },
         "errors": {
@@ -4088,7 +4088,7 @@
         "nemotron_3_5_asr_streaming_0_6b": "Multilingual streaming ASR from NVIDIA Nemotron with auto language detection (15 languages)",
         "orukeet": "Parakeet fine-tune for multilingual speech recognition",
         "parakeet_tdt_110m_en": "Lightweight English ASR with punctuation for low-end machines",
-        "ribbon_1": "OpenWhispr's fast 25-language speech model, trained for dictation and spoken code"
+        "ribbon_1": "Mutter's fast 25-language speech model, trained for dictation and spoken code"
       },
       "diarization": {
         "segmentation": "Speech boundary detection for speaker diarization",
@@ -4287,9 +4287,9 @@
         "mistral_ministral_3_8b_instruct_2512_q4_k_m": "Fast non-thinking model for cleanup and tools",
         "mistral_ministral_3_3b_instruct_2512_q4_k_m": "Small and fast for dictation cleanup",
         "gemma_gemma_4_12b_it_qat_q4_0": "Google's official QAT build, best fit for 16 GB machines",
-        "openwhispr_text_edit_0_8b_v1_q8_0": "OpenWhispr's fastest cleanup model, trained for dictation",
-        "openwhispr_text_edit_2b_v1_q4_k_m": "OpenWhispr's balanced cleanup model, trained for dictation",
-        "openwhispr_text_edit_4b_v1_q4_k_m": "OpenWhispr's most accurate cleanup model, trained for dictation"
+        "openwhispr_text_edit_0_8b_v1_q8_0": "Mutter's fastest cleanup model, trained for dictation",
+        "openwhispr_text_edit_2b_v1_q4_k_m": "Mutter's balanced cleanup model, trained for dictation",
+        "openwhispr_text_edit_4b_v1_q4_k_m": "Mutter's most accurate cleanup model, trained for dictation"
       }
     },
     "errors": {
@@ -4301,12 +4301,12 @@
     "policy": {
       "guidance": "Your organization approved these models. Pick one that suits your computer.",
       "notApproved": "Not approved by your organization",
-      "noneSupported": "Your organization hasn't approved any on-device models this app version supports. Update OpenWhispr or contact your administrator.",
+      "noneSupported": "Your organization hasn't approved any on-device models this app version supports. Update Mutter or contact your administrator.",
       "emptyIntersection": "Your workspaces have no approved local model in common. Contact your administrator.",
       "modelBlocked": "Choose a local model your organization has approved.",
       "modeBlocked": "Your organization has disabled local processing.",
       "unresolved": "Workspace policy could not be resolved. Connect and try again.",
-      "versionBlocked": "Update OpenWhispr to use your organization’s approved models.",
+      "versionBlocked": "Update Mutter to use your organization’s approved models.",
       "updateRequired": "Update required",
       "unavailable": "Unavailable right now",
       "installedTitle": "Installed local models",
@@ -4332,10 +4332,10 @@
     "upgradeEnterpriseSecurity": "Enterprise security SOC 2 Type II, HIPAA, ISO27001",
     "learnMore": "Learn More",
     "githubStar": {
-      "title": "OpenWhispr is open source",
+      "title": "Mutter is open source",
       "body": "If it saves you time, a star on GitHub helps more people find it.",
       "localTitle": "Your voice stays on this device",
-      "localBody": "OpenWhispr is open source. A star on GitHub helps more people find it.",
+      "localBody": "Mutter is open source. A star on GitHub helps more people find it.",
       "action": "Star on GitHub"
     },
     "integrations": "Integrations",
@@ -4428,7 +4428,7 @@
       "emptyStrip_one": "{{count}} teammate hasn't joined the leaderboard yet. Rankings start when they do.",
       "emptyStrip_other": "{{count}} teammates haven't joined the leaderboard yet. Rankings start when they do.",
       "copyNudge": "Copy a nudge",
-      "nudgeText": "Join the leaderboard in OpenWhispr → Insights so we can see the team board.",
+      "nudgeText": "Join the leaderboard in Mutter → Insights so we can see the team board.",
       "nudgeCopied": "Nudge copied",
       "nudgeCopyError": "Couldn't copy the nudge",
       "joinTitle": "See where you rank in {{scope}}",
@@ -4472,7 +4472,7 @@
         "desktop_words": "Desktop words",
         "mobile_words": "Mobile words"
       },
-      "shareText": "See where I rank on OpenWhispr.",
+      "shareText": "See where I rank on Mutter.",
       "shareTitle": "Share leaderboard",
       "shareDescription": "Copy or download this card, or copy it before opening a social composer.",
       "copyImage": "Copy image",
@@ -4705,8 +4705,8 @@
       "failedTitle_other": "Couldn't remove {{count}} members",
       "transferDone_one": "Reassigned content and teamspace Admin access to {{name}}. Removed {{count}} member.",
       "transferDone_other": "Reassigned content and teamspace Admin access to {{name}}. Removed {{count}} members.",
-      "wipeDevices": "Wipe OpenWhispr data on their devices",
-      "wipeDevicesHint": "Next time OpenWhispr connects on a device this workspace manages for them, it deletes all notes, recordings and settings there, other accounts' included."
+      "wipeDevices": "Wipe Mutter data on their devices",
+      "wipeDevicesHint": "Next time Mutter connects on a device this workspace manages for them, it deletes all notes, recordings and settings there, other accounts' included."
     },
     "cancelInvitation": {
       "title": "Cancel the invitation for {{email}}?",
@@ -4874,7 +4874,7 @@
     },
     "tryAgain": "Try Again",
     "card": {
-      "brand": "OpenWhispr",
+      "brand": "Mutter",
       "signalId": "Signal ID",
       "audioSignature": "Your audio signature",
       "stop": "Stop",
@@ -5006,7 +5006,7 @@
     },
     "structureIntro": {
       "title": "Where your notes live",
-      "description": "OpenWhispr separates private thoughts from shared work so the right people see the right notes.",
+      "description": "Mutter separates private thoughts from shared work so the right people see the right notes.",
       "personal": {
         "title": "Private",
         "description": "Only you can see the folders and notes here."
@@ -5298,7 +5298,7 @@
       "newFolder": "New Folder",
       "folderName": "Folder name",
       "create": "Create",
-      "openwhisprCloud": "OpenWhispr Cloud",
+      "openwhisprCloud": "Mutter Cloud",
       "custom": "Custom",
       "selectFolder": "Select folder",
       "transcriptionFailed": "Transcription failed",
@@ -5308,17 +5308,17 @@
       "noProviderDescription": "Add an API key or download a local model to start transcribing.",
       "noProviderAction": "Open Transcription Settings",
       "fileTooLarge": "This file exceeds the 500 MB limit.",
-      "paidPlanRequired": "Cloud transcription for files over 25 MB requires a paid plan. Large files are processed with OpenWhispr Cloud for reliable, high-quality results.",
+      "paidPlanRequired": "Cloud transcription for files over 25 MB requires a paid plan. Large files are processed with Mutter Cloud for reliable, high-quality results.",
       "largeFileNote": "Large files are split and transcribed in parallel.",
       "chunkProgress": "Transcribing part {{completed}} of {{total}}...",
       "byokTooLarge": "Third-party API keys only support files up to {{size}} MB.",
-      "byokTooLargeDetail": "For files over {{size}} MB, OpenWhispr Cloud handles splitting, parallel processing, and reassembly — so you get reliable results without depending on third-party provider limits.",
-      "byokTooLargeNeedsAccount": "Create an account and upgrade to a paid plan to transcribe larger files with OpenWhispr Cloud.",
-      "byokTooLargeNeedsUpgrade": "Upgrade to a paid plan to transcribe larger files with OpenWhispr Cloud.",
-      "switchToCloudForLargeFiles": "Switch to OpenWhispr Cloud to transcribe this file.",
+      "byokTooLargeDetail": "For files over {{size}} MB, Mutter Cloud handles splitting, parallel processing, and reassembly — so you get reliable results without depending on third-party provider limits.",
+      "byokTooLargeNeedsAccount": "Create an account and upgrade to a paid plan to transcribe larger files with Mutter Cloud.",
+      "byokTooLargeNeedsUpgrade": "Upgrade to a paid plan to transcribe larger files with Mutter Cloud.",
+      "switchToCloudForLargeFiles": "Switch to Mutter Cloud to transcribe this file.",
       "createAccount": "Create Account",
       "upgrade": "Upgrade",
-      "switchToCloud": "OpenWhispr Cloud",
+      "switchToCloud": "Mutter Cloud",
       "orDivider": "or",
       "urlPlaceholder": "Paste a YouTube or audio URL",
       "urlDownloading": "Downloading audio...",
@@ -5370,7 +5370,7 @@
         "dictation": "Already installed and used for Dictation. This will be your Note Recording model.",
         "local": "Already installed. This will be your Note Recording model.",
         "cloud": "Use Cloud for this recording",
-        "cloudDisclosure": "Audio from this recording will be sent to OpenWhispr for transcription.",
+        "cloudDisclosure": "Audio from this recording will be sent to Mutter for transcription.",
         "download": "Download a local model",
         "choose": "Choose transcription"
       },
@@ -5402,18 +5402,18 @@
       },
       "systemAudioStopped": {
         "title": "Meeting audio stopped",
-        "description": "OpenWhispr is no longer capturing the other participants. Stop and start the recording again, or check your sound output device."
+        "description": "Mutter is no longer capturing the other participants. Stop and start the recording again, or check your sound output device."
       },
       "systemAudioQuiet": {
         "title": "Meeting audio has gone quiet",
         "description": "No one has been heard for a few minutes. If the call is still going, check your sound output device."
       },
       "externalAttendeesBlocked": "This meeting includes people outside your organization. Your organization doesn't allow transcribing it.",
-      "externalAttendeesUnverifiable": "OpenWhispr couldn’t verify everyone on this invite. Your organization only allows transcription of internal meetings.",
+      "externalAttendeesUnverifiable": "Mutter couldn’t verify everyone on this invite. Your organization only allows transcription of internal meetings.",
       "externalAttendeesStopped": "Recording stopped because the invite includes someone outside your organization. You can keep taking notes.",
       "participantNoticeRequired": "Tell everyone before recording",
       "participantNoticeRefused": "Your organization requires telling everyone before recording. Start recording again to confirm.",
-      "participantNotice": "I’m using OpenWhispr to transcribe this meeting.",
+      "participantNotice": "I’m using Mutter to transcribe this meeting.",
       "participantNoticeInstructions": "Read this notice aloud or send it in the meeting chat. Recording starts once you’ve told everyone.",
       "copyParticipantNotice": "Copy notice",
       "confirmParticipantNotice": "I’ve told everyone",
@@ -5425,17 +5425,17 @@
       "participantNoticePosted": "Participant notice posted in meeting chat",
       "participantNoticePostedInClient": "Participant notice posted in {{client}} chat",
       "participantNoticeReasons": {
-        "permissionDenied": "OpenWhispr couldn’t post automatically because Accessibility access isn’t granted. Grant Accessibility access in System Settings, or tell everyone yourself.",
+        "permissionDenied": "Mutter couldn’t post automatically because Accessibility access isn’t granted. Grant Accessibility access in System Settings, or tell everyone yourself.",
         "unsupportedPlatform": "Automatic chat notices aren’t available on this device yet. Tell everyone before recording.",
         "unsupportedClient": "Automatic chat notices aren’t available for this meeting app yet. Tell everyone before recording.",
         "noActiveMeeting": "No active Zoom or Microsoft Teams meeting was found. If you’re meeting in person or in another app, tell everyone before recording.",
         "lobbyWaiting": "You still appear to be in the meeting lobby. Join the meeting first, or tell everyone once you’re in.",
-        "ambiguousMeeting": "More than one active meeting window is open, so OpenWhispr didn’t post automatically.",
-        "chatDisabled": "Meeting chat appears to be disabled, so OpenWhispr couldn’t post the notice.",
-        "privateChatOnly": "Meeting chat isn’t set to Everyone, so OpenWhispr didn’t post the notice.",
-        "draftPresent": "You have an unsent message in the meeting chat, so OpenWhispr didn’t overwrite it.",
-        "deliveryUncertain": "OpenWhispr couldn’t confirm whether the notice was sent in chat. Check the meeting chat before sending it again.",
-        "chatUnavailable": "OpenWhispr couldn’t post the notice in the meeting chat automatically."
+        "ambiguousMeeting": "More than one active meeting window is open, so Mutter didn’t post automatically.",
+        "chatDisabled": "Meeting chat appears to be disabled, so Mutter couldn’t post the notice.",
+        "privateChatOnly": "Meeting chat isn’t set to Everyone, so Mutter didn’t post the notice.",
+        "draftPresent": "You have an unsent message in the meeting chat, so Mutter didn’t overwrite it.",
+        "deliveryUncertain": "Mutter couldn’t confirm whether the notice was sent in chat. Check the meeting chat before sending it again.",
+        "chatUnavailable": "Mutter couldn’t post the notice in the meeting chat automatically."
       },
       "internalAttendeesQuestion": "Is everyone in this meeting from your organization?",
       "internalAttendeesConfirm": "Yes, start",
@@ -5796,7 +5796,7 @@
       "duplicate": "A snippet with this trigger already exists",
       "emptyTitle": "Stuff you shouldn't have to say",
       "emptyTitleAccent": "twice",
-      "emptyDescription": "Speak a trigger word and OpenWhispr replaces it with whatever you saved — URLs, intros, sign-offs, prompts.",
+      "emptyDescription": "Speak a trigger word and Mutter replaces it with whatever you saved — URLs, intros, sign-offs, prompts.",
       "new": "New snippet",
       "examples": {
         "linkedinTrigger": "My LinkedIn",
@@ -5842,8 +5842,8 @@
         "signoffTrigger": "Sign off",
         "signoffGreeting": "Best,",
         "referralLabel": "Referral link",
-        "referralTrigger": "Share OpenWhispr",
-        "referralReplacement": "Try OpenWhispr — you'll get a free month with my link: {{link}}",
+        "referralTrigger": "Share Mutter",
+        "referralReplacement": "Try Mutter — you'll get a free month with my link: {{link}}",
         "quickLinkLabel": "Quick link",
         "quickLinkTrigger": "Share link",
         "quickLinkPrefix": "Check this out:"
@@ -6054,8 +6054,8 @@
       "idea": {
         "tab": "Idea",
         "title": "Suggest an idea",
-        "description": "What would make OpenWhispr more useful? Tell us what you'd use it for.",
-        "placeholder": "What you'd like OpenWhispr to do, and what it would help you with",
+        "description": "What would make Mutter more useful? Tell us what you'd use it for.",
+        "placeholder": "What you'd like Mutter to do, and what it would help you with",
         "send": "Send idea",
         "sentTitle": "Thanks, your idea is with us."
       },
@@ -6102,17 +6102,17 @@
       },
       "discord": {
         "title": "Discord community",
-        "description": "Ask questions and see how other people use OpenWhispr.",
+        "description": "Ask questions and see how other people use Mutter.",
         "action": "Join Discord"
       }
     },
     "exploreGuide": {
-      "title": "Explore OpenWhispr",
+      "title": "Explore Mutter",
       "description": "Reopen the setup guide to check features you haven't tried yet."
     }
   },
   "postMigration": {
-    "title": "Welcome back to OpenWhispr",
+    "title": "Welcome back to Mutter",
     "description": "Your notes and settings carried over from the previous version. macOS treats this as a new app though, so a few permissions need to be granted again.",
     "done": "Done",
     "remindLater": "Remind Me Later"
@@ -6141,14 +6141,14 @@
     "cudaDescription": "CUDA acceleration for supported NVIDIA GPUs. Requires a current compatible NVIDIA driver.",
     "vulkanDescription": "Vulkan acceleration for compatible AMD, Intel, and NVIDIA GPUs.",
     "activationFailed": "GPU acceleration unavailable",
-    "activationFailedDescription": "OpenWhispr switched to CPU transcription.",
-    "reasoningActivationFailedDescription": "OpenWhispr switched to CPU processing.",
+    "activationFailedDescription": "Mutter switched to CPU transcription.",
+    "reasoningActivationFailedDescription": "Mutter switched to CPU processing.",
     "retryActivation": "Retry GPU acceleration",
     "redownloadNeeded": "GPU pack needs re-downloading",
-    "redownloadNeededDescription": "This version of OpenWhispr can't use your installed GPU pack. Download it again to turn GPU acceleration back on.",
+    "redownloadNeededDescription": "This version of Mutter can't use your installed GPU pack. Download it again to turn GPU acceleration back on.",
     "redownloadButton": "Re-download GPU pack",
     "downloadFailed": "Couldn't download the GPU pack.",
-    "removeFailed": "Couldn't remove all {{backend}} files, so {{backend}} acceleration is now off. To free the space, quit OpenWhispr and delete this folder:",
+    "removeFailed": "Couldn't remove all {{backend}} files, so {{backend}} acceleration is now off. To free the space, quit Mutter and delete this folder:",
     "blockedByWindows": "Windows blocked this file. Smart App Control, an application control policy or antivirus software can block downloaded GPU packs.",
     "remove": "Remove",
     "dismiss": "Not now",
@@ -6171,11 +6171,11 @@
       "undo": "Undo",
       "accessibilityMissing": {
         "title": "Accessibility permissions required",
-        "description": "OpenWhispr needs accessibility permissions to detect your shortcut and paste text. Please enable them in the Control Panel."
+        "description": "Mutter needs accessibility permissions to detect your shortcut and paste text. Please enable them in the Control Panel."
       },
       "gpuFallback": {
         "title": "GPU acceleration unavailable",
-        "description": "OpenWhispr switched to CPU transcription.",
+        "description": "Mutter switched to CPU transcription.",
         "retry": "Retry GPU"
       },
       "gpuPackMigration": {
@@ -6187,8 +6187,8 @@
         "description": "Original dictation pasted without AI cleanup."
       },
       "localDataWiped": {
-        "title": "Your organization removed this device's OpenWhispr data",
-        "description": "You were removed from your organization's workspace, so OpenWhispr deleted what it stored on this device and started fresh."
+        "title": "Your organization removed this device's Mutter data",
+        "description": "You were removed from your organization's workspace, so Mutter deleted what it stored on this device and started fresh."
       }
     },
     "mic": {
@@ -6222,7 +6222,7 @@
       "visionModelDescription": "Route commands that include a screenshot to a different, vision-capable model.",
       "permissionTitle": "Screen Recording",
       "permissionDescription": "macOS requires Screen Recording permission to capture your screen.",
-      "relaunchHint": "Screen Recording was granted while OpenWhispr was running. Quit and reopen OpenWhispr to start capturing screenshots."
+      "relaunchHint": "Screen Recording was granted while Mutter was running. Quit and reopen Mutter to start capturing screenshots."
     },
     "prompt": {
       "title": "Assistant prompt",
@@ -6303,15 +6303,15 @@
       "openNote": "Open note",
       "unknownTool": "Unknown tool: {{name}}",
       "invalidArgs": "Invalid tool arguments for {{name}}",
-      "search_openwhispr_helpName": "Search OpenWhispr help",
-      "read_openwhispr_helpName": "Read OpenWhispr help",
-      "get_openwhispr_contextName": "Read OpenWhispr settings",
+      "search_openwhispr_helpName": "Search Mutter help",
+      "read_openwhispr_helpName": "Read Mutter help",
+      "get_openwhispr_contextName": "Read Mutter settings",
       "load_skillName": "Load skill",
       "propose_skillName": "Propose skill",
       "update_skillName": "Update skill",
-      "search_openwhispr_helpStatus": "Searching OpenWhispr help...",
-      "read_openwhispr_helpStatus": "Reading OpenWhispr help...",
-      "get_openwhispr_contextStatus": "Reading OpenWhispr settings...",
+      "search_openwhispr_helpStatus": "Searching Mutter help...",
+      "read_openwhispr_helpStatus": "Reading Mutter help...",
+      "get_openwhispr_contextStatus": "Reading Mutter settings...",
       "ask_userName": "Question",
       "ask_userStatus": "Asking you...",
       "request_connectionName": "Connection",
@@ -6549,7 +6549,7 @@
       "dictationActive": "Dictation is using the mic",
       "answerAgain": "Answer this question again",
       "screenRecordingRequired": "Allow Screen Recording to select a screen region",
-      "screenRecordingRelaunch": "Relaunch OpenWhispr to enable screen selection"
+      "screenRecordingRelaunch": "Relaunch Mutter to enable screen selection"
     },
     "composer": {
       "placeholder": "Dictate or type your question…",
@@ -6650,11 +6650,11 @@
           "auto-model-missing": "Auto-detect needs a speech model that recognizes the language by itself, and the ones on this computer don't. Pick a language, or download one in Settings.",
           "language-unsupported": "Calls aren't available in this language yet.",
           "brain-not-downloaded": "The Voice Assistant's model isn't downloaded yet.",
-          "brain-sign-in-required": "Sign in to answer calls with OpenWhispr Cloud, or pick another model.",
+          "brain-sign-in-required": "Sign in to answer calls with Mutter Cloud, or pick another model.",
           "brain-key-missing": "Add an API key for the Voice Assistant's model.",
           "meeting-recording": "A meeting is being recorded. Calls can start once it ends.",
           "mic-busy": "Dictation is using the microphone.",
-          "mic-denied": "OpenWhispr can't use the microphone. Allow it in Settings.",
+          "mic-denied": "Mutter can't use the microphone. Allow it in Settings.",
           "start-failed": "Couldn't start the call."
         }
       },
@@ -6732,7 +6732,7 @@
       },
       "preview": {
         "label": "Preview",
-        "description": "Show where OpenWhispr would act without sending input"
+        "description": "Show where Mutter would act without sending input"
       },
       "background": {
         "label": "Background",
@@ -6774,7 +6774,7 @@
       "disconnectConfirm": "Disconnect {{email}}?",
       "disconnectDescription": "Meeting notes will no longer be recorded from this calendar.",
       "systemAudioRequired": "System Audio Permission Required",
-      "systemAudioDescription": "To transcribe meetings, OpenWhispr needs the System Audio permission to capture other participants' audio. We never record your screen. You'll be taken to System Settings to enable it.",
+      "systemAudioDescription": "To transcribe meetings, Mutter needs the System Audio permission to capture other participants' audio. We never record your screen. You'll be taken to System Settings to enable it.",
       "openSettings": "Open System Settings",
       "connectFailed": "Connection Failed",
       "connectFailedDescription": "Something went wrong while connecting Google Calendar. Please try again."
@@ -6793,7 +6793,7 @@
       "disconnectConfirm": "Disconnect {{email}}?",
       "disconnectDescription": "Meeting notes will no longer be recorded from this calendar.",
       "connectFailed": "Connection Failed",
-      "identityConflict": "This address is already connected on this device. Choose the original Microsoft account or disconnect its calendar in OpenWhispr first.",
+      "identityConflict": "This address is already connected on this device. Choose the original Microsoft account or disconnect its calendar in Mutter first.",
       "connectFailedDescription": "Something went wrong while connecting Microsoft Calendar. Please try again."
     },
     "appleCalendar": {
@@ -6805,10 +6805,10 @@
       "disconnectConfirm": "Disconnect Apple Calendar?",
       "disconnectDescription": "Meeting notes will no longer be recorded from your Apple Calendar.",
       "permissionDenied": "Calendar Access Required",
-      "permissionDeniedDescription": "OpenWhispr needs calendar access to detect meetings. Enable OpenWhispr in System Settings under Privacy & Security → Calendars.",
+      "permissionDeniedDescription": "Mutter needs calendar access to detect meetings. Enable Mutter in System Settings under Privacy & Security → Calendars.",
       "openSettings": "Open System Settings",
       "connectFailed": "Connection Failed",
-      "connectFailedDescription": "Something went wrong while connecting to Calendar.app. Please restart OpenWhispr and try again."
+      "connectFailedDescription": "Something went wrong while connecting to Calendar.app. Please restart Mutter and try again."
     },
     "api": {
       "description": "Manage API keys for programmatic access",
@@ -6818,13 +6818,13 @@
     },
     "mcp": {
       "description": "Chat, search, and work with your notes inside Claude, ChatGPT, and Cursor.",
-      "step1": "In your AI tool, add OpenWhispr MCP using the public URL",
-      "proRequired": "Upgrade to a paid plan to connect OpenWhispr to Claude, ChatGPT, and Cursor.",
+      "step1": "In your AI tool, add Mutter MCP using the public URL",
+      "proRequired": "Upgrade to a paid plan to connect Mutter to Claude, ChatGPT, and Cursor.",
       "worksWith": "Works with",
       "copyUrl": "Copy MCP URL",
       "copied": "Copied",
       "oauthTitle": "Sign in with OAuth",
-      "oauthDescription": "In a client that supports OAuth, add the server URL, then sign in to OpenWhispr and approve access. No API key needed.",
+      "oauthDescription": "In a client that supports OAuth, add the server URL, then sign in to Mutter and approve access. No API key needed.",
       "apiKeyTitle": "Use an API key",
       "apiKeyDescription": "For clients that accept request headers, create a personal API key with the permissions you need and use the header below."
     },
@@ -6835,7 +6835,7 @@
       "local": {
         "label": "Local",
         "freeBadge": "Free",
-        "description": "Read your local notes directly. No login or API key — works while OpenWhispr is running."
+        "description": "Read your local notes directly. No login or API key — works while Mutter is running."
       },
       "cloud": {
         "label": "Cloud",
@@ -6855,8 +6855,8 @@
           "cli": "CLI skill",
           "api": "API skill"
         },
-        "cliDescription": "Install the OpenWhispr CLI skill so your coding agent knows how to read and manage your notes locally or in the cloud.",
-        "apiDescription": "Install the OpenWhispr API skill for agents that call the HTTP REST API or remote MCP server directly.",
+        "cliDescription": "Install the Mutter CLI skill so your coding agent knows how to read and manage your notes locally or in the cloud.",
+        "apiDescription": "Install the Mutter API skill for agents that call the HTTP REST API or remote MCP server directly.",
         "status": {
           "installed": "Installed",
           "updateAvailable": "Update available",
@@ -6900,7 +6900,7 @@
       "upgrade": "Upgrade"
     },
     "notABot": {
-      "description": "OpenWhispr captures audio directly from your system — it never joins your meetings as a participant. Just connect your calendar and take notes as normal."
+      "description": "Mutter captures audio directly from your system — it never joins your meetings as a participant. Just connect your calendar and take notes as normal."
     },
     "nav": {
       "label": "Integration sections",
@@ -6955,7 +6955,7 @@
         "reconnect_needed": "Slack needs to be reconnected in Settings.",
         "connection_changed": "The Slack connection changed before sending, so nothing was sent.",
         "rate_limited": "Slack is busy. Try again shortly.",
-        "missing_scope": "OpenWhispr doesn't have permission to post there. Reconnect Slack in Settings.",
+        "missing_scope": "Mutter doesn't have permission to post there. Reconnect Slack in Settings.",
         "msg_too_long": "The message is too long for Slack (12,000 characters at most, once formatted).",
         "no_text": "The message is empty.",
         "network": "Slack couldn't be reached. Nothing was sent.",
@@ -6974,9 +6974,9 @@
           "connection_changed": "The GitHub connection changed before posting, so nothing was posted.",
           "credential_save_failed": "The GitHub login couldn't be saved on this computer. Nothing was posted. Try again.",
           "generic": "Something went wrong. Nothing was posted to GitHub.",
-          "not_installed": "The OpenWhispr GitHub App isn't installed on this repository. Add it in Settings. Nothing was posted.",
-          "repo_unlisted": "Couldn't confirm the OpenWhispr GitHub App is installed on this repository. Check the repository name. Nothing was posted.",
-          "no_repositories": "No repositories are chosen for the OpenWhispr GitHub App yet. Choose them in Settings. Nothing was posted.",
+          "not_installed": "The Mutter GitHub App isn't installed on this repository. Add it in Settings. Nothing was posted.",
+          "repo_unlisted": "Couldn't confirm the Mutter GitHub App is installed on this repository. Check the repository name. Nothing was posted.",
+          "no_repositories": "No repositories are chosen for the Mutter GitHub App yet. Choose them in Settings. Nothing was posted.",
           "forbidden": "You don't have permission to do this in the repository. Nothing was posted.",
           "not_found": "The issue or pull request couldn't be found. Nothing was posted.",
           "issues_disabled": "Issues are turned off in this repository. Nothing was posted.",
@@ -7021,7 +7021,7 @@
           "wrong_workspace": "That issue is in another Linear workspace. Nothing was sent.",
           "invalid_reference": "That isn't a Linear issue. Nothing was sent.",
           "refused": "Linear refused the request. Nothing was sent.",
-          "unknown_action": "OpenWhispr can't do that in Linear. Nothing was sent.",
+          "unknown_action": "Mutter can't do that in Linear. Nothing was sent.",
           "generic": "Something went wrong. Nothing was sent to Linear."
         },
         "salesforce": {
@@ -7034,7 +7034,7 @@
           "invalid_input": "Salesforce couldn't accept this as written. Nothing was sent.",
           "too_long": "Too long for Salesforce. Nothing was sent.",
           "refused": "Salesforce refused the request. Nothing was sent.",
-          "unknown_action": "OpenWhispr can't do that in Salesforce. Nothing was sent.",
+          "unknown_action": "Mutter can't do that in Salesforce. Nothing was sent.",
           "generic": "Something went wrong. Nothing was sent to Salesforce.",
           "stale_record": "Salesforce changed since this review. Refresh and review again.",
           "source_unavailable": "The source note is missing or inaccessible.",
@@ -7193,19 +7193,19 @@
         "oauth_denied": "Slack wasn't connected because access wasn't allowed.",
         "oauth_timeout": "Connecting took too long. Try again.",
         "oauth_state_mismatch": "That sign-in link was out of date. Try again.",
-        "ports_busy": "Another app is using the ports OpenWhispr needs to connect. Close it and try again.",
+        "ports_busy": "Another app is using the ports Mutter needs to connect. Close it and try again.",
         "token_exchange_failed": "Slack didn't finish connecting. Try again.",
         "not_configured": "Slack isn't available in this build.",
         "connection_changed": "Your account or Slack connection changed while connecting. Try again.",
-        "signed_out": "Sign in to OpenWhispr to connect Slack.",
+        "signed_out": "Sign in to Mutter to connect Slack.",
         "policy_blocked": "Connectors are turned off by your organization.",
         "policy_unavailable": "Couldn't check your organization's settings. Try again."
       },
       "browser": {
         "connectedTitle": "Slack is connected",
-        "connectedBody": "You can close this tab and return to OpenWhispr.",
+        "connectedBody": "You can close this tab and return to Mutter.",
         "failedTitle": "Slack wasn't connected",
-        "failedBody": "Return to OpenWhispr to try again."
+        "failedBody": "Return to Mutter to try again."
       },
       "pickDestination": "Which “{{destination}}” did you mean?"
     },
@@ -7221,7 +7221,7 @@
       "connectedAs_unknown": "Connected as {{account}}",
       "needsReconnect": "GitHub needs to be reconnected.",
       "reviewOnGithub": "Review on GitHub",
-      "disconnectedHint": "Disconnected from this computer. GitHub keeps OpenWhispr's authorization until you remove it there.",
+      "disconnectedHint": "Disconnected from this computer. GitHub keeps Mutter's authorization until you remove it there.",
       "errors": {
         "connect_failed": "Couldn't connect GitHub. Try again.",
         "disconnect_failed": "Couldn't disconnect GitHub. Try again.",
@@ -7229,7 +7229,7 @@
         "token_exchange_failed": "GitHub didn't finish connecting. Try again.",
         "not_configured": "GitHub isn't available in this build.",
         "connection_changed": "Your account or GitHub connection changed while connecting. Try again.",
-        "signed_out": "Sign in to OpenWhispr to connect GitHub.",
+        "signed_out": "Sign in to Mutter to connect GitHub.",
         "policy_blocked": "Connectors are turned off by your organization.",
         "policy_unavailable": "Couldn't check your organization's settings. Try again.",
         "code_expired": "The code expired. Try again.",
@@ -7255,32 +7255,32 @@
       "connect": "Connect",
       "reconnect": "Reconnect",
       "disconnect": "Disconnect",
-      "connecting": "Finish connecting in your browser… If Google says access is blocked, your organization's Google admin needs to allow OpenWhispr.",
+      "connecting": "Finish connecting in your browser… If Google says access is blocked, your organization's Google admin needs to allow Mutter.",
       "connectedAs": "Connected as {{account}}",
       "needsReconnect": "Gmail needs to be reconnected.",
-      "grantKept": "Disconnected. Google Calendar uses the same Google permission, so OpenWhispr stays listed in your Google Account until you disconnect Google Calendar too.",
+      "grantKept": "Disconnected. Google Calendar uses the same Google permission, so Mutter stays listed in your Google Account until you disconnect Google Calendar too.",
       "errors": {
         "connect_failed": "Couldn't connect Gmail. Try again.",
         "disconnect_failed": "Couldn't disconnect Gmail. Try again.",
         "oauth_denied": "Gmail wasn't connected because access wasn't allowed.",
-        "oauth_timeout": "Connecting took too long. If Google said access is blocked, ask your organization's Google admin to allow OpenWhispr. Otherwise, try again.",
+        "oauth_timeout": "Connecting took too long. If Google said access is blocked, ask your organization's Google admin to allow Mutter. Otherwise, try again.",
         "oauth_state_mismatch": "That sign-in link was out of date. Try again.",
-        "ports_busy": "Another app is using the ports OpenWhispr needs to connect. Close it and try again.",
+        "ports_busy": "Another app is using the ports Mutter needs to connect. Close it and try again.",
         "token_exchange_failed": "Google didn't finish connecting. Try again.",
         "not_configured": "Gmail isn't available in this build.",
         "connection_changed": "Your account or Gmail connection changed while connecting. Try again.",
-        "signed_out": "Sign in to OpenWhispr to connect Gmail.",
+        "signed_out": "Sign in to Mutter to connect Gmail.",
         "policy_blocked": "Connectors are turned off by your organization.",
         "policy_unavailable": "Couldn't check your organization's settings. Try again.",
         "permission_not_granted": "Gmail wasn't connected because permission to send email wasn't granted. Connect again and leave that permission ticked.",
         "email_not_verified": "Google hasn't verified this account's email address, so Gmail wasn't connected.",
-        "domain_policy": "Your organization's Google admin blocked this app. Ask them to allow OpenWhispr."
+        "domain_policy": "Your organization's Google admin blocked this app. Ask them to allow Mutter."
       },
       "browser": {
         "connectedTitle": "Gmail is connected",
-        "connectedBody": "You can close this tab and return to OpenWhispr.",
+        "connectedBody": "You can close this tab and return to Mutter.",
         "failedTitle": "Gmail wasn't connected",
-        "failedBody": "Return to OpenWhispr to try again."
+        "failedBody": "Return to Mutter to try again."
       }
     },
     "linear": {
@@ -7298,20 +7298,20 @@
         "oauth_denied": "Linear wasn't connected because access wasn't allowed.",
         "oauth_timeout": "Connecting took too long. Try again.",
         "oauth_state_mismatch": "That sign-in link was out of date. Try again.",
-        "ports_busy": "Another app is using the ports OpenWhispr needs to connect. Close it and try again.",
+        "ports_busy": "Another app is using the ports Mutter needs to connect. Close it and try again.",
         "token_exchange_failed": "Linear didn't finish connecting. Try again.",
         "not_configured": "Linear isn't available in this build.",
         "connection_changed": "Your account or Linear connection changed while connecting. Try again.",
-        "signed_out": "Sign in to OpenWhispr to connect Linear.",
+        "signed_out": "Sign in to Mutter to connect Linear.",
         "policy_blocked": "Connectors are turned off by your organization.",
         "policy_unavailable": "Couldn't check your organization's settings. Try again.",
         "permission_not_granted": "Linear wasn't connected because not every permission was granted. Connect again and allow all of them."
       },
       "browser": {
         "connectedTitle": "Linear is connected",
-        "connectedBody": "You can close this tab and return to OpenWhispr.",
+        "connectedBody": "You can close this tab and return to Mutter.",
         "failedTitle": "Linear wasn't connected",
-        "failedBody": "Return to OpenWhispr to try again."
+        "failedBody": "Return to Mutter to try again."
       },
       "notes": {
         "priority": {
@@ -7399,8 +7399,8 @@
           "connection_changed": "The GitHub connection changed.",
           "credential_save_failed": "Couldn't save the GitHub login on this computer.",
           "generic": "That didn't work on GitHub.",
-          "not_installed": "The OpenWhispr GitHub App isn't installed there.",
-          "repo_unlisted": "Couldn't confirm the OpenWhispr GitHub App is installed there.",
+          "not_installed": "The Mutter GitHub App isn't installed there.",
+          "repo_unlisted": "Couldn't confirm the Mutter GitHub App is installed there.",
           "no_repositories": "No GitHub repositories chosen yet.",
           "forbidden": "No permission in that repository.",
           "not_found": "Couldn't find that issue or pull request.",
@@ -7501,11 +7501,11 @@
         "oauth_denied": "Salesforce wasn't connected because access wasn't allowed.",
         "oauth_timeout": "Connecting took too long. Try again.",
         "oauth_state_mismatch": "That sign-in link was out of date. Try again.",
-        "ports_busy": "Another app is using the ports OpenWhispr needs to connect. Close it and try again.",
+        "ports_busy": "Another app is using the ports Mutter needs to connect. Close it and try again.",
         "token_exchange_failed": "Salesforce didn't finish connecting. Try again.",
         "not_configured": "Salesforce isn't available in this build.",
         "connection_changed": "Your account or Salesforce connection changed while connecting. Try again.",
-        "signed_out": "Sign in to OpenWhispr to connect Salesforce.",
+        "signed_out": "Sign in to Mutter to connect Salesforce.",
         "policy_blocked": "Connectors are turned off by your organization.",
         "policy_unavailable": "Couldn't check your organization's settings. Try again.",
         "permission_not_granted": "Salesforce wasn't connected because not every permission was granted. Connect again and allow all of them.",
@@ -7513,19 +7513,19 @@
       },
       "browser": {
         "connectedTitle": "Salesforce is connected",
-        "connectedBody": "You can close this tab and return to OpenWhispr.",
+        "connectedBody": "You can close this tab and return to Mutter.",
         "failedTitle": "Salesforce wasn't connected",
-        "failedBody": "Return to OpenWhispr to try again."
+        "failedBody": "Return to Mutter to try again."
       },
       "notes": {
         "updateExisting": "Update the previously saved activity; this will not create another Task.",
         "earlierAttemptUncertain": "An earlier attempt may already have saved this to Salesforce. Check the record there before sending again.",
         "replacesMissing": "The activity saved earlier is no longer on this record in Salesforce, or you can no longer see it, so a new one will be created.",
-        "editedInSalesforce": "This activity was edited in Salesforce after OpenWhispr saved it. Sending replaces those edits.",
+        "editedInSalesforce": "This activity was edited in Salesforce after Mutter saved it. Sending replaces those edits.",
         "sourceNote": "From the note “{{title}}”.",
         "sourceNoteUntitled": "From an untitled note."
       },
-      "provenance": "Source: OpenWhispr — {{title}}{{date}}",
+      "provenance": "Source: Mutter — {{title}}{{date}}",
       "briefing": {
         "untitledRecord": "Selected Salesforce record",
         "retrieved": "Retrieved: {{time}}",
@@ -7641,7 +7641,7 @@
       "more": "More for {{name}}",
       "files": "Files",
       "copyFile": "Copy {{path}}",
-      "neverRun": "OpenWhispr never runs scripts",
+      "neverRun": "Mutter never runs scripts",
       "uninstall": "Uninstall",
       "uninstallConfirm": "Uninstall {{name}}? It's removed from this computer.",
       "uninstallConfirmSynced": "Uninstall {{name}}? It's removed from this computer and your other devices.",
@@ -7664,7 +7664,7 @@
       "revealFailed": "Couldn't find the skill's folder",
       "writeFailed": "Couldn't save the skill",
       "writeFailedNoSpace": "Your disk is full.",
-      "writeFailedPermission": "OpenWhispr can't write to its skills folder.",
+      "writeFailedPermission": "Mutter can't write to its skills folder.",
       "loadFailed": "Couldn't read your skills"
     },
     "manage": {
@@ -7751,7 +7751,7 @@
       "reservedWord": "Names with \"claude\" or \"anthropic\" can't be uploaded to Claude",
       "longBody": "The instructions are over 500 lines, which can slow the assistant down",
       "longDescription": "The description is over 300 characters; shorter ones are picked more reliably",
-      "unknownKeys": "It has extra details at the top that OpenWhispr keeps but doesn't use"
+      "unknownKeys": "It has extra details at the top that Mutter keeps but doesn't use"
     },
     "recommended": {
       "action-items-to-linear": {
@@ -7878,7 +7878,7 @@
         "invitationActions": "Invitation actions",
         "resendSent": "Invitation sent",
         "resendThrottled": "Invitation sent recently. Try again in a minute.",
-        "syncPrompt": "Sharing keeps a copy of this note in your OpenWhispr cloud. Only you can see it until you choose who to share it with.",
+        "syncPrompt": "Sharing keeps a copy of this note in your Mutter cloud. Only you can see it until you choose who to share it with.",
         "syncAndShare": "Sync note",
         "visibility": {
           "label": "Visibility",
@@ -7940,7 +7940,7 @@
   },
   "permissionsGate": {
     "title": "Permissions Required",
-    "description": "OpenWhispr needs a few permissions to work on this computer.",
+    "description": "Mutter needs a few permissions to work on this computer.",
     "continue": "Continue"
   },
   "embeddedChat": {
@@ -8145,20 +8145,20 @@
       }
     },
     "setup": {
-      "introTitle": "Make OpenWhispr\ntype the way you talk",
+      "introTitle": "Make Mutter\ntype the way you talk",
       "introDescription": "Set your tone and style across different apps.",
       "personalize": "Let's Personalize",
-      "cleanupOffTitle": "Teach OpenWhispr\nyour voice",
+      "cleanupOffTitle": "Teach Mutter\nyour voice",
       "cleanupOffDescription": "Turn on AI cleanup, then set your tone and style across different apps.",
       "stepDescription": "Pick the example that sounds most like you.",
       "progress": "Step {{current}} of {{total}}",
       "finish": "Finish"
     },
     "banner": {
-      "title": "Teach OpenWhispr how you write",
+      "title": "Teach Mutter how you write",
       "description": "Set your preferred tone for work, friends, and everything in between.",
       "start": "Start Now",
-      "cleanupOffTitle": "Teach OpenWhispr your voice",
+      "cleanupOffTitle": "Teach Mutter your voice",
       "cleanupOffDescription": "Turn on AI cleanup and pick a tone for messages, email, and more.",
       "notNow": "Not now",
       "decoration": "Your words should sound like you. Whatever you're writing, whoever it's for."
@@ -8347,7 +8347,7 @@
         "timeout": "The audio provider didn't respond in time. Check your network or VPN.",
         "credentialMissing": "A credential this connection needs isn't provisioned on this device.",
         "configChanged": "Your organization changed this audio configuration. Reopen setup and try again.",
-        "protocolFailed": "The audio provider answered in a format OpenWhispr doesn't support. Check the deployment and protocol.",
+        "protocolFailed": "The audio provider answered in a format Mutter doesn't support. Check the deployment and protocol.",
         "networkFailed": "The audio provider couldn't be reached. Check your network, VPN and DNS.",
         "secureStorageUnavailable": "This device has no secure credential storage. On Linux, install and unlock a keyring (such as GNOME Keyring or KWallet), then try again."
       },
@@ -8359,7 +8359,7 @@
         "rateLimited": "Too many test requests. Wait a few minutes and try again."
       },
       "bootstrapNotProtected": "The bootstrap file must be owned by you and readable only by you. Ask IT to redeliver it.",
-      "bootstrapUnreadable": "OpenWhispr can't read the bootstrap file. Ask IT to make it readable by your account.",
+      "bootstrapUnreadable": "Mutter can't read the bootstrap file. Ask IT to make it readable by your account.",
       "bootstrapMismatch": "The bootstrap file doesn't match your account, this workspace or its configured credentials.",
       "testLinkOtherWorkspace": "This test link is for a different workspace. Switch to that workspace and open the link again."
     }
@@ -8376,13 +8376,13 @@
     "review": "Your referral is saved for review."
   },
   "wrapped": {
-    "dialogTitle": "2026 OpenWhispr Wrapped",
-    "dialogDescription": "Your OpenWhispr year in review.",
-    "headerLabel": "OpenWhispr Wrapped",
+    "dialogTitle": "2026 Mutter Wrapped",
+    "dialogDescription": "Your Mutter year in review.",
+    "headerLabel": "Mutter Wrapped",
     "drumroll": "Drumroll please...",
     "banner": {
       "badge": "2026 Wrapped",
-      "title": "Your 2026 OpenWhispr Wrapped is ready",
+      "title": "Your 2026 Mutter Wrapped is ready",
       "cta": "Unwrap 2026"
     },
     "actions": {
@@ -8448,7 +8448,7 @@
         "sub": "Of your voice, transcripts, or meetings sold, shared, or used to train AI models in 2026."
       },
       "summary": {
-        "eyebrow": "My 2026 OpenWhispr Wrapped",
+        "eyebrow": "My 2026 Mutter Wrapped",
         "question": "Nothing to see\nhere. Literally.",
         "sub": "Private voice dictation & meeting notes that belong only to you."
       },
@@ -8462,9 +8462,9 @@
       },
       "twin": {
         "eyebrow": "Question 05",
-        "question": "Who is your 2026 OpenWhispr Twin?",
+        "question": "Who is your 2026 Mutter Twin?",
         "answerHeadline": "Literally\neveryone.",
-        "sub": "We know a whole lot of nothing about all of you—so technically, you're a 100% match with every OpenWhispr user on Earth.",
+        "sub": "We know a whole lot of nothing about all of you—so technically, you're a 100% match with every Mutter user on Earth.",
         "youLabel": "You",
         "matchBadge": "100% MATCH",
         "rerollCta": "Meet another twin"
@@ -8472,7 +8472,7 @@
     },
     "shareCard": {
       "badge": "2026 Wrapped",
-      "headlineLine1": "My 2026 OpenWhispr",
+      "headlineLine1": "My 2026 Mutter",
       "headlineLine2": "Wrapped is empty.",
       "statWordLabel": "Most Dictated Word",
       "statWordValue": "No idea",
@@ -8482,8 +8482,8 @@
       "statAuraSub": "Top 0.00% most private",
       "statCloudLabel": "Data Sold or Trained On",
       "statCloudValue": "0 bytes",
-      "footerLeft": "OpenWhispr · Private Voice Dictation & Notes",
-      "statTwinLabel": "OpenWhispr Twin",
+      "footerLeft": "Mutter · Private Voice Dictation & Notes",
+      "statTwinLabel": "Mutter Twin",
       "statTwinValue": "Everyone",
       "statTwinSub": "100% match, 0% data"
     },
@@ -8506,11 +8506,11 @@
     "editAction": "Edit {{name}}",
     "deleteAction": "Delete {{name}}",
     "limitReached": "You've reached the limit of {{max}} rewrites. Delete one to add another.",
-    "waylandBindDescription": "On this Wayland desktop, OpenWhispr only hears shortcuts while an XWayland window has focus. To run a rewrite anywhere, bind its command in your compositor config. You'll find the command when you edit the rewrite.",
+    "waylandBindDescription": "On this Wayland desktop, Mutter only hears shortcuts while an XWayland window has focus. To run a rewrite anywhere, bind its command in your compositor config. You'll find the command when you edit the rewrite.",
     "modelFootnote": "Runs on your Dictation Cleanup model, even when automatic dictation cleanup is off.",
     "openModelSettings": "Model settings",
     "cleanupOffModelNotice": "Automatic dictation cleanup is off, but this model is still used by your rewrite shortcuts.",
-    "cleanupOnlyModelsNotice": "Models made only for dictation cleanup, such as OpenWhispr Text Edit, can't run rewrites.",
+    "cleanupOnlyModelsNotice": "Models made only for dictation cleanup, such as Mutter Text Edit, can't run rewrites.",
     "editor": {
       "createTitle": "New rewrite",
       "editTitle": "Edit rewrite",
@@ -8537,7 +8537,7 @@
       "selectTextFirst": "Select some text first, then press the shortcut again.",
       "selectionTooLarge": "Selected text is too long (maximum {{max}} characters).",
       "targetChanged": "Focus or selection changed before the rewrite could be applied.",
-      "accessibilityUnavailable": "Grant Accessibility permission so OpenWhispr can read and replace selected text.",
+      "accessibilityUnavailable": "Grant Accessibility permission so Mutter can read and replace selected text.",
       "modifiersHeld": "Release held shortcut keys before running the rewrite.",
       "captureFailed": "Couldn't read the selected text from this app.",
       "noModel": "Choose a Dictation Cleanup model in Settings to run rewrites.",
@@ -8579,12 +8579,12 @@
     "addShortcut": "Add shortcut"
   },
   "finishSetup": {
-    "title": "Explore OpenWhispr",
+    "title": "Explore Mutter",
     "progressCount": "{{done}} of {{total}}",
     "skip": "Skip step",
     "dismissGuide": "Dismiss guide",
     "allCompleteTitle": "You've explored it all!",
-    "allCompleteBody": "Every feature in this guide is covered. You can hide Explore OpenWhispr from the sidebar whenever you're ready.",
+    "allCompleteBody": "Every feature in this guide is covered. You can hide Explore Mutter from the sidebar whenever you're ready.",
     "allCompleteAction": "Done & hide from sidebar",
     "steps": {
       "calendar": {
@@ -8610,7 +8610,7 @@
       "dictionary": {
         "navLabel": "Teach it names & jargon",
         "title": "Teach it names and jargon",
-        "description": "Add people's names, acronyms, and specialty terms so OpenWhispr spells them your way every time.",
+        "description": "Add people's names, acronyms, and specialty terms so Mutter spells them your way every time.",
         "exampleBefore": "Open Whisper",
         "cleanupTip": "Tip: Dictionary works best with Dictation Cleanup turned on.",
         "cleanupTipAction": "Set up Cleanup",
@@ -8619,7 +8619,7 @@
       "snippets": {
         "navLabel": "Stop repeating yourself",
         "title": "Stop repeating yourself",
-        "description": "Say a short phrase and OpenWhispr pastes the full text — a link, a sign-off, or a template you type all day.",
+        "description": "Say a short phrase and Mutter pastes the full text — a link, a sign-off, or a template you type all day.",
         "exampleTriggerLabel": "When you say",
         "exampleOutput": "Pastes your personal referral link (and earns a free month)",
         "exampleOutputSignoff": "Best, [your name]",
@@ -8646,7 +8646,7 @@
       "screenContext": {
         "navLabel": "Ask about your screen",
         "title": "Ask about what's on your screen",
-        "description": "Let the built-in assistant see your active screen when you call it, so you can ask about or reply to what you're looking at without copying and pasting. OpenWhispr only captures your screen when you trigger the assistant and never saves the image to disk or history.",
+        "description": "Let the built-in assistant see your active screen when you call it, so you can ask about or reply to what you're looking at without copying and pasting. Mutter only captures your screen when you trigger the assistant and never saves the image to disk or history.",
         "action": "Enable Screen Context",
         "enabledLabel": "Screen Context enabled",
         "enabledToast": "Screen Context enabled for Voice Assistant",
@@ -8677,29 +8677,29 @@
       "managedErrorTitle": "Organization AI route unavailable",
       "managedErrorBody": "Your organization's managed AI model could not be loaded. Check Language Model settings or contact your administrator.",
       "needsVisionTitle": "Needs a vision-capable model",
-      "needsVisionBody": "Screen Context needs a model that can read images. Switch to OpenWhispr Cloud or configure a vision-capable provider in Language Model settings.",
+      "needsVisionBody": "Screen Context needs a model that can read images. Switch to Mutter Cloud or configure a vision-capable provider in Language Model settings.",
       "needsVisionBodyNoCloud": "Screen Context needs a vision-capable provider. Configure one in Language Model settings.",
       "missingCleanupModelTitle": "Download a cleanup model",
-      "missingCleanupModelBody": "Download the recommended local cleanup model for your computer or switch to OpenWhispr Cloud.",
+      "missingCleanupModelBody": "Download the recommended local cleanup model for your computer or switch to Mutter Cloud.",
       "missingAssistantModelTitle": "Download an assistant model",
-      "missingAssistantModelBody": "This feature needs a general-purpose language model. Download the recommended local model for your computer or switch to OpenWhispr Cloud.",
+      "missingAssistantModelBody": "This feature needs a general-purpose language model. Download the recommended local model for your computer or switch to Mutter Cloud.",
       "cleanupOnlyTitle": "Needs a general-purpose model",
-      "cleanupOnlyBody": "Your current local cleanup model only handles dictation cleanup. Download the recommended general-purpose model or switch to OpenWhispr Cloud.",
+      "cleanupOnlyBody": "Your current local cleanup model only handles dictation cleanup. Download the recommended general-purpose model or switch to Mutter Cloud.",
       "activateDownloaded": "Use {{model}}",
       "downloadRecommended": "Download {{model}} ({{size}})",
       "downloadingModel": "Downloading {{model}}…",
-      "useCloud": "Use OpenWhispr Cloud",
+      "useCloud": "Use Mutter Cloud",
       "openModelSettings": "Open Language Model settings",
       "modelReadyToast": "Model ready and activated",
-      "switchedToCloudToast": "Switched AI processing to OpenWhispr Cloud",
+      "switchedToCloudToast": "Switched AI processing to Mutter Cloud",
       "machineTooSmallTitle": "Local model not available on this computer",
-      "machineTooSmallBody": "{{model}} needs more memory than this computer has available. Use OpenWhispr Cloud or connect an API key instead.",
+      "machineTooSmallBody": "{{model}} needs more memory than this computer has available. Use Mutter Cloud or connect an API key instead.",
       "machineTooSmallBodyNoCloud": "{{model}} needs more memory than this computer has available. Choose a different model in Language Model settings.",
       "machineTooSlowTitle": "Local model is too slow on this computer",
-      "machineTooSlowBody": "{{model}} is too heavy to run smoothly on this computer. Use OpenWhispr Cloud or connect an API key instead.",
+      "machineTooSlowBody": "{{model}} is too heavy to run smoothly on this computer. Use Mutter Cloud or connect an API key instead.",
       "machineTooSlowBodyNoCloud": "{{model}} is too heavy to run smoothly on this computer. Choose a different model in Language Model settings.",
-      "signInTitle": "Sign in to use OpenWhispr Cloud",
-      "signInBody": "Your AI settings are set to OpenWhispr Cloud. Sign in to activate this feature, or choose a local or API model.",
+      "signInTitle": "Sign in to use Mutter Cloud",
+      "signInBody": "Your AI settings are set to Mutter Cloud. Sign in to activate this feature, or choose a local or API model.",
       "signInAction": "Open Profile settings",
       "configureModelTitle": "Configure an AI model",
       "configureModelBody": "Choose a Cloud, API key, or local model in Language Model settings to use this feature.",
@@ -8736,7 +8736,7 @@
     },
     "undo": "Undo",
     "dismissedToastTitle": "Guide hidden",
-    "dismissedToastDescription": "You can reopen Explore OpenWhispr anytime under Get help.",
+    "dismissedToastDescription": "You can reopen Explore Mutter anytime under Get help.",
     "status": {
       "done": "Completed",
       "skipped": "Skipped"
@@ -8797,7 +8797,7 @@
       "fallbackCli": "CLI",
       "fallbackTerminal": "Terminal",
       "fallbackBrowser": "Browser",
-      "assistant": "OpenWhispr Assistant",
+      "assistant": "Mutter Assistant",
       "assistantShort": "Assistant",
       "assistantSublabel": "Built-in voice assistant"
     },
@@ -8979,6 +8979,16 @@
         "storageValue": "Kept forever",
         "action": "Start using Mutter"
       }
+    },
+    "about": {
+      "title": "Mutter for desktop",
+      "version": "Version {{version}}",
+      "creditTitle": "Built on OpenWhispr",
+      "credit": "Mutter is a fork of OpenWhispr, used under the MIT licence. Copyright (c) 2024 OpenWhispr Team.",
+      "viewProject": "View OpenWhispr"
+    },
+    "updates": {
+      "off": "Automatic updates are off in this build. New versions come as a fresh download."
     }
   }
 }

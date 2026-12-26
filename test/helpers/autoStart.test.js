@@ -88,7 +88,7 @@ test("#3763: syncAutoStartEntry migrates a legacy user entry and removes stale d
       openAtLogin: true,
       executableWillLaunchAtLogin: true,
       launchItems: [
-        { name: "com.gizmolabs.openwhispr", scope: "user", enabled: true, args: ["--hidden"] },
+        { name: "com.mutter.desktop", scope: "user", enabled: true, args: ["--hidden"] },
         { name: "OpenWhisprLegacy", scope: "user", enabled: true, args: [] },
       ],
     },

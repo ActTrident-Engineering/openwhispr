@@ -174,7 +174,7 @@ const SystemUpdates = React.memo(function SystemUpdates({
                 : updateStatus.isDevelopment
                   ? t("settingsPage.general.updates.devMode")
                   : !updateStatus.isSupported
-                    ? t("settingsPage.general.updates.managedByPackageManager")
+                    ? t("mutter.updates.off")
                     : isUpdateAvailable
                       ? t("settingsPage.general.updates.newVersionAvailable")
                       : updatePolicyPending

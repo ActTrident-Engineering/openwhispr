@@ -70,7 +70,7 @@ export async function finalizeAnnotateTranscript(
       ReasoningService.processText(text, model, agentName, config, onScriptHandled));
   const readAgentName =
     deps.getAgentName ??
-    (() => (typeof window !== "undefined" && window.localStorage ? getAgentName() : "OpenWhispr"));
+    (() => (typeof window !== "undefined" && window.localStorage ? getAgentName() : "Mutter"));
   const expand = deps.expandSnippets ?? expandSnippetsWithRuntimeContext;
   const cancelProvider = deps.cancelProvider ?? defaultCancelProvider;
 
