@@ -161,8 +161,7 @@ let _ReasoningService: typeof import("../services/ReasoningService").default | n
 // store with partial window stubs that don't define it.
 const isBrowser = typeof window !== "undefined" && typeof localStorage !== "undefined";
 
-// Mutter defaults to bring-your-own-key Groq (fast, free tier) rather than a hosted cloud.
-const DEFAULT_CLOUD_TRANSCRIPTION_PROVIDER = "groq";
+const DEFAULT_CLOUD_TRANSCRIPTION_PROVIDER = "openai";
 
 export const TRANSCRIPTION_POLICY_PROVIDER_IDS = [
   ...modelRegistryData.transcriptionProviders.map((provider) => provider.id),
@@ -780,8 +779,7 @@ function migrateProviderSettings() {
   if (!isBrowser) return;
   if (localStorage.getItem("_providerSettingsMigrated") === "1") return;
 
-  // A fresh Mutter install has no stored mode: treat it as bring-your-own-key.
-  const cloudMode = localStorage.getItem("cloudTranscriptionMode") ?? "byok";
+  const cloudMode = localStorage.getItem("cloudTranscriptionMode");
   const useLocal = localStorage.getItem("useLocalWhisper") === "true";
   const provider = localStorage.getItem("cloudTranscriptionProvider");
 
@@ -797,7 +795,7 @@ function migrateProviderSettings() {
     }
   }
 
-  const reasoningMode = localStorage.getItem("cloudReasoningMode") ?? "byok";
+  const reasoningMode = localStorage.getItem("cloudReasoningMode");
   const reasoningProvider = localStorage.getItem("reasoningProvider");
   localStorage.setItem(
     "reasoningMode",
@@ -2135,7 +2133,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
     "cloudTranscriptionProvider",
     DEFAULT_CLOUD_TRANSCRIPTION_PROVIDER
   ),
-  cloudTranscriptionModel: readString("cloudTranscriptionModel", "whisper-large-v3-turbo"),
+  cloudTranscriptionModel: readString("cloudTranscriptionModel", "gpt-4o-mini-transcribe"),
   cloudTranscriptionBaseUrl: readString(
     "cloudTranscriptionBaseUrl",
     API_ENDPOINTS.TRANSCRIPTION_BASE
@@ -2145,8 +2143,8 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   reasoningModelByProvider: readModelMemory("reasoningModelByProvider"),
   // Secrets aren't hydrated yet at construction; the BYOK default is set
   // post-hydration in initializeSettings.
-  cloudTranscriptionMode: readString("cloudTranscriptionMode", "byok"),
-  cleanupCloudMode: readString("cleanupCloudMode", "byok"),
+  cloudTranscriptionMode: readString("cloudTranscriptionMode", "openwhispr"),
+  cleanupCloudMode: readString("cleanupCloudMode", "openwhispr"),
   cleanupCloudBaseUrl: readString("cleanupCloudBaseUrl", API_ENDPOINTS.OPENAI_BASE),
   sarvamMode: resolveSarvamMode(readString("sarvamMode", "")),
   meetingSarvamMode: resolveSarvamMode(readString("meetingSarvamMode", "")),
@@ -2171,8 +2169,8 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   autoGenerateNoteTitle: readBoolean("autoGenerateNoteTitle", true),
   useCleanupModel: readBoolean("useCleanupModel", true),
   useDictationAgent: readBoolean("useDictationAgent", true),
-  cleanupModel: readString("cleanupModel", "openai/gpt-oss-120b"),
-  cleanupProvider: readString("cleanupProvider", "groq"),
+  cleanupModel: readString("cleanupModel", ""),
+  cleanupProvider: readString("cleanupProvider", "openai"),
 
   // Secrets hydrate from main process in initializeSettings, never from localStorage.
   openaiApiKey: "",
@@ -2265,15 +2263,14 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   micWarmHoldSeconds: snapMicWarmHold(readNumber("micWarmHoldSeconds", 0)),
 
   theme: (() => {
-    // Mutter is dark only; useTheme forces the dark class whatever is stored.
-    const v = readString("theme", "dark");
+    const v = readString("theme", "auto");
     if (v === "light" || v === "dark" || v === "auto") return v;
-    return "dark" as const;
+    return "auto" as const;
   })(),
   cloudBackupEnabled: readBoolean("cloudBackupEnabled", false),
   insightsSyncEnabled: readBoolean("insightsSyncEnabled", false),
   telemetryEnabled: readBoolean("telemetryEnabled", false),
-  audioRetentionDays: readNumber("audioRetentionDays", AUDIO_RETENTION_FOREVER_DAYS),
+  audioRetentionDays: readNumber("audioRetentionDays", 30),
   transcriptRetentionDays: readNumber("transcriptRetentionDays", 0),
   dataRetentionEnabled: readBoolean("dataRetentionEnabled", true),
   saveDiscardedTranscriptions: readBoolean("saveDiscardedTranscriptions", false),
@@ -2340,9 +2337,9 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   isSignedIn: readBoolean("isSignedIn", false),
 
   transcriptionMode: (() => {
-    const v = readString("transcriptionMode", "providers");
+    const v = readString("transcriptionMode", "openwhispr");
     if (v === "openwhispr" || v === "providers" || v === "local" || v === "self-hosted") return v;
-    return "providers" as InferenceMode;
+    return "openwhispr" as InferenceMode;
   })(),
   remoteTranscriptionType: (() => {
     const v = readString("remoteTranscriptionType", "lan");
@@ -2353,7 +2350,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
   remoteTranscriptionConvertToWav: readBoolean("remoteTranscriptionConvertToWav", false),
   selfHostedSttHeaders: { dictation: [], upload: [], meeting: [] },
   cleanupMode: (() => {
-    const v = readString("cleanupMode", "providers");
+    const v = readString("cleanupMode", "openwhispr");
     if (
       v === "openwhispr" ||
       v === "providers" ||
@@ -2362,7 +2359,7 @@ export const useSettingsStore = create<SettingsState>()((set, get) => ({
       v === "enterprise"
     )
       return v;
-    return "providers" as InferenceMode;
+    return "openwhispr" as InferenceMode;
   })(),
   cleanupRemoteUrl: readString("cleanupRemoteUrl", ""),
   keepLocalModelLoaded: readBoolean("keepLocalModelLoaded", false),

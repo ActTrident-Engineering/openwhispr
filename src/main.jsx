@@ -1,3 +1,5 @@
+// Must stay first: writes Mutter's first-run settings before the store reads them.
+import "./config/mutterDefaults";
 import "./models/registryBootstrap.js";
 import React from "react";
 import ReactDOM from "react-dom/client";
