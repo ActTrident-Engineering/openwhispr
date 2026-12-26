@@ -1,0 +1,340 @@
+// Smoke test for an INSTALLED Mutter build. CI only (.github/workflows/build-mutter.yml):
+// it launches the packaged app, so never run it on a developer PC.
+//
+//   node scripts/mutter-smoke.mjs first  <app exe> <out dir> [extra app args...]
+//   node scripts/mutter-smoke.mjs second <app exe> <out dir> [extra app args...]
+//
+// "first" expects a fresh profile: onboarding shows, five dictations (one failed) are
+// saved through the app's own SQLite IPC, onboarding is marked done, and every main
+// screen is captured. "second" relaunches on the same profile and checks that the
+// dictations and the finished onboarding survived the restart. Talks to the renderer
+// over the Chrome DevTools Protocol and quits through the main process inspector.
+import { spawn, execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+
+const [phase, exe, outDir, ...extraArgs] = process.argv.slice(2);
+if (!["first", "second"].includes(phase) || !exe || !outDir) {
+  console.error("usage: mutter-smoke.mjs first|second <exe> <outDir> [args...]");
+  process.exit(2);
+}
+fs.mkdirSync(outDir, { recursive: true });
+
+const CDP_PORT = 9333;
+const INSPECT_PORT = 9339;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const log = (...a) => console.log(`[smoke:${phase}]`, ...a);
+const results = { phase, platform: process.platform, checks: [], pages: [], errors: [] };
+const check = (name, ok, detail) => {
+  results.checks.push({ name, ok: !!ok, detail: detail ?? null });
+  log(ok ? "PASS" : "FAIL", name, detail ? `- ${String(detail).slice(0, 300)}` : "");
+};
+
+const SEED = [
+  {
+    text: "Can you send me the final deck by Friday? I'd like to review the numbers before the call.",
+    raw: "um so can you send me the uh final deck by thursday no wait friday i'd like to review the numbers before the call",
+    opts: {},
+  },
+  { text: "Reminder to book the train tickets for Pune and check the hotel for the 14th.", raw: null, opts: {} },
+  {
+    text: "मैं कल सुबह दस बजे ऑफिस पहुँच जाऊँगा, मीटिंग के लिए सारे नोट्स तैयार रखना।",
+    raw: null,
+    opts: {},
+  },
+  { text: "Grocery list: oats, bananas, coffee beans, paneer and two litres of milk.", raw: null, opts: {} },
+  {
+    text: "",
+    raw: null,
+    opts: { status: "failed", errorMessage: "Network error", errorCode: "network" },
+  },
+];
+
+const app = spawn(exe, [`--remote-debugging-port=${CDP_PORT}`, `--inspect=${INSPECT_PORT}`, ...extraArgs], {
+  stdio: ["ignore", "pipe", "pipe"],
+});
+const appLog = fs.createWriteStream(path.join(outDir, `app-${phase}.log`));
+app.stdout.pipe(appLog);
+app.stderr.pipe(appLog);
+let exited = null;
+app.on("exit", (code, signal) => {
+  exited = { code, signal };
+  log("app exited", code, signal);
+});
+app.on("error", (error) => {
+  exited = { error: error.message };
+  log("app failed to start", error.message);
+});
+
+async function getJson(url) {
+  const res = await fetch(url, { signal: AbortSignal.timeout(3000) });
+  return res.json();
+}
+
+async function waitFor(fn, ms, label) {
+  const end = Date.now() + ms;
+  let lastError;
+  while (Date.now() < end) {
+    if (exited) throw new Error(`app exited while waiting for ${label}`);
+    try {
+      const value = await fn();
+      if (value) return value;
+    } catch (error) {
+      lastError = error;
+    }
+    await sleep(1000);
+  }
+  throw new Error(`timed out waiting for ${label}${lastError ? ` (${lastError.message})` : ""}`);
+}
+
+async function connect(wsUrl) {
+  const ws = new WebSocket(wsUrl);
+  await new Promise((resolve, reject) => {
+    ws.addEventListener("open", resolve, { once: true });
+    ws.addEventListener("error", () => reject(new Error("websocket error")), { once: true });
+  });
+  let nextId = 0;
+  const pending = new Map();
+  const exceptions = [];
+  ws.addEventListener("message", (event) => {
+    const msg = JSON.parse(event.data);
+    if (msg.id && pending.has(msg.id)) {
+      pending.get(msg.id)(msg);
+      pending.delete(msg.id);
+    } else if (msg.method === "Runtime.exceptionThrown") {
+      const d = msg.params.exceptionDetails;
+      exceptions.push(String(d.exception?.description || d.text).slice(0, 400));
+    }
+  });
+  const send = (method, params = {}, timeout = 20000) =>
+    new Promise((resolve, reject) => {
+      const id = ++nextId;
+      const timer = setTimeout(() => {
+        pending.delete(id);
+        reject(new Error(`${method} timed out`));
+      }, timeout);
+      pending.set(id, (msg) => {
+        clearTimeout(timer);
+        if (msg.error) reject(new Error(`${method}: ${msg.error.message}`));
+        else resolve(msg.result);
+      });
+      ws.send(JSON.stringify({ id, method, params }));
+    });
+  const evaluate = async (expression, timeout) => {
+    const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true }, timeout);
+    if (r.exceptionDetails) {
+      throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
+    }
+    return r.result.value;
+  };
+  return { send, evaluate, exceptions, close: () => ws.close() };
+}
+
+async function shot(session, name) {
+  try {
+    const r = await session.send("Page.captureScreenshot", { format: "png" }, 15000);
+    fs.writeFileSync(path.join(outDir, `${name}.png`), Buffer.from(r.data, "base64"));
+    log("screenshot", name);
+  } catch (error) {
+    results.errors.push(`screenshot ${name}: ${error.message}`);
+    log("screenshot failed", name, error.message);
+  }
+}
+
+function desktopShot(name) {
+  const file = path.join(outDir, `${name}.png`);
+  try {
+    if (process.platform === "win32") {
+      const ps =
+        "Add-Type -AssemblyName System.Windows.Forms,System.Drawing;" +
+        "$b=[System.Windows.Forms.SystemInformation]::VirtualScreen;" +
+        "$bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height;" +
+        "$g=[System.Drawing.Graphics]::FromImage($bmp);" +
+        "$g.CopyFromScreen($b.Left,$b.Top,0,0,$bmp.Size);" +
+        `$bmp.Save('${file.replace(/'/g, "''")}')`;
+      execFileSync("powershell", ["-NoProfile", "-Command", ps], { timeout: 20000 });
+    } else {
+      execFileSync("import", ["-window", "root", file], { timeout: 20000 });
+    }
+    log("desktop screenshot", name);
+  } catch (error) {
+    results.errors.push(`desktop screenshot ${name}: ${error.message}`);
+  }
+}
+
+const text = (s) => s.evaluate("document.body ? document.body.innerText : ''");
+const hasRail = (s) => s.evaluate("!!document.querySelector('nav[aria-label=\"Main\"]')");
+const clickLabel = (s, label) =>
+  s.evaluate(
+    `(() => { const el = document.querySelector('[aria-label=${JSON.stringify(label)}]'); if (!el) return false; el.click(); return true; })()`
+  );
+
+async function waitForPanel() {
+  const target = await waitFor(
+    async () =>
+      (await getJson(`http://127.0.0.1:${CDP_PORT}/json/list`)).find(
+        (t) => t.type === "page" && /[?&]panel=true/.test(t.url)
+      ),
+    150000,
+    "the control panel window"
+  );
+  const session = await connect(target.webSocketDebuggerUrl);
+  await session.send("Runtime.enable");
+  await session.send("Page.enable");
+  await waitFor(async () => (await text(session)).trim().length > 20, 60000, "the control panel to render");
+  await sleep(4000);
+  return session;
+}
+
+async function listPages() {
+  try {
+    const list = await getJson(`http://127.0.0.1:${CDP_PORT}/json/list`);
+    results.pages = list.filter((t) => t.type === "page").map((t) => t.url.replace(/^.*?(\?|$)/, "?"));
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+async function quitApp() {
+  try {
+    const list = await getJson(`http://127.0.0.1:${INSPECT_PORT}/json/list`);
+    const main = await connect(list[0].webSocketDebuggerUrl);
+    await main
+      .send("Runtime.evaluate", { expression: "process.mainModule.require('electron').app.quit()" }, 5000)
+      .catch(() => {});
+    main.close();
+  } catch (error) {
+    log("inspector quit failed:", error.message);
+  }
+  const end = Date.now() + 25000;
+  while (!exited && Date.now() < end) await sleep(500);
+  results.quitCleanly = !!exited;
+  if (!exited) {
+    log("app did not quit in 25 s; killing it");
+    try {
+      if (process.platform === "win32") {
+        execFileSync("taskkill", ["/PID", String(app.pid), "/T", "/F"]);
+      } else {
+        app.kill("SIGKILL");
+      }
+    } catch {}
+    await sleep(2000);
+  }
+  await sleep(3000);
+}
+
+async function runFirst() {
+  const panel = await waitForPanel();
+  await listPages();
+  await shot(panel, "01-first-launch");
+  desktopShot("01-desktop-first-launch");
+  const firstText = await text(panel);
+  check("first launch opens onboarding (no main rail yet)", !(await hasRail(panel)), firstText.slice(0, 160));
+
+  const saved = await panel.evaluate(`(async () => {
+    const rows = ${JSON.stringify(SEED)};
+    const out = [];
+    for (const r of rows) {
+      const res = await window.electronAPI.saveTranscription(r.text, r.raw, r.opts);
+      out.push(!!(res && res.success));
+    }
+    return out;
+  })()`);
+  check("saves 5 dictations to SQLite through the app", saved.every(Boolean), JSON.stringify(saved));
+
+  await panel.evaluate(`(() => {
+    localStorage.setItem("onboardingCompleted", "true");
+    localStorage.setItem("authenticationSkipped", "true");
+    localStorage.setItem("skipAuth", "true");
+    return true;
+  })()`);
+  await panel.send("Page.reload");
+  await sleep(2000);
+  await waitFor(() => hasRail(panel), 60000, "the main rail after onboarding");
+  await sleep(4000);
+  await shot(panel, "02-home");
+  const home = await text(panel);
+  check("home lists the saved dictations", home.includes("final deck by Friday"), home.slice(0, 200));
+
+  check("history tab opens", await clickLabel(panel, "History"));
+  await sleep(3000);
+  await shot(panel, "03-history");
+  const history = await text(panel);
+  check(
+    "history shows all dictations incl. Hindi and the failed one",
+    history.includes("Grocery list") && history.includes("मीटिंग") && /retry/i.test(history),
+    history.slice(0, 300)
+  );
+
+  if (await clickLabel(panel, "Dictionary")) {
+    await sleep(2500);
+    await shot(panel, "04-dictionary");
+  }
+  if (await clickLabel(panel, "Settings")) {
+    await sleep(3000);
+    await shot(panel, "05-settings");
+    await panel.send("Input.dispatchKeyEvent", { type: "keyDown", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+    await panel.send("Input.dispatchKeyEvent", { type: "keyUp", key: "Escape", code: "Escape", windowsVirtualKeyCode: 27 });
+    await sleep(1000);
+  }
+  await clickLabel(panel, "Home");
+  await sleep(2500);
+
+  const pages = await listPages();
+  const pill = pages.find((t) => t.type === "page" && !/[?&](panel|agent|annotate|meeting-notification)=/.test(t.url));
+  if (pill) {
+    const pillSession = await connect(pill.webSocketDebuggerUrl);
+    await pillSession.send("Page.enable");
+    await shot(pillSession, "06-dictation-pill");
+    results.errors.push(...pillSession.exceptions.map((e) => `pill: ${e}`));
+    pillSession.close();
+  }
+  desktopShot("07-desktop-home");
+  results.errors.push(...panel.exceptions.map((e) => `panel: ${e}`));
+  panel.close();
+  // Chromium commits localStorage a few seconds after a write.
+  await sleep(8000);
+}
+
+async function runSecond() {
+  const panel = await waitForPanel();
+  await listPages();
+  await shot(panel, "10-restart-home");
+  desktopShot("10-desktop-restart");
+  check("restart skips onboarding (finished state kept)", await hasRail(panel));
+  const rows = await panel.evaluate("window.electronAPI.getTranscriptions(50)");
+  const texts = (rows || []).map((r) => r.text || "");
+  const failed = (rows || []).filter((r) => r.status === "failed").length;
+  check(
+    "all 5 dictations are still in SQLite after a restart",
+    (rows || []).length >= 5 &&
+      SEED.filter((s) => s.text).every((s) => texts.includes(s.text)) &&
+      failed >= 1,
+    `rows=${(rows || []).length} failed=${failed}`
+  );
+  if (await clickLabel(panel, "History")) {
+    await sleep(3000);
+    await shot(panel, "11-restart-history");
+  }
+  results.errors.push(...panel.exceptions.map((e) => `panel: ${e}`));
+  panel.close();
+}
+
+let crashed = null;
+try {
+  if (phase === "first") await runFirst();
+  else await runSecond();
+} catch (error) {
+  crashed = error.message;
+  check("smoke run finished", false, error.message);
+  desktopShot(`99-desktop-${phase}-failure`);
+  await listPages();
+}
+await quitApp();
+results.crashed = crashed;
+fs.writeFileSync(path.join(outDir, `results-${phase}.json`), JSON.stringify(results, null, 2));
+const failedChecks = results.checks.filter((c) => !c.ok);
+log(`${results.checks.length - failedChecks.length}/${results.checks.length} checks passed`);
+if (results.errors.length) log("notes:", results.errors.slice(0, 10).join("\n  "));
+process.exit(failedChecks.length ? 1 : 0);

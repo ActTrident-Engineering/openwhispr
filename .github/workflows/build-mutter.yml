@@ -131,11 +131,116 @@ jobs:
           if-no-files-found: error
           retention-days: 14
 
+  # Installs the Windows build on a clean runner, launches it, saves dictations,
+  # restarts it and checks they are still there. Screenshots go up as an artifact.
+  smoke-windows:
+    name: Smoke test (installed Windows app)
+    needs: windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: mutter-windows
+          path: installer
+
+      - name: Install silently
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem installer -Filter "*.exe" | Select-Object -First 1
+          Start-Process -FilePath $setup.FullName -ArgumentList "/S" -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:ProgramFiles" -Recurse -Filter "Mutter.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $exe) { throw "Mutter.exe not found after install" }
+          "MUTTER_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          Write-Host "Installed at $($exe.FullName)"
+
+      - name: First launch
+        run: node scripts/mutter-smoke.mjs first "$env:MUTTER_EXE" smoke
+
+      - name: Relaunch and check saved state
+        if: ${{ !cancelled() }}
+        run: node scripts/mutter-smoke.mjs second "$env:MUTTER_EXE" smoke
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutter-smoke-windows
+          path: smoke
+          retention-days: 14
+
+  smoke-linux:
+    name: Smoke test (Linux AppImage)
+    needs: linux
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: scripts
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: mutter-linux
+          path: appimage
+
+      - name: Install test display
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb imagemagick dbus-x11 libgtk-3-0 libnss3 libasound2 libgbm1
+
+      - name: Unpack AppImage
+        run: |
+          chmod +x appimage/*.AppImage
+          cd appimage && ./*.AppImage --appimage-extract > /dev/null
+          echo "MUTTER_EXE=$PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"
+
+      # --no-sandbox only because the unpacked chrome-sandbox can't be setuid here.
+      - name: First launch
+        run: dbus-run-session -- xvfb-run -a -s "-screen 0 1440x900x24" node scripts/mutter-smoke.mjs first "$MUTTER_EXE" smoke --no-sandbox
+
+      - name: Relaunch and check saved state
+        if: ${{ !cancelled() }}
+        run: dbus-run-session -- xvfb-run -a -s "-screen 0 1440x900x24" node scripts/mutter-smoke.mjs second "$MUTTER_EXE" smoke --no-sandbox
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutter-smoke-linux
+          path: smoke
+          retention-days: 14
+
+  # Hosted Apple-silicon runners were never assigned in earlier runs ("capacity
+  # constraints"), so an Intel build runs beside the arm64 one.
   macos:
-    name: macOS arm64 (unsigned)
-    runs-on: macos-latest
+    name: macOS ${{ matrix.arch }} (unsigned)
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 75
     continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-14
+            arch: arm64
+          - runner: macos-15-intel
+            arch: x64
     steps:
       - uses: actions/checkout@v7
 
@@ -151,19 +256,19 @@ jobs:
           SKIP_INSTALL_APP_DEPS: "1"
 
       - name: Rebuild native Electron dependencies
-        run: npx electron-builder install-app-deps --arch=arm64
+        run: npx electron-builder install-app-deps --arch=${{ matrix.arch }}
 
       - name: Create empty runtime env
         run: touch .env
 
       # build:mac runs prebuild:mac first (Swift helpers and downloads).
       - name: Build unsigned dmg and zip
-        run: npm run build:mac -- --arm64 --publish never
+        run: npm run build:mac -- --${{ matrix.arch }} --publish never
 
       - name: Upload dmg and zip
         uses: actions/upload-artifact@v7
         with:
-          name: mutter-macos-arm64
+          name: mutter-macos-${{ matrix.arch }}
           path: |
             dist/*.dmg
             dist/*.zip
