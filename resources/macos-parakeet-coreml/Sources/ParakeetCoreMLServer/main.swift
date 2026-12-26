@@ -850,6 +850,17 @@ private func bindLoopbackSocket(port: UInt16) -> Int32 {
     return fd
 }
 
+// Holds one request's result across the Task hand-off. The semaphore orders
+// the Task's write before the reader, which Swift 6.2.4's region checks
+// can't see through a captured local var.
+private final class RouteResultBox: @unchecked Sendable {
+    var value: (Int, String, Data) = (
+        500,
+        "Internal Server Error",
+        Data("{\"error\":\"internal error\"}".utf8)
+    )
+}
+
 private func runAcceptLoop(listenFd: Int32, engine: TranscriberEngine) {
     while true {
         var clientAddr = sockaddr_in()
@@ -896,18 +907,14 @@ private func runAcceptLoop(listenFd: Int32, engine: TranscriberEngine) {
                     }
 
                     let sem = DispatchSemaphore(value: 0)
-                    nonisolated(unsafe) var routeResult: (Int, String, Data) = (
-                        500,
-                        "Internal Server Error",
-                        Data("{\"error\":\"internal error\"}".utf8)
-                    )
+                    let routeResult = RouteResultBox()
                     Task(priority: .userInitiated) {
-                        routeResult = await handleAsyncRoute(req: req, engine: engine)
+                        routeResult.value = await handleAsyncRoute(req: req, engine: engine)
                         sem.signal()
                     }
                     sem.wait()
 
-                    let (statusCode, statusText, body) = routeResult
+                    let (statusCode, statusText, body) = routeResult.value
                     if !sendJsonResponse(
                         fd: clientFd,
                         statusCode: statusCode,
