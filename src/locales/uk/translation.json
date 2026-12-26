@@ -9106,175 +9106,175 @@
   },
   "mutter": {
     "nav": {
-      "label": "Main",
-      "home": "Home",
-      "history": "History",
-      "dictionary": "Dictionary",
-      "settings": "Settings"
+      "label": "Основна навігація",
+      "home": "Головна",
+      "history": "Історія",
+      "dictionary": "Словник",
+      "settings": "Налаштування"
     },
     "home": {
-      "greetingNight": "Still up?",
-      "greetingMorning": "Good morning",
-      "greetingAfternoon": "Good afternoon",
-      "greetingEvening": "Good evening",
-      "wordsToday": "Words today",
-      "timeSaved": "Time saved",
-      "timeSavedHint": "vs typing at 40 wpm",
-      "streak": "Day streak",
-      "streakHint_few": "{{count}} days in a row",
-      "streakHint_many": "{{count}} days in a row",
-      "streakHint_other": "{{count}} days in a row",
-      "streakHint_one": "{{count}} days in a row",
-      "setupTitle": "Add a speech key to start",
-      "setupBody": "Mutter sends audio to the provider you pick, with your own key. Groq is fast and has a free tier.",
-      "setupAction": "Add key",
-      "howHold": "Hold your shortcut and talk",
-      "howTap": "Press your shortcut and talk",
-      "howBody": "Mutter types where your cursor is. Say \"scratch that\" or correct yourself, it keeps what you meant.",
-      "recent": "Recent",
-      "viewAll": "View all",
-      "emptyTitle": "Nothing yet",
-      "emptyBody": "Your dictations show up here, with the audio, so you can play or retry any of them."
+      "greetingNight": "Ще не спите?",
+      "greetingMorning": "Доброго ранку",
+      "greetingAfternoon": "Доброго дня",
+      "greetingEvening": "Доброго вечора",
+      "wordsToday": "Слів сьогодні",
+      "timeSaved": "Заощаджений час",
+      "timeSavedHint": "порівняно з набором 40 слів/хв",
+      "streak": "Серія днів",
+      "streakHint_few": "{{count}} дні поспіль",
+      "streakHint_many": "{{count}} днів поспіль",
+      "streakHint_other": "{{count}} дня поспіль",
+      "streakHint_one": "{{count}} день поспіль",
+      "setupTitle": "Додайте ключ розпізнавання мовлення, щоб почати",
+      "setupBody": "Mutter надсилає аудіо обраному вами провайдеру з вашим власним ключем. Groq працює швидко й має безкоштовний тариф.",
+      "setupAction": "Додати ключ",
+      "howHold": "Утримуйте комбінацію клавіш і говоріть",
+      "howTap": "Натисніть комбінацію клавіш і говоріть",
+      "howBody": "Mutter друкує там, де стоїть курсор. Скажіть «видали це» або виправтеся — він залишить те, що ви мали на увазі.",
+      "recent": "Нещодавні",
+      "viewAll": "Показати все",
+      "emptyTitle": "Поки нічого",
+      "emptyBody": "Тут з’являтимуться ваші диктування разом з аудіо, тож будь-яке можна прослухати або повторити."
     },
     "history": {
-      "title": "History",
-      "subtitle": "Everything you said, with the audio.",
-      "clearAll": "Clear all",
-      "searchPlaceholder": "Search what you said",
-      "clearSearch": "Clear search",
+      "title": "Історія",
+      "subtitle": "Усе, що ви сказали, разом з аудіо.",
+      "clearAll": "Очистити все",
+      "searchPlaceholder": "Пошук у сказаному",
+      "clearSearch": "Очистити пошук",
       "filters": {
-        "all": "All",
-        "today": "Today",
-        "week": "This week",
-        "failed": "Failed"
+        "all": "Усі",
+        "today": "Сьогодні",
+        "week": "Цей тиждень",
+        "failed": "З помилкою"
       },
-      "noMatches": "No matches",
-      "noMatchesBody": "Try other words, or clear the filter.",
-      "emptyTitle": "No dictations yet",
-      "emptyBody": "Press your shortcut anywhere and start talking.",
-      "today": "Today",
-      "yesterday": "Yesterday",
-      "failedTitle": "Couldn't transcribe",
-      "discardedTitle": "Discarded",
-      "failedHint": "The audio is saved. Retry to transcribe it again.",
-      "pause": "Pause",
-      "play": "Play recording",
-      "noAudio": "No audio saved",
-      "words_few": "{{count}} words",
-      "words_many": "{{count}} words",
-      "words_other": "{{count}} words",
-      "words_one": "{{count}} words",
-      "translated": "Translated",
-      "retry": "Retry",
-      "retryLabel": "Transcribe this recording again",
-      "recover": "Recover",
-      "copy": "Copy",
-      "copyRaw": "Copy what you said",
-      "more": "More",
-      "delete": "Delete",
-      "whatYouSaid": "What you said"
+      "noMatches": "Нічого не знайдено",
+      "noMatchesBody": "Спробуйте інші слова або скиньте фільтр.",
+      "emptyTitle": "Диктувань ще немає",
+      "emptyBody": "Натисніть комбінацію клавіш будь-де й почніть говорити.",
+      "today": "Сьогодні",
+      "yesterday": "Учора",
+      "failedTitle": "Не вдалося розпізнати",
+      "discardedTitle": "Відхилено",
+      "failedHint": "Аудіо збережено. Повторіть, щоб розпізнати його ще раз.",
+      "pause": "Пауза",
+      "play": "Відтворити запис",
+      "noAudio": "Аудіо не збережено",
+      "words_few": "{{count}} слова",
+      "words_many": "{{count}} слів",
+      "words_other": "{{count}} слова",
+      "words_one": "{{count}} слово",
+      "translated": "Перекладено",
+      "retry": "Повторити",
+      "retryLabel": "Розпізнати цей запис ще раз",
+      "recover": "Відновити",
+      "copy": "Копіювати",
+      "copyRaw": "Копіювати сказане",
+      "more": "Більше",
+      "delete": "Видалити",
+      "whatYouSaid": "Що ви сказали"
     },
     "pill": {
-      "processing": "One second…",
-      "waitingForMic": "Waiting for your mic"
+      "processing": "Секунду…",
+      "waitingForMic": "Очікування мікрофона"
     },
     "onboarding": {
-      "stepOf": "Step {{current}} / {{total}}",
-      "continue": "Continue",
-      "back": "Back",
-      "notNow": "Not now",
-      "recommended": "Recommended",
-      "credit": "Mutter is built on OpenWhispr (MIT licence).",
+      "stepOf": "Крок {{current}} з {{total}}",
+      "continue": "Продовжити",
+      "back": "Назад",
+      "notNow": "Не зараз",
+      "recommended": "Рекомендовано",
+      "credit": "Mutter створено на основі OpenWhispr (ліцензія MIT).",
       "welcome": {
-        "title": "Talk. Mutter types.",
-        "body": "Speak anywhere on your computer and Mutter writes it where your cursor is, cleaned up and in your words.",
+        "title": "Говоріть. Mutter друкує.",
+        "body": "Говоріть будь-де на комп’ютері, і Mutter напише це там, де стоїть курсор, — охайно й вашими словами.",
         "points": {
-          "one": "Press a shortcut in any app and talk",
-          "two": "Corrections like \"no wait\" are handled for you",
-          "three": "Every recording is saved, so you can play or retry it"
+          "one": "Натисніть комбінацію клавіш у будь-якому застосунку й говоріть",
+          "two": "Виправлення на кшталт «ні, стривай» враховуються автоматично",
+          "three": "Кожен запис зберігається, тож його можна прослухати або повторити"
         },
-        "action": "Get started"
+        "action": "Почати"
       },
       "mic": {
-        "title": "Can Mutter hear you?",
-        "body": "Mutter only listens while you hold or press your shortcut.",
-        "hint": "Allow the microphone, then say something to test it.",
-        "granted": "Microphone on. Say something, the bars should move.",
-        "action": "Allow microphone"
+        "title": "Mutter вас чує?",
+        "body": "Mutter слухає, лише поки ви утримуєте або натискаєте комбінацію клавіш.",
+        "hint": "Дозвольте доступ до мікрофона, а потім скажіть щось для перевірки.",
+        "granted": "Мікрофон увімкнено. Скажіть щось — смужки мають рухатися.",
+        "action": "Дозволити мікрофон"
       },
       "access": {
-        "title": "Let Mutter type for you",
-        "body": "macOS asks for Accessibility so Mutter can paste text where your cursor is.",
-        "hint": "Turn on Mutter in System Settings > Privacy & Security > Accessibility.",
-        "granted": "Accessibility is on.",
-        "action": "Open System Settings"
+        "title": "Дозвольте Mutter друкувати за вас",
+        "body": "macOS просить дозвіл «Спеціальні можливості», щоб Mutter міг вставляти текст туди, де стоїть курсор.",
+        "hint": "Увімкніть Mutter у розділі Системні параметри → Приватність і безпека → Спеціальні можливості.",
+        "granted": "Спеціальні можливості увімкнено.",
+        "action": "Відкрити системні налаштування"
       },
       "shortcut": {
-        "title": "Pick your shortcut",
-        "body": "Use it in any app to start talking.",
-        "change": "Change shortcut",
-        "hold": "Hold to talk",
-        "tap": "Tap to start and stop",
-        "holdHint": "Hold the keys while you speak, let go to insert the text.",
-        "tapHint": "Press once to start, press again to stop.",
-        "inUse": "That shortcut is taken. Try another one."
+        "title": "Виберіть комбінацію клавіш",
+        "body": "Використовуйте її в будь-якому застосунку, щоб почати говорити.",
+        "change": "Змінити комбінацію",
+        "hold": "Утримувати, щоб говорити",
+        "tap": "Натискати для старту й зупинки",
+        "holdHint": "Утримуйте клавіші, поки говорите, і відпустіть, щоб вставити текст.",
+        "tapHint": "Натисніть один раз, щоб почати, і ще раз, щоб зупинити.",
+        "inUse": "Ця комбінація вже зайнята. Спробуйте іншу."
       },
       "language": {
-        "title": "What do you speak?",
-        "body": "Auto-detect handles {{count}} languages and switches as you do.",
-        "auto": "Auto-detect",
-        "autoBody": "Best if you mix languages",
-        "other": "Another language",
-        "pick": "All {{count}} languages"
+        "title": "Якою мовою ви говорите?",
+        "body": "Автовизначення працює з {{count}} мовами й перемикається разом з вами.",
+        "auto": "Автовизначення",
+        "autoBody": "Найкраще, якщо ви змішуєте мови",
+        "other": "Інша мова",
+        "pick": "Усі мови ({{count}})"
       },
       "speech": {
-        "title": "Where should your voice go?",
-        "body": "Mutter uses your own key, so audio goes straight to the provider you pick.",
+        "title": "Куди надсилати ваш голос?",
+        "body": "Mutter використовує ваш власний ключ, тож аудіо йде напряму до обраного провайдера.",
         "groq": {
           "name": "Groq",
-          "body": "Fast Whisper with a free tier. Also cleans up your text."
+          "body": "Швидкий Whisper з безкоштовним тарифом. Також упорядковує текст."
         },
         "sarvam": {
           "name": "Sarvam",
-          "body": "Best for Indian languages and Hinglish."
+          "body": "Найкраще для індійських мов і Hinglish."
         },
         "openai": {
           "name": "OpenAI",
-          "body": "GPT transcription and clean-up with one key."
+          "body": "Розпізнавання й редагування тексту через GPT з одним ключем."
         },
-        "keyLabel": "{{provider}} API key",
-        "getKey": "Get a key",
-        "checking": "Checking…",
-        "connected": "Connected",
-        "rejected": "Key not accepted",
-        "unverified": "Couldn't check, you can continue",
-        "privacy": "Your key is saved on this computer only.",
-        "later": "I'll add a key later"
+        "keyLabel": "Ключ API {{provider}}",
+        "getKey": "Отримати ключ",
+        "checking": "Перевірка…",
+        "connected": "Підключено",
+        "rejected": "Ключ не прийнято",
+        "unverified": "Не вдалося перевірити, можна продовжити",
+        "privacy": "Ключ зберігається лише на цьому комп’ютері.",
+        "later": "Додам ключ пізніше"
       },
       "done": {
-        "title": "You're set",
-        "bodyHold": "Hold your shortcut in any app, talk, and let go.",
-        "bodyTap": "Press your shortcut in any app, talk, and press it again.",
-        "shortcut": "Shortcut",
-        "language": "Language",
-        "speech": "Speech",
-        "noKey": "Add a key in Settings",
-        "storage": "Recordings",
-        "storageValue": "Kept forever",
-        "action": "Start using Mutter"
+        "title": "Усе готово",
+        "bodyHold": "Утримуйте комбінацію клавіш у будь-якому застосунку, говоріть і відпустіть.",
+        "bodyTap": "Натисніть комбінацію клавіш у будь-якому застосунку, говоріть і натисніть її ще раз.",
+        "shortcut": "Комбінація клавіш",
+        "language": "Мова",
+        "speech": "Розпізнавання мовлення",
+        "noKey": "Додайте ключ у налаштуваннях",
+        "storage": "Записи",
+        "storageValue": "Зберігаються назавжди",
+        "action": "Почати користуватися Mutter"
       }
     },
     "about": {
-      "title": "Mutter for desktop",
-      "version": "Version {{version}}",
-      "creditTitle": "Built on OpenWhispr",
-      "credit": "Mutter is a fork of OpenWhispr, used under the MIT licence. Copyright (c) 2024 OpenWhispr Team.",
-      "viewProject": "View OpenWhispr",
-      "navLabel": "About",
-      "description": "Version, licence and credits."
+      "title": "Mutter для комп’ютера",
+      "version": "Версія {{version}}",
+      "creditTitle": "На основі OpenWhispr",
+      "credit": "Mutter — форк OpenWhispr, що використовується за ліцензією MIT. Copyright (c) 2024 OpenWhispr Team.",
+      "viewProject": "Відкрити OpenWhispr",
+      "navLabel": "Про застосунок",
+      "description": "Версія, ліцензія та подяки."
     },
     "updates": {
-      "off": "Automatic updates are off in this build. New versions come as a fresh download."
+      "off": "У цій збірці автоматичні оновлення вимкнено. Нові версії потрібно завантажувати заново."
     }
   }
 }

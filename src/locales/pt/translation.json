@@ -8856,173 +8856,173 @@
   },
   "mutter": {
     "nav": {
-      "label": "Main",
-      "home": "Home",
-      "history": "History",
-      "dictionary": "Dictionary",
-      "settings": "Settings"
+      "label": "Navegação principal",
+      "home": "Início",
+      "history": "Histórico",
+      "dictionary": "Dicionário",
+      "settings": "Configurações"
     },
     "home": {
-      "greetingNight": "Still up?",
-      "greetingMorning": "Good morning",
-      "greetingAfternoon": "Good afternoon",
-      "greetingEvening": "Good evening",
-      "wordsToday": "Words today",
-      "timeSaved": "Time saved",
-      "timeSavedHint": "vs typing at 40 wpm",
-      "streak": "Day streak",
-      "streakHint_one": "{{count}} days in a row",
-      "streakHint_many": "{{count}} days in a row",
-      "streakHint_other": "{{count}} days in a row",
-      "setupTitle": "Add a speech key to start",
-      "setupBody": "Mutter sends audio to the provider you pick, with your own key. Groq is fast and has a free tier.",
-      "setupAction": "Add key",
-      "howHold": "Hold your shortcut and talk",
-      "howTap": "Press your shortcut and talk",
-      "howBody": "Mutter types where your cursor is. Say \"scratch that\" or correct yourself, it keeps what you meant.",
-      "recent": "Recent",
-      "viewAll": "View all",
-      "emptyTitle": "Nothing yet",
-      "emptyBody": "Your dictations show up here, with the audio, so you can play or retry any of them."
+      "greetingNight": "Ainda por aqui?",
+      "greetingMorning": "Bom dia",
+      "greetingAfternoon": "Boa tarde",
+      "greetingEvening": "Boa noite",
+      "wordsToday": "Palavras hoje",
+      "timeSaved": "Tempo economizado",
+      "timeSavedHint": "vs. digitar a 40 PPM",
+      "streak": "Sequência de dias",
+      "streakHint_one": "{{count}} dia seguido",
+      "streakHint_many": "{{count}} de dias seguidos",
+      "streakHint_other": "{{count}} dias seguidos",
+      "setupTitle": "Adicione uma chave de transcrição para começar",
+      "setupBody": "O Mutter envia o áudio para o provedor que você escolher, com sua própria chave. O Groq é rápido e tem um plano gratuito.",
+      "setupAction": "Adicionar chave",
+      "howHold": "Segure seu atalho e fale",
+      "howTap": "Pressione seu atalho e fale",
+      "howBody": "O Mutter digita onde está o seu cursor. Diga “apaga isso” ou se corrija, e ele mantém o que você quis dizer.",
+      "recent": "Recentes",
+      "viewAll": "Ver tudo",
+      "emptyTitle": "Nada ainda",
+      "emptyBody": "Seus ditados aparecem aqui, com o áudio, para você ouvir ou tentar de novo qualquer um deles."
     },
     "history": {
-      "title": "History",
-      "subtitle": "Everything you said, with the audio.",
-      "clearAll": "Clear all",
-      "searchPlaceholder": "Search what you said",
-      "clearSearch": "Clear search",
+      "title": "Histórico",
+      "subtitle": "Tudo o que você disse, com o áudio.",
+      "clearAll": "Limpar tudo",
+      "searchPlaceholder": "Buscar no que você disse",
+      "clearSearch": "Limpar busca",
       "filters": {
-        "all": "All",
-        "today": "Today",
-        "week": "This week",
-        "failed": "Failed"
+        "all": "Todos",
+        "today": "Hoje",
+        "week": "Esta semana",
+        "failed": "Com falha"
       },
-      "noMatches": "No matches",
-      "noMatchesBody": "Try other words, or clear the filter.",
-      "emptyTitle": "No dictations yet",
-      "emptyBody": "Press your shortcut anywhere and start talking.",
-      "today": "Today",
-      "yesterday": "Yesterday",
-      "failedTitle": "Couldn't transcribe",
-      "discardedTitle": "Discarded",
-      "failedHint": "The audio is saved. Retry to transcribe it again.",
-      "pause": "Pause",
-      "play": "Play recording",
-      "noAudio": "No audio saved",
-      "words_one": "{{count}} words",
-      "words_many": "{{count}} words",
-      "words_other": "{{count}} words",
-      "translated": "Translated",
-      "retry": "Retry",
-      "retryLabel": "Transcribe this recording again",
-      "recover": "Recover",
-      "copy": "Copy",
-      "copyRaw": "Copy what you said",
-      "more": "More",
-      "delete": "Delete",
-      "whatYouSaid": "What you said"
+      "noMatches": "Nenhum resultado",
+      "noMatchesBody": "Tente outras palavras ou limpe o filtro.",
+      "emptyTitle": "Nenhum ditado ainda",
+      "emptyBody": "Pressione seu atalho em qualquer lugar e comece a falar.",
+      "today": "Hoje",
+      "yesterday": "Ontem",
+      "failedTitle": "Não foi possível transcrever",
+      "discardedTitle": "Descartado",
+      "failedHint": "O áudio está salvo. Tente novamente para transcrevê-lo de novo.",
+      "pause": "Pausar",
+      "play": "Reproduzir gravação",
+      "noAudio": "Nenhum áudio salvo",
+      "words_one": "{{count}} palavra",
+      "words_many": "{{count}} de palavras",
+      "words_other": "{{count}} palavras",
+      "translated": "Traduzido",
+      "retry": "Tentar novamente",
+      "retryLabel": "Transcrever esta gravação novamente",
+      "recover": "Recuperar",
+      "copy": "Copiar",
+      "copyRaw": "Copiar o que você disse",
+      "more": "Mais",
+      "delete": "Excluir",
+      "whatYouSaid": "O que você disse"
     },
     "pill": {
-      "processing": "One second…",
-      "waitingForMic": "Waiting for your mic"
+      "processing": "Só um instante…",
+      "waitingForMic": "Aguardando seu microfone"
     },
     "onboarding": {
-      "stepOf": "Step {{current}} / {{total}}",
-      "continue": "Continue",
-      "back": "Back",
-      "notNow": "Not now",
-      "recommended": "Recommended",
-      "credit": "Mutter is built on OpenWhispr (MIT licence).",
+      "stepOf": "Etapa {{current}} / {{total}}",
+      "continue": "Continuar",
+      "back": "Voltar",
+      "notNow": "Agora não",
+      "recommended": "Recomendado",
+      "credit": "O Mutter é baseado no OpenWhispr (licença MIT).",
       "welcome": {
-        "title": "Talk. Mutter types.",
-        "body": "Speak anywhere on your computer and Mutter writes it where your cursor is, cleaned up and in your words.",
+        "title": "Fale. O Mutter digita.",
+        "body": "Fale em qualquer lugar do seu computador e o Mutter escreve onde está o seu cursor, organizado e com as suas palavras.",
         "points": {
-          "one": "Press a shortcut in any app and talk",
-          "two": "Corrections like \"no wait\" are handled for you",
-          "three": "Every recording is saved, so you can play or retry it"
+          "one": "Pressione um atalho em qualquer app e fale",
+          "two": "Correções como “não, espera” são resolvidas para você",
+          "three": "Cada gravação fica salva, para você ouvir ou tentar de novo"
         },
-        "action": "Get started"
+        "action": "Começar"
       },
       "mic": {
-        "title": "Can Mutter hear you?",
-        "body": "Mutter only listens while you hold or press your shortcut.",
-        "hint": "Allow the microphone, then say something to test it.",
-        "granted": "Microphone on. Say something, the bars should move.",
-        "action": "Allow microphone"
+        "title": "O Mutter consegue ouvir você?",
+        "body": "O Mutter só escuta enquanto você segura ou pressiona seu atalho.",
+        "hint": "Permita o microfone e depois diga algo para testar.",
+        "granted": "Microfone ligado. Diga algo, as barras devem se mexer.",
+        "action": "Permitir microfone"
       },
       "access": {
-        "title": "Let Mutter type for you",
-        "body": "macOS asks for Accessibility so Mutter can paste text where your cursor is.",
-        "hint": "Turn on Mutter in System Settings > Privacy & Security > Accessibility.",
-        "granted": "Accessibility is on.",
-        "action": "Open System Settings"
+        "title": "Deixe o Mutter digitar por você",
+        "body": "O macOS pede a permissão de Acessibilidade para que o Mutter possa colar o texto onde está o seu cursor.",
+        "hint": "Ative o Mutter em Ajustes do Sistema → Privacidade e Segurança → Acessibilidade.",
+        "granted": "Acessibilidade ativada.",
+        "action": "Abrir Ajustes do Sistema"
       },
       "shortcut": {
-        "title": "Pick your shortcut",
-        "body": "Use it in any app to start talking.",
-        "change": "Change shortcut",
-        "hold": "Hold to talk",
-        "tap": "Tap to start and stop",
-        "holdHint": "Hold the keys while you speak, let go to insert the text.",
-        "tapHint": "Press once to start, press again to stop.",
-        "inUse": "That shortcut is taken. Try another one."
+        "title": "Escolha seu atalho",
+        "body": "Use-o em qualquer app para começar a falar.",
+        "change": "Trocar atalho",
+        "hold": "Segurar para falar",
+        "tap": "Pressionar para iniciar e parar",
+        "holdHint": "Segure as teclas enquanto fala e solte para inserir o texto.",
+        "tapHint": "Pressione uma vez para começar e de novo para parar.",
+        "inUse": "Esse atalho já está em uso. Tente outro."
       },
       "language": {
-        "title": "What do you speak?",
-        "body": "Auto-detect handles {{count}} languages and switches as you do.",
-        "auto": "Auto-detect",
-        "autoBody": "Best if you mix languages",
-        "other": "Another language",
-        "pick": "All {{count}} languages"
+        "title": "Que idioma você fala?",
+        "body": "A detecção automática reconhece {{count}} idiomas e muda junto com você.",
+        "auto": "Detecção automática",
+        "autoBody": "Ideal se você mistura idiomas",
+        "other": "Outro idioma",
+        "pick": "Todos os {{count}} idiomas"
       },
       "speech": {
-        "title": "Where should your voice go?",
-        "body": "Mutter uses your own key, so audio goes straight to the provider you pick.",
+        "title": "Para onde vai a sua voz?",
+        "body": "O Mutter usa a sua própria chave, então o áudio vai direto para o provedor que você escolher.",
         "groq": {
           "name": "Groq",
-          "body": "Fast Whisper with a free tier. Also cleans up your text."
+          "body": "Whisper rápido com plano gratuito. Também organiza o seu texto."
         },
         "sarvam": {
           "name": "Sarvam",
-          "body": "Best for Indian languages and Hinglish."
+          "body": "Ideal para idiomas indianos e hinglish."
         },
         "openai": {
           "name": "OpenAI",
-          "body": "GPT transcription and clean-up with one key."
+          "body": "Transcrição e limpeza com GPT usando uma só chave."
         },
-        "keyLabel": "{{provider}} API key",
-        "getKey": "Get a key",
-        "checking": "Checking…",
-        "connected": "Connected",
-        "rejected": "Key not accepted",
-        "unverified": "Couldn't check, you can continue",
-        "privacy": "Your key is saved on this computer only.",
-        "later": "I'll add a key later"
+        "keyLabel": "Chave de API do {{provider}}",
+        "getKey": "Obter uma chave",
+        "checking": "Verificando…",
+        "connected": "Conectado",
+        "rejected": "Chave não aceita",
+        "unverified": "Não deu para verificar, você pode continuar",
+        "privacy": "Sua chave fica salva só neste computador.",
+        "later": "Vou adicionar uma chave depois"
       },
       "done": {
-        "title": "You're set",
-        "bodyHold": "Hold your shortcut in any app, talk, and let go.",
-        "bodyTap": "Press your shortcut in any app, talk, and press it again.",
-        "shortcut": "Shortcut",
-        "language": "Language",
-        "speech": "Speech",
-        "noKey": "Add a key in Settings",
-        "storage": "Recordings",
-        "storageValue": "Kept forever",
-        "action": "Start using Mutter"
+        "title": "Tudo pronto",
+        "bodyHold": "Segure seu atalho em qualquer app, fale e solte.",
+        "bodyTap": "Pressione seu atalho em qualquer app, fale e pressione de novo.",
+        "shortcut": "Atalho",
+        "language": "Idioma",
+        "speech": "Voz",
+        "noKey": "Adicione uma chave nas Configurações",
+        "storage": "Gravações",
+        "storageValue": "Guardadas para sempre",
+        "action": "Começar a usar o Mutter"
       }
     },
     "about": {
-      "title": "Mutter for desktop",
-      "version": "Version {{version}}",
-      "creditTitle": "Built on OpenWhispr",
-      "credit": "Mutter is a fork of OpenWhispr, used under the MIT licence. Copyright (c) 2024 OpenWhispr Team.",
-      "viewProject": "View OpenWhispr",
-      "navLabel": "About",
-      "description": "Version, licence and credits."
+      "title": "Mutter para desktop",
+      "version": "Versão {{version}}",
+      "creditTitle": "Baseado no OpenWhispr",
+      "credit": "O Mutter é um fork do OpenWhispr, usado sob a licença MIT. Copyright (c) 2024 OpenWhispr Team.",
+      "viewProject": "Ver o OpenWhispr",
+      "navLabel": "Sobre",
+      "description": "Versão, licença e créditos."
     },
     "updates": {
-      "off": "Automatic updates are off in this build. New versions come as a fresh download."
+      "off": "As atualizações automáticas estão desativadas nesta versão. Novas versões chegam como um novo download."
     }
   }
 }

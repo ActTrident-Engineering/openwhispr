@@ -8826,171 +8826,171 @@
   },
   "mutter": {
     "nav": {
-      "label": "Main",
-      "home": "Home",
-      "history": "History",
-      "dictionary": "Dictionary",
-      "settings": "Settings"
+      "label": "主要導覽",
+      "home": "首頁",
+      "history": "歷史記錄",
+      "dictionary": "字典",
+      "settings": "設定"
     },
     "home": {
-      "greetingNight": "Still up?",
-      "greetingMorning": "Good morning",
-      "greetingAfternoon": "Good afternoon",
-      "greetingEvening": "Good evening",
-      "wordsToday": "Words today",
-      "timeSaved": "Time saved",
-      "timeSavedHint": "vs typing at 40 wpm",
-      "streak": "Day streak",
-      "streakHint_one": "{{count}} days in a row",
-      "streakHint_other": "{{count}} days in a row",
-      "setupTitle": "Add a speech key to start",
-      "setupBody": "Mutter sends audio to the provider you pick, with your own key. Groq is fast and has a free tier.",
-      "setupAction": "Add key",
-      "howHold": "Hold your shortcut and talk",
-      "howTap": "Press your shortcut and talk",
-      "howBody": "Mutter types where your cursor is. Say \"scratch that\" or correct yourself, it keeps what you meant.",
-      "recent": "Recent",
-      "viewAll": "View all",
-      "emptyTitle": "Nothing yet",
-      "emptyBody": "Your dictations show up here, with the audio, so you can play or retry any of them."
+      "greetingNight": "還沒睡？",
+      "greetingMorning": "早安",
+      "greetingAfternoon": "午安",
+      "greetingEvening": "晚上好",
+      "wordsToday": "今日字數",
+      "timeSaved": "節省的時間",
+      "timeSavedHint": "相較於以 40 字/分鐘打字",
+      "streak": "連續天數",
+      "streakHint_one": "連續 {{count}} 天",
+      "streakHint_other": "連續 {{count}} 天",
+      "setupTitle": "新增語音辨識金鑰即可開始",
+      "setupBody": "Mutter 使用你自己的金鑰，把音訊傳送到你選擇的服務商。Groq 速度快，還有免費額度。",
+      "setupAction": "新增金鑰",
+      "howHold": "按住快捷鍵說話",
+      "howTap": "按下快捷鍵說話",
+      "howBody": "Mutter 會在游標處輸入。說「刪掉這句」或直接改口，它會保留你真正想說的內容。",
+      "recent": "最近",
+      "viewAll": "查看全部",
+      "emptyTitle": "還沒有內容",
+      "emptyBody": "你的聽寫會連同音訊顯示在這裡，隨時可以播放或重試。"
     },
     "history": {
-      "title": "History",
-      "subtitle": "Everything you said, with the audio.",
-      "clearAll": "Clear all",
-      "searchPlaceholder": "Search what you said",
-      "clearSearch": "Clear search",
+      "title": "歷史記錄",
+      "subtitle": "你說過的一切，連同音訊。",
+      "clearAll": "全部清除",
+      "searchPlaceholder": "搜尋你說過的內容",
+      "clearSearch": "清除搜尋",
       "filters": {
-        "all": "All",
-        "today": "Today",
-        "week": "This week",
-        "failed": "Failed"
+        "all": "全部",
+        "today": "今天",
+        "week": "本週",
+        "failed": "失敗"
       },
-      "noMatches": "No matches",
-      "noMatchesBody": "Try other words, or clear the filter.",
-      "emptyTitle": "No dictations yet",
-      "emptyBody": "Press your shortcut anywhere and start talking.",
-      "today": "Today",
-      "yesterday": "Yesterday",
-      "failedTitle": "Couldn't transcribe",
-      "discardedTitle": "Discarded",
-      "failedHint": "The audio is saved. Retry to transcribe it again.",
-      "pause": "Pause",
-      "play": "Play recording",
-      "noAudio": "No audio saved",
-      "words_one": "{{count}} words",
-      "words_other": "{{count}} words",
-      "translated": "Translated",
-      "retry": "Retry",
-      "retryLabel": "Transcribe this recording again",
-      "recover": "Recover",
-      "copy": "Copy",
-      "copyRaw": "Copy what you said",
-      "more": "More",
-      "delete": "Delete",
-      "whatYouSaid": "What you said"
+      "noMatches": "沒有相符項目",
+      "noMatchesBody": "換個詞試試，或清除篩選。",
+      "emptyTitle": "還沒有聽寫",
+      "emptyBody": "在任何地方按下快捷鍵，開始說話。",
+      "today": "今天",
+      "yesterday": "昨天",
+      "failedTitle": "無法轉錄",
+      "discardedTitle": "已捨棄",
+      "failedHint": "音訊已儲存。按重試即可再次轉錄。",
+      "pause": "暫停",
+      "play": "播放錄音",
+      "noAudio": "未儲存音訊",
+      "words_one": "{{count}} 字",
+      "words_other": "{{count}} 字",
+      "translated": "已翻譯",
+      "retry": "重試",
+      "retryLabel": "重新轉錄此錄音",
+      "recover": "復原",
+      "copy": "複製",
+      "copyRaw": "複製你說的原話",
+      "more": "更多",
+      "delete": "刪除",
+      "whatYouSaid": "你說的原話"
     },
     "pill": {
-      "processing": "One second…",
-      "waitingForMic": "Waiting for your mic"
+      "processing": "稍等一下…",
+      "waitingForMic": "正在等待麥克風"
     },
     "onboarding": {
-      "stepOf": "Step {{current}} / {{total}}",
-      "continue": "Continue",
-      "back": "Back",
-      "notNow": "Not now",
-      "recommended": "Recommended",
-      "credit": "Mutter is built on OpenWhispr (MIT licence).",
+      "stepOf": "步驟 {{current}} / {{total}}",
+      "continue": "繼續",
+      "back": "返回",
+      "notNow": "暫不",
+      "recommended": "推薦",
+      "credit": "Mutter 以 OpenWhispr 為基礎打造（MIT 授權）。",
       "welcome": {
-        "title": "Talk. Mutter types.",
-        "body": "Speak anywhere on your computer and Mutter writes it where your cursor is, cleaned up and in your words.",
+        "title": "開口說，Mutter 幫你打字。",
+        "body": "在電腦上任何地方開口說話，Mutter 就會把內容寫到游標處，整理得乾淨通順，仍是你自己的話。",
         "points": {
-          "one": "Press a shortcut in any app and talk",
-          "two": "Corrections like \"no wait\" are handled for you",
-          "three": "Every recording is saved, so you can play or retry it"
+          "one": "在任何 App 中按下快捷鍵即可說話",
+          "two": "像「不對，等一下」這樣的改口會自動處理",
+          "three": "每段錄音都會儲存，可隨時播放或重試"
         },
-        "action": "Get started"
+        "action": "開始使用"
       },
       "mic": {
-        "title": "Can Mutter hear you?",
-        "body": "Mutter only listens while you hold or press your shortcut.",
-        "hint": "Allow the microphone, then say something to test it.",
-        "granted": "Microphone on. Say something, the bars should move.",
-        "action": "Allow microphone"
+        "title": "Mutter 聽得到你嗎？",
+        "body": "只有在你按住或按下快捷鍵時，Mutter 才會收音。",
+        "hint": "允許使用麥克風，然後說幾句話測試一下。",
+        "granted": "麥克風已開啟。說點什麼，音量條應該會跳動。",
+        "action": "允許使用麥克風"
       },
       "access": {
-        "title": "Let Mutter type for you",
-        "body": "macOS asks for Accessibility so Mutter can paste text where your cursor is.",
-        "hint": "Turn on Mutter in System Settings > Privacy & Security > Accessibility.",
-        "granted": "Accessibility is on.",
-        "action": "Open System Settings"
+        "title": "讓 Mutter 幫你打字",
+        "body": "macOS 需要「輔助使用」權限，Mutter 才能把文字貼到游標處。",
+        "hint": "請在系統設定 → 隱私權與安全性 → 輔助使用中開啟 Mutter。",
+        "granted": "輔助使用已開啟。",
+        "action": "打開系統設定"
       },
       "shortcut": {
-        "title": "Pick your shortcut",
-        "body": "Use it in any app to start talking.",
-        "change": "Change shortcut",
-        "hold": "Hold to talk",
-        "tap": "Tap to start and stop",
-        "holdHint": "Hold the keys while you speak, let go to insert the text.",
-        "tapHint": "Press once to start, press again to stop.",
-        "inUse": "That shortcut is taken. Try another one."
+        "title": "選擇你的快捷鍵",
+        "body": "在任何 App 中用它開始說話。",
+        "change": "變更快捷鍵",
+        "hold": "按住說話",
+        "tap": "點按開始和停止",
+        "holdHint": "說話時按住按鍵，放開即可插入文字。",
+        "tapHint": "按一次開始，再按一次停止。",
+        "inUse": "此快捷鍵已被占用。請換一個試試。"
       },
       "language": {
-        "title": "What do you speak?",
-        "body": "Auto-detect handles {{count}} languages and switches as you do.",
-        "auto": "Auto-detect",
-        "autoBody": "Best if you mix languages",
-        "other": "Another language",
-        "pick": "All {{count}} languages"
+        "title": "你說哪種語言？",
+        "body": "自動偵測支援 {{count}} 種語言，並會隨你切換。",
+        "auto": "自動偵測",
+        "autoBody": "適合混用多種語言",
+        "other": "其他語言",
+        "pick": "全部 {{count}} 種語言"
       },
       "speech": {
-        "title": "Where should your voice go?",
-        "body": "Mutter uses your own key, so audio goes straight to the provider you pick.",
+        "title": "你的語音要傳送到哪裡？",
+        "body": "Mutter 使用你自己的金鑰，音訊會直接傳送到你選擇的服務商。",
         "groq": {
           "name": "Groq",
-          "body": "Fast Whisper with a free tier. Also cleans up your text."
+          "body": "快速的 Whisper，提供免費額度。還能整理你的文字。"
         },
         "sarvam": {
           "name": "Sarvam",
-          "body": "Best for Indian languages and Hinglish."
+          "body": "最適合印度語言和 Hinglish。"
         },
         "openai": {
           "name": "OpenAI",
-          "body": "GPT transcription and clean-up with one key."
+          "body": "一組金鑰即可使用 GPT 轉錄和整理。"
         },
-        "keyLabel": "{{provider}} API key",
-        "getKey": "Get a key",
-        "checking": "Checking…",
-        "connected": "Connected",
-        "rejected": "Key not accepted",
-        "unverified": "Couldn't check, you can continue",
-        "privacy": "Your key is saved on this computer only.",
-        "later": "I'll add a key later"
+        "keyLabel": "{{provider}} API 金鑰",
+        "getKey": "取得金鑰",
+        "checking": "正在檢查…",
+        "connected": "已連接",
+        "rejected": "金鑰未通過",
+        "unverified": "無法檢查，你可以繼續",
+        "privacy": "你的金鑰只會儲存在這台電腦上。",
+        "later": "稍後再新增金鑰"
       },
       "done": {
-        "title": "You're set",
-        "bodyHold": "Hold your shortcut in any app, talk, and let go.",
-        "bodyTap": "Press your shortcut in any app, talk, and press it again.",
-        "shortcut": "Shortcut",
-        "language": "Language",
-        "speech": "Speech",
-        "noKey": "Add a key in Settings",
-        "storage": "Recordings",
-        "storageValue": "Kept forever",
-        "action": "Start using Mutter"
+        "title": "一切就緒",
+        "bodyHold": "在任何 App 中按住快捷鍵，說話，然後放開。",
+        "bodyTap": "在任何 App 中按下快捷鍵，說話，然後再按一次。",
+        "shortcut": "快捷鍵",
+        "language": "語言",
+        "speech": "語音辨識",
+        "noKey": "在設定中新增金鑰",
+        "storage": "錄音",
+        "storageValue": "永久保留",
+        "action": "開始使用 Mutter"
       }
     },
     "about": {
-      "title": "Mutter for desktop",
-      "version": "Version {{version}}",
-      "creditTitle": "Built on OpenWhispr",
-      "credit": "Mutter is a fork of OpenWhispr, used under the MIT licence. Copyright (c) 2024 OpenWhispr Team.",
-      "viewProject": "View OpenWhispr",
-      "navLabel": "About",
-      "description": "Version, licence and credits."
+      "title": "Mutter 桌面版",
+      "version": "版本 {{version}}",
+      "creditTitle": "以 OpenWhispr 為基礎打造",
+      "credit": "Mutter 是 OpenWhispr 的分支，依據 MIT 授權條款使用。Copyright (c) 2024 OpenWhispr Team.",
+      "viewProject": "查看 OpenWhispr",
+      "navLabel": "關於",
+      "description": "版本、授權與致謝。"
     },
     "updates": {
-      "off": "Automatic updates are off in this build. New versions come as a fresh download."
+      "off": "此版本已關閉自動更新。新版本需要重新下載。"
     }
   }
 }

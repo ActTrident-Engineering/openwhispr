@@ -8826,171 +8826,171 @@
   },
   "mutter": {
     "nav": {
-      "label": "Main",
-      "home": "Home",
-      "history": "History",
-      "dictionary": "Dictionary",
-      "settings": "Settings"
+      "label": "Hauptnavigation",
+      "home": "Startseite",
+      "history": "Verlauf",
+      "dictionary": "Wörterbuch",
+      "settings": "Einstellungen"
     },
     "home": {
-      "greetingNight": "Still up?",
-      "greetingMorning": "Good morning",
-      "greetingAfternoon": "Good afternoon",
-      "greetingEvening": "Good evening",
-      "wordsToday": "Words today",
-      "timeSaved": "Time saved",
-      "timeSavedHint": "vs typing at 40 wpm",
-      "streak": "Day streak",
-      "streakHint_one": "{{count}} days in a row",
-      "streakHint_other": "{{count}} days in a row",
-      "setupTitle": "Add a speech key to start",
-      "setupBody": "Mutter sends audio to the provider you pick, with your own key. Groq is fast and has a free tier.",
-      "setupAction": "Add key",
-      "howHold": "Hold your shortcut and talk",
-      "howTap": "Press your shortcut and talk",
-      "howBody": "Mutter types where your cursor is. Say \"scratch that\" or correct yourself, it keeps what you meant.",
-      "recent": "Recent",
-      "viewAll": "View all",
-      "emptyTitle": "Nothing yet",
-      "emptyBody": "Your dictations show up here, with the audio, so you can play or retry any of them."
+      "greetingNight": "Noch wach?",
+      "greetingMorning": "Guten Morgen",
+      "greetingAfternoon": "Guten Tag",
+      "greetingEvening": "Guten Abend",
+      "wordsToday": "Wörter heute",
+      "timeSaved": "Gesparte Zeit",
+      "timeSavedHint": "ggü. Tippen mit 40 WPM",
+      "streak": "Tagesserie",
+      "streakHint_one": "{{count}} Tag in Folge",
+      "streakHint_other": "{{count}} Tage in Folge",
+      "setupTitle": "Füge zum Start einen Spracherkennungs-Schlüssel hinzu",
+      "setupBody": "Mutter schickt das Audio mit deinem eigenen Schlüssel an den Anbieter deiner Wahl. Groq ist schnell und hat ein kostenloses Kontingent.",
+      "setupAction": "Schlüssel hinzufügen",
+      "howHold": "Halte dein Tastenkürzel gedrückt und sprich",
+      "howTap": "Drücke dein Tastenkürzel und sprich",
+      "howBody": "Mutter tippt dort, wo dein Cursor steht. Sag „streich das“ oder korrigiere dich, es behält, was du gemeint hast.",
+      "recent": "Zuletzt",
+      "viewAll": "Alle anzeigen",
+      "emptyTitle": "Noch nichts da",
+      "emptyBody": "Deine Diktate erscheinen hier mit dem Audio, damit du jedes abspielen oder erneut versuchen kannst."
     },
     "history": {
-      "title": "History",
-      "subtitle": "Everything you said, with the audio.",
-      "clearAll": "Clear all",
-      "searchPlaceholder": "Search what you said",
-      "clearSearch": "Clear search",
+      "title": "Verlauf",
+      "subtitle": "Alles, was du gesagt hast, mit dem Audio.",
+      "clearAll": "Alle löschen",
+      "searchPlaceholder": "Durchsuche, was du gesagt hast",
+      "clearSearch": "Suche löschen",
       "filters": {
-        "all": "All",
-        "today": "Today",
-        "week": "This week",
-        "failed": "Failed"
+        "all": "Alle",
+        "today": "Heute",
+        "week": "Diese Woche",
+        "failed": "Fehlgeschlagen"
       },
-      "noMatches": "No matches",
-      "noMatchesBody": "Try other words, or clear the filter.",
-      "emptyTitle": "No dictations yet",
-      "emptyBody": "Press your shortcut anywhere and start talking.",
-      "today": "Today",
-      "yesterday": "Yesterday",
-      "failedTitle": "Couldn't transcribe",
-      "discardedTitle": "Discarded",
-      "failedHint": "The audio is saved. Retry to transcribe it again.",
-      "pause": "Pause",
-      "play": "Play recording",
-      "noAudio": "No audio saved",
-      "words_one": "{{count}} words",
-      "words_other": "{{count}} words",
-      "translated": "Translated",
-      "retry": "Retry",
-      "retryLabel": "Transcribe this recording again",
-      "recover": "Recover",
-      "copy": "Copy",
-      "copyRaw": "Copy what you said",
-      "more": "More",
-      "delete": "Delete",
-      "whatYouSaid": "What you said"
+      "noMatches": "Keine Treffer",
+      "noMatchesBody": "Versuch andere Wörter oder entferne den Filter.",
+      "emptyTitle": "Noch keine Diktate",
+      "emptyBody": "Drücke dein Tastenkürzel irgendwo und fang an zu sprechen.",
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "failedTitle": "Transkription fehlgeschlagen",
+      "discardedTitle": "Verworfen",
+      "failedHint": "Das Audio ist gespeichert. Versuch es erneut, um es noch einmal zu transkribieren.",
+      "pause": "Pausieren",
+      "play": "Aufnahme abspielen",
+      "noAudio": "Kein Audio gespeichert",
+      "words_one": "{{count}} Wort",
+      "words_other": "{{count}} Wörter",
+      "translated": "Übersetzt",
+      "retry": "Erneut versuchen",
+      "retryLabel": "Diese Aufnahme erneut transkribieren",
+      "recover": "Wiederherstellen",
+      "copy": "Kopieren",
+      "copyRaw": "Kopieren, was du gesagt hast",
+      "more": "Mehr",
+      "delete": "Löschen",
+      "whatYouSaid": "Was du gesagt hast"
     },
     "pill": {
-      "processing": "One second…",
-      "waitingForMic": "Waiting for your mic"
+      "processing": "Einen Moment…",
+      "waitingForMic": "Warte auf dein Mikrofon"
     },
     "onboarding": {
-      "stepOf": "Step {{current}} / {{total}}",
-      "continue": "Continue",
-      "back": "Back",
-      "notNow": "Not now",
-      "recommended": "Recommended",
-      "credit": "Mutter is built on OpenWhispr (MIT licence).",
+      "stepOf": "Schritt {{current}} / {{total}}",
+      "continue": "Weiter",
+      "back": "Zurück",
+      "notNow": "Nicht jetzt",
+      "recommended": "Empfohlen",
+      "credit": "Mutter basiert auf OpenWhispr (MIT-Lizenz).",
       "welcome": {
-        "title": "Talk. Mutter types.",
-        "body": "Speak anywhere on your computer and Mutter writes it where your cursor is, cleaned up and in your words.",
+        "title": "Sprich. Mutter tippt.",
+        "body": "Sprich überall auf deinem Computer, und Mutter schreibt es dort, wo dein Cursor steht, aufgeräumt und in deinen Worten.",
         "points": {
-          "one": "Press a shortcut in any app and talk",
-          "two": "Corrections like \"no wait\" are handled for you",
-          "three": "Every recording is saved, so you can play or retry it"
+          "one": "Drücke in jeder App ein Tastenkürzel und sprich",
+          "two": "Korrekturen wie „nein, warte“ werden für dich erledigt",
+          "three": "Jede Aufnahme wird gespeichert, damit du sie abspielen oder erneut versuchen kannst"
         },
-        "action": "Get started"
+        "action": "Los geht's"
       },
       "mic": {
-        "title": "Can Mutter hear you?",
-        "body": "Mutter only listens while you hold or press your shortcut.",
-        "hint": "Allow the microphone, then say something to test it.",
-        "granted": "Microphone on. Say something, the bars should move.",
-        "action": "Allow microphone"
+        "title": "Kann Mutter dich hören?",
+        "body": "Mutter hört nur zu, während du dein Tastenkürzel hältst oder drückst.",
+        "hint": "Erlaube das Mikrofon und sag dann etwas, um es zu testen.",
+        "granted": "Mikrofon an. Sag etwas, die Balken sollten sich bewegen.",
+        "action": "Mikrofon erlauben"
       },
       "access": {
-        "title": "Let Mutter type for you",
-        "body": "macOS asks for Accessibility so Mutter can paste text where your cursor is.",
-        "hint": "Turn on Mutter in System Settings > Privacy & Security > Accessibility.",
-        "granted": "Accessibility is on.",
-        "action": "Open System Settings"
+        "title": "Lass Mutter für dich tippen",
+        "body": "macOS fragt nach Bedienungshilfen, damit Mutter Text dort einfügen kann, wo dein Cursor steht.",
+        "hint": "Aktiviere Mutter unter Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen.",
+        "granted": "Bedienungshilfen sind aktiviert.",
+        "action": "Systemeinstellungen öffnen"
       },
       "shortcut": {
-        "title": "Pick your shortcut",
-        "body": "Use it in any app to start talking.",
-        "change": "Change shortcut",
-        "hold": "Hold to talk",
-        "tap": "Tap to start and stop",
-        "holdHint": "Hold the keys while you speak, let go to insert the text.",
-        "tapHint": "Press once to start, press again to stop.",
-        "inUse": "That shortcut is taken. Try another one."
+        "title": "Wähle dein Tastenkürzel",
+        "body": "Nutze es in jeder App, um loszusprechen.",
+        "change": "Tastenkürzel ändern",
+        "hold": "Halten zum Sprechen",
+        "tap": "Tippen zum Starten und Stoppen",
+        "holdHint": "Halte die Tasten gedrückt, während du sprichst, und lass los, um den Text einzufügen.",
+        "tapHint": "Einmal drücken zum Starten, noch einmal zum Stoppen.",
+        "inUse": "Dieses Tastenkürzel ist schon belegt. Versuch ein anderes."
       },
       "language": {
-        "title": "What do you speak?",
-        "body": "Auto-detect handles {{count}} languages and switches as you do.",
-        "auto": "Auto-detect",
-        "autoBody": "Best if you mix languages",
-        "other": "Another language",
-        "pick": "All {{count}} languages"
+        "title": "Welche Sprache sprichst du?",
+        "body": "Die automatische Erkennung beherrscht {{count}} Sprachen und wechselt mit dir.",
+        "auto": "Automatisch erkennen",
+        "autoBody": "Ideal, wenn du Sprachen mischst",
+        "other": "Andere Sprache",
+        "pick": "Alle {{count}} Sprachen"
       },
       "speech": {
-        "title": "Where should your voice go?",
-        "body": "Mutter uses your own key, so audio goes straight to the provider you pick.",
+        "title": "Wohin soll deine Stimme gehen?",
+        "body": "Mutter nutzt deinen eigenen Schlüssel, daher geht das Audio direkt an den Anbieter deiner Wahl.",
         "groq": {
           "name": "Groq",
-          "body": "Fast Whisper with a free tier. Also cleans up your text."
+          "body": "Schnelles Whisper mit kostenlosem Kontingent. Räumt auch deinen Text auf."
         },
         "sarvam": {
           "name": "Sarvam",
-          "body": "Best for Indian languages and Hinglish."
+          "body": "Am besten für indische Sprachen und Hinglish."
         },
         "openai": {
           "name": "OpenAI",
-          "body": "GPT transcription and clean-up with one key."
+          "body": "GPT-Transkription und Textbereinigung mit einem Schlüssel."
         },
-        "keyLabel": "{{provider}} API key",
-        "getKey": "Get a key",
-        "checking": "Checking…",
-        "connected": "Connected",
-        "rejected": "Key not accepted",
-        "unverified": "Couldn't check, you can continue",
-        "privacy": "Your key is saved on this computer only.",
-        "later": "I'll add a key later"
+        "keyLabel": "{{provider}}-API-Schlüssel",
+        "getKey": "Schlüssel holen",
+        "checking": "Wird geprüft…",
+        "connected": "Verbunden",
+        "rejected": "Schlüssel nicht akzeptiert",
+        "unverified": "Prüfung nicht möglich, du kannst trotzdem weitermachen",
+        "privacy": "Dein Schlüssel wird nur auf diesem Computer gespeichert.",
+        "later": "Ich füge später einen Schlüssel hinzu"
       },
       "done": {
-        "title": "You're set",
-        "bodyHold": "Hold your shortcut in any app, talk, and let go.",
-        "bodyTap": "Press your shortcut in any app, talk, and press it again.",
-        "shortcut": "Shortcut",
-        "language": "Language",
-        "speech": "Speech",
-        "noKey": "Add a key in Settings",
-        "storage": "Recordings",
-        "storageValue": "Kept forever",
-        "action": "Start using Mutter"
+        "title": "Alles bereit",
+        "bodyHold": "Halte dein Tastenkürzel in einer beliebigen App gedrückt, sprich und lass los.",
+        "bodyTap": "Drücke dein Tastenkürzel in einer beliebigen App, sprich und drücke es erneut.",
+        "shortcut": "Tastenkürzel",
+        "language": "Sprache",
+        "speech": "Spracherkennung",
+        "noKey": "Schlüssel in den Einstellungen hinzufügen",
+        "storage": "Aufnahmen",
+        "storageValue": "Unbegrenzt gespeichert",
+        "action": "Mit Mutter loslegen"
       }
     },
     "about": {
-      "title": "Mutter for desktop",
+      "title": "Mutter für den Desktop",
       "version": "Version {{version}}",
-      "creditTitle": "Built on OpenWhispr",
-      "credit": "Mutter is a fork of OpenWhispr, used under the MIT licence. Copyright (c) 2024 OpenWhispr Team.",
-      "viewProject": "View OpenWhispr",
-      "navLabel": "About",
-      "description": "Version, licence and credits."
+      "creditTitle": "Basiert auf OpenWhispr",
+      "credit": "Mutter ist ein Fork von OpenWhispr und wird unter der MIT-Lizenz verwendet. Copyright (c) 2024 OpenWhispr Team.",
+      "viewProject": "OpenWhispr ansehen",
+      "navLabel": "Über",
+      "description": "Version, Lizenz und Danksagungen."
     },
     "updates": {
-      "off": "Automatic updates are off in this build. New versions come as a fresh download."
+      "off": "Automatische Updates sind in diesem Build deaktiviert. Neue Versionen gibt es als frischen Download."
     }
   }
 }

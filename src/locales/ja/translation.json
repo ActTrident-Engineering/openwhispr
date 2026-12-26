@@ -8826,171 +8826,171 @@
   },
   "mutter": {
     "nav": {
-      "label": "Main",
-      "home": "Home",
-      "history": "History",
-      "dictionary": "Dictionary",
-      "settings": "Settings"
+      "label": "メインナビゲーション",
+      "home": "ホーム",
+      "history": "履歴",
+      "dictionary": "辞書",
+      "settings": "設定"
     },
     "home": {
-      "greetingNight": "Still up?",
-      "greetingMorning": "Good morning",
-      "greetingAfternoon": "Good afternoon",
-      "greetingEvening": "Good evening",
-      "wordsToday": "Words today",
-      "timeSaved": "Time saved",
-      "timeSavedHint": "vs typing at 40 wpm",
-      "streak": "Day streak",
-      "streakHint_one": "{{count}} days in a row",
-      "streakHint_other": "{{count}} days in a row",
-      "setupTitle": "Add a speech key to start",
-      "setupBody": "Mutter sends audio to the provider you pick, with your own key. Groq is fast and has a free tier.",
-      "setupAction": "Add key",
-      "howHold": "Hold your shortcut and talk",
-      "howTap": "Press your shortcut and talk",
-      "howBody": "Mutter types where your cursor is. Say \"scratch that\" or correct yourself, it keeps what you meant.",
-      "recent": "Recent",
-      "viewAll": "View all",
-      "emptyTitle": "Nothing yet",
-      "emptyBody": "Your dictations show up here, with the audio, so you can play or retry any of them."
+      "greetingNight": "まだ起きていますか？",
+      "greetingMorning": "おはようございます",
+      "greetingAfternoon": "こんにちは",
+      "greetingEvening": "こんばんは",
+      "wordsToday": "今日の単語数",
+      "timeSaved": "節約した時間",
+      "timeSavedHint": "40 WPMでのタイピングと比較",
+      "streak": "連続日数",
+      "streakHint_one": "{{count}} 日連続",
+      "streakHint_other": "{{count}} 日連続",
+      "setupTitle": "音声認識のキーを追加して始めましょう",
+      "setupBody": "Mutter は、あなた自身のキーを使って、選んだプロバイダーに音声を送ります。Groq は高速で無料枠があります。",
+      "setupAction": "キーを追加",
+      "howHold": "ショートカットを押したまま話す",
+      "howTap": "ショートカットを押して話す",
+      "howBody": "Mutter はカーソルの位置に入力します。「今のなし」と言ったり言い直したりしても、本当に言いたかった内容を残します。",
+      "recent": "最近",
+      "viewAll": "すべて表示",
+      "emptyTitle": "まだ何もありません",
+      "emptyBody": "ディクテーションは音声付きでここに表示され、いつでも再生や再試行ができます。"
     },
     "history": {
-      "title": "History",
-      "subtitle": "Everything you said, with the audio.",
-      "clearAll": "Clear all",
-      "searchPlaceholder": "Search what you said",
-      "clearSearch": "Clear search",
+      "title": "履歴",
+      "subtitle": "話したことすべてを音声付きで。",
+      "clearAll": "すべて削除",
+      "searchPlaceholder": "話した内容を検索",
+      "clearSearch": "検索をクリア",
       "filters": {
-        "all": "All",
-        "today": "Today",
-        "week": "This week",
-        "failed": "Failed"
+        "all": "すべて",
+        "today": "今日",
+        "week": "今週",
+        "failed": "失敗"
       },
-      "noMatches": "No matches",
-      "noMatchesBody": "Try other words, or clear the filter.",
-      "emptyTitle": "No dictations yet",
-      "emptyBody": "Press your shortcut anywhere and start talking.",
-      "today": "Today",
-      "yesterday": "Yesterday",
-      "failedTitle": "Couldn't transcribe",
-      "discardedTitle": "Discarded",
-      "failedHint": "The audio is saved. Retry to transcribe it again.",
-      "pause": "Pause",
-      "play": "Play recording",
-      "noAudio": "No audio saved",
-      "words_one": "{{count}} words",
-      "words_other": "{{count}} words",
-      "translated": "Translated",
-      "retry": "Retry",
-      "retryLabel": "Transcribe this recording again",
-      "recover": "Recover",
-      "copy": "Copy",
-      "copyRaw": "Copy what you said",
-      "more": "More",
-      "delete": "Delete",
-      "whatYouSaid": "What you said"
+      "noMatches": "一致する項目はありません",
+      "noMatchesBody": "別の言葉で検索するか、フィルターを解除してください。",
+      "emptyTitle": "まだディクテーションはありません",
+      "emptyBody": "どこでもショートカットを押して話し始めましょう。",
+      "today": "今日",
+      "yesterday": "昨日",
+      "failedTitle": "文字起こしできませんでした",
+      "discardedTitle": "破棄済み",
+      "failedHint": "音声は保存されています。再試行すると、もう一度文字起こしします。",
+      "pause": "一時停止",
+      "play": "録音を再生",
+      "noAudio": "音声は保存されていません",
+      "words_one": "{{count}} 語",
+      "words_other": "{{count}} 語",
+      "translated": "翻訳済み",
+      "retry": "再試行",
+      "retryLabel": "この録音をもう一度文字起こし",
+      "recover": "復元",
+      "copy": "コピー",
+      "copyRaw": "話した内容をコピー",
+      "more": "その他",
+      "delete": "削除",
+      "whatYouSaid": "話した内容"
     },
     "pill": {
-      "processing": "One second…",
-      "waitingForMic": "Waiting for your mic"
+      "processing": "少々お待ちください…",
+      "waitingForMic": "マイクを待っています"
     },
     "onboarding": {
-      "stepOf": "Step {{current}} / {{total}}",
-      "continue": "Continue",
-      "back": "Back",
-      "notNow": "Not now",
-      "recommended": "Recommended",
-      "credit": "Mutter is built on OpenWhispr (MIT licence).",
+      "stepOf": "ステップ {{current}} / {{total}}",
+      "continue": "続ける",
+      "back": "戻る",
+      "notNow": "あとで",
+      "recommended": "推奨",
+      "credit": "Mutter は OpenWhispr（MIT ライセンス）をベースにしています。",
       "welcome": {
-        "title": "Talk. Mutter types.",
-        "body": "Speak anywhere on your computer and Mutter writes it where your cursor is, cleaned up and in your words.",
+        "title": "話すだけ。Mutter が入力します。",
+        "body": "コンピューターのどこで話しても、Mutter がカーソルの位置に、きれいに整えてあなたの言葉のまま書き込みます。",
         "points": {
-          "one": "Press a shortcut in any app and talk",
-          "two": "Corrections like \"no wait\" are handled for you",
-          "three": "Every recording is saved, so you can play or retry it"
+          "one": "どのアプリでもショートカットを押して話すだけ",
+          "two": "「いや、待って」のような言い直しも自動で処理",
+          "three": "録音はすべて保存されるので、再生や再試行ができます"
         },
-        "action": "Get started"
+        "action": "始める"
       },
       "mic": {
-        "title": "Can Mutter hear you?",
-        "body": "Mutter only listens while you hold or press your shortcut.",
-        "hint": "Allow the microphone, then say something to test it.",
-        "granted": "Microphone on. Say something, the bars should move.",
-        "action": "Allow microphone"
+        "title": "Mutter に声は届いていますか？",
+        "body": "Mutter が聞き取るのは、ショートカットを押している間か、オンにしている間だけです。",
+        "hint": "マイクを許可してから、何か話してテストしてください。",
+        "granted": "マイクがオンです。何か話すとバーが動きます。",
+        "action": "マイクを許可"
       },
       "access": {
-        "title": "Let Mutter type for you",
-        "body": "macOS asks for Accessibility so Mutter can paste text where your cursor is.",
-        "hint": "Turn on Mutter in System Settings > Privacy & Security > Accessibility.",
-        "granted": "Accessibility is on.",
-        "action": "Open System Settings"
+        "title": "Mutter に入力を任せましょう",
+        "body": "Mutter がカーソルの位置にテキストを貼り付けられるよう、macOS がアクセシビリティの許可を求めます。",
+        "hint": "システム設定 → プライバシーとセキュリティ → アクセシビリティで Mutter をオンにしてください。",
+        "granted": "アクセシビリティはオンです。",
+        "action": "システム設定を開く"
       },
       "shortcut": {
-        "title": "Pick your shortcut",
-        "body": "Use it in any app to start talking.",
-        "change": "Change shortcut",
-        "hold": "Hold to talk",
-        "tap": "Tap to start and stop",
-        "holdHint": "Hold the keys while you speak, let go to insert the text.",
-        "tapHint": "Press once to start, press again to stop.",
-        "inUse": "That shortcut is taken. Try another one."
+        "title": "ショートカットを選ぶ",
+        "body": "どのアプリでも、これを使って話し始められます。",
+        "change": "ショートカットを変更",
+        "hold": "長押しで話す",
+        "tap": "タップで開始・停止",
+        "holdHint": "話している間キーを押したままにし、離すとテキストが入力されます。",
+        "tapHint": "1 回押すと開始、もう一度押すと停止します。",
+        "inUse": "そのショートカットはすでに使われています。別のものを試してください。"
       },
       "language": {
-        "title": "What do you speak?",
-        "body": "Auto-detect handles {{count}} languages and switches as you do.",
-        "auto": "Auto-detect",
-        "autoBody": "Best if you mix languages",
-        "other": "Another language",
-        "pick": "All {{count}} languages"
+        "title": "何語で話しますか？",
+        "body": "自動検出は {{count}} 言語に対応し、話す言語に合わせて切り替わります。",
+        "auto": "自動検出",
+        "autoBody": "複数の言語を混ぜて話す場合に最適",
+        "other": "その他の言語",
+        "pick": "全 {{count}} 言語"
       },
       "speech": {
-        "title": "Where should your voice go?",
-        "body": "Mutter uses your own key, so audio goes straight to the provider you pick.",
+        "title": "音声の送信先は？",
+        "body": "Mutter はあなた自身のキーを使うので、音声は選んだプロバイダーに直接送られます。",
         "groq": {
           "name": "Groq",
-          "body": "Fast Whisper with a free tier. Also cleans up your text."
+          "body": "無料枠付きの高速な Whisper。テキストの整形もします。"
         },
         "sarvam": {
           "name": "Sarvam",
-          "body": "Best for Indian languages and Hinglish."
+          "body": "インドの言語と Hinglish に最適。"
         },
         "openai": {
           "name": "OpenAI",
-          "body": "GPT transcription and clean-up with one key."
+          "body": "1 つのキーで GPT による文字起こしと整形。"
         },
-        "keyLabel": "{{provider}} API key",
-        "getKey": "Get a key",
-        "checking": "Checking…",
-        "connected": "Connected",
-        "rejected": "Key not accepted",
-        "unverified": "Couldn't check, you can continue",
-        "privacy": "Your key is saved on this computer only.",
-        "later": "I'll add a key later"
+        "keyLabel": "{{provider}} の API キー",
+        "getKey": "キーを取得",
+        "checking": "確認中…",
+        "connected": "接続済み",
+        "rejected": "キーが受け付けられませんでした",
+        "unverified": "確認できませんでしたが、続行できます",
+        "privacy": "キーはこのコンピューターにのみ保存されます。",
+        "later": "キーはあとで追加する"
       },
       "done": {
-        "title": "You're set",
-        "bodyHold": "Hold your shortcut in any app, talk, and let go.",
-        "bodyTap": "Press your shortcut in any app, talk, and press it again.",
-        "shortcut": "Shortcut",
-        "language": "Language",
-        "speech": "Speech",
-        "noKey": "Add a key in Settings",
-        "storage": "Recordings",
-        "storageValue": "Kept forever",
-        "action": "Start using Mutter"
+        "title": "準備完了",
+        "bodyHold": "どのアプリでもショートカットを押したまま話し、離してください。",
+        "bodyTap": "どのアプリでもショートカットを押して話し、もう一度押してください。",
+        "shortcut": "ショートカット",
+        "language": "言語",
+        "speech": "音声認識",
+        "noKey": "設定でキーを追加",
+        "storage": "録音",
+        "storageValue": "無期限に保存",
+        "action": "Mutter を使い始める"
       }
     },
     "about": {
-      "title": "Mutter for desktop",
-      "version": "Version {{version}}",
-      "creditTitle": "Built on OpenWhispr",
-      "credit": "Mutter is a fork of OpenWhispr, used under the MIT licence. Copyright (c) 2024 OpenWhispr Team.",
-      "viewProject": "View OpenWhispr",
-      "navLabel": "About",
-      "description": "Version, licence and credits."
+      "title": "デスクトップ版 Mutter",
+      "version": "バージョン {{version}}",
+      "creditTitle": "OpenWhispr をベースに開発",
+      "credit": "Mutter は OpenWhispr のフォークで、MIT ライセンスのもとで使用しています。Copyright (c) 2024 OpenWhispr Team.",
+      "viewProject": "OpenWhispr を見る",
+      "navLabel": "このアプリについて",
+      "description": "バージョン、ライセンス、クレジット。"
     },
     "updates": {
-      "off": "Automatic updates are off in this build. New versions come as a fresh download."
+      "off": "このビルドでは自動アップデートはオフです。新しいバージョンは改めてダウンロードしてください。"
     }
   }
 }
