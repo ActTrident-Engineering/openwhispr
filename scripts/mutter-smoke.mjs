@@ -224,7 +224,8 @@ const THEME_PROBE = `(() => {
   const heads = els.filter((el) => /^H[1-3]$/.test(el.tagName) || (el.classList && el.classList.contains("mutter-title")));
   const head = heads.find((el) => el.getBoundingClientRect().height > 0) || null;
   return {
-    tokens: { bg: root.getPropertyValue("--mutter-bg").trim().toLowerCase(), accent: root.getPropertyValue("--mutter-accent").trim().toLowerCase() },
+    // Painted, not compared as text: the production CSS minifier writes #000000 as #000.
+    tokens: { bg: px(root.getPropertyValue("--mutter-bg").trim()), accent: px(root.getPropertyValue("--mutter-accent").trim()) },
     railBg: nav ? opaqueBg(nav.parentElement) : null,
     bgSamples: samples,
     headText: head ? { text: head.innerText.slice(0, 60), color: px(getComputedStyle(head).color) } : null,
@@ -245,7 +246,12 @@ async function checkTheme(session, where, { rail, orangeControl = false }) {
   }
   // #000 canvas up to the #1F1F1F top surface.
   const dark = (c) => !!c && c[0] <= 34 && c[1] <= 34 && c[2] <= 34;
-  check(`${where}: Mutter colour tokens (black #000000, orange #ff6b1a)`, t.tokens.bg === "#000000" && t.tokens.accent === "#ff6b1a", JSON.stringify(t.tokens));
+  const same = (a, b) => !!a && a.every((v, i) => v === b[i]);
+  check(
+    `${where}: Mutter colour tokens (black #000000, orange #ff6b1a)`,
+    same(t.tokens.bg, [0, 0, 0, 255]) && same(t.tokens.accent, [255, 107, 26, 255]),
+    JSON.stringify(t.tokens)
+  );
   if (rail) check(`${where}: side rail is painted black`, dark(t.railBg) && t.railBg[0] === 0, JSON.stringify(t.railBg));
   check(`${where}: page background is black/near-black`, t.bgSamples.filter(dark).length >= 3, JSON.stringify(t.bgSamples));
   check(`${where}: headline text is white`, !!t.headText && t.headText.color.slice(0, 3).every((v) => v >= 220), JSON.stringify(t.headText));
