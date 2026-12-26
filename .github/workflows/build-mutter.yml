@@ -137,7 +137,7 @@ jobs:
     name: Smoke test (installed Windows app)
     needs: windows
     runs-on: windows-latest
-    timeout-minutes: 35
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
         with:
@@ -196,7 +196,7 @@ jobs:
     name: Smoke test (Linux AppImage)
     needs: linux
     runs-on: ubuntu-22.04
-    timeout-minutes: 35
+    timeout-minutes: 45
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
@@ -361,7 +361,7 @@ jobs:
     name: Smoke test (installed Intel Mac app)
     needs: macos
     runs-on: macos-15-intel
-    timeout-minutes: 40
+    timeout-minutes: 55
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7

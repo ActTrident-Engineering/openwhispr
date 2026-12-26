@@ -11,6 +11,7 @@
 // over the Chrome DevTools Protocol and quits through the main process inspector.
 import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 const [phase, exe, outDir, ...extraArgs] = process.argv.slice(2);
@@ -454,6 +455,7 @@ async function runSecond() {
     `rows=${(rows || []).length} failed=${failed}`
   );
   await realRetry(panel);
+  await realCleanup(panel);
   if (await clickLabel(panel, "History")) {
     await sleep(3000);
     await shot(panel, "11-restart-history");
@@ -501,6 +503,51 @@ async function realRetry(panel) {
     "retries a saved recording with real speech-to-text (local Whisper)",
     out.success && out.status === "completed" && /friday/i.test(out.text || ""),
     JSON.stringify(out)
+  );
+}
+
+// Spoken corrections with no keys: the same clip ("Thursday? No wait, Friday") goes
+// through the app's own local speech-to-text AND its local AI cleanup (OpenWhispr's
+// cleanup prompt on OpenWhispr's tuned 2B model, the one onboarding recommends), via
+// the app's loopback CLI bridge. Only the corrected day may survive.
+async function realCleanup(panel) {
+  const wavPath = process.env.SMOKE_SPEECH_WAV;
+  if (!wavPath || !fs.existsSync(wavPath)) return;
+  const model = process.env.SMOKE_CLEANUP_MODEL || "openwhispr-text-edit-2b-v1-q4_k_m";
+  const download = await panel.evaluate(
+    `window.electronAPI.modelDownload(${JSON.stringify(model)})`,
+    900000
+  );
+  check("downloads the local cleanup model", download && download.success !== false, JSON.stringify(download).slice(0, 200));
+  let bridge;
+  try {
+    bridge = JSON.parse(fs.readFileSync(path.join(os.homedir(), ".openwhispr", "cli-bridge.json"), "utf8"));
+  } catch (error) {
+    check("the app's local bridge is running", false, error.message);
+    return;
+  }
+  const started = Date.now();
+  let status = 0;
+  let body = null;
+  try {
+    const res = await fetch(`http://127.0.0.1:${bridge.port}/v1/transcribe`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${bridge.token}`, "content-type": "application/json" },
+      body: JSON.stringify({ path: wavPath, model: "base", language: "en", cleanup: true, cleanupModel: model }),
+      signal: AbortSignal.timeout(600000),
+    });
+    status = res.status;
+    body = await res.json();
+  } catch (error) {
+    body = { error: error.message };
+  }
+  const data = body && body.data;
+  results.realCleanup = { status, ms: Date.now() - started, ...(data || body) };
+  const cleaned = (data && data.text) || "";
+  check(
+    "keeps only the corrected word ('Thursday? No wait, Friday' -> Friday) with local AI cleanup",
+    status === 200 && !data.warning && /friday/i.test(cleaned) && !/thursday/i.test(cleaned) && !/no,? wait/i.test(cleaned),
+    JSON.stringify(results.realCleanup).slice(0, 400)
   );
 }
 
