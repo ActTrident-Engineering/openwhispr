@@ -116,24 +116,6 @@ jobs:
       - name: Install platform-specific native binaries
         run: npm install @rollup/rollup-linux-x64-gnu lightningcss-linux-x64-gnu @tailwindcss/oxide-linux-x64-gnu --no-save
 
-      # The Apple-silicon speech helper (parakeet-coreml) needs Swift 6.2,
-      # which comes with Xcode 26; the Intel image defaults to Xcode 16.
-      - name: Use Xcode 26 for the arm64 helpers
-        if: matrix.arch == 'arm64'
-        run: |
-          ls -d /Applications/Xcode*.app
-          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
-          if [ -z "$X" ]; then echo "No Xcode 26 on this image"; exit 1; fi
-          sudo xcode-select -s "$X/Contents/Developer"
-          xcodebuild -version
-          swift --version
-
-      - name: Install ffmpeg-static for ${{ matrix.arch }}
-        run: |
-          rm -f node_modules/ffmpeg-static/ffmpeg
-          npm_config_arch=${{ matrix.arch }} node node_modules/ffmpeg-static/install.js
-          file node_modules/ffmpeg-static/ffmpeg
-
       - name: Create empty runtime env
         run: touch .env
 
@@ -300,6 +282,18 @@ jobs:
 
       - name: Rebuild native Electron dependencies
         run: npx electron-builder install-app-deps --arch=${{ matrix.arch }}
+
+      # The Apple-silicon speech helper (parakeet-coreml) needs Swift 6.2,
+      # which comes with Xcode 26; the Intel image defaults to Xcode 16.
+      - name: Use Xcode 26 for the arm64 helpers
+        if: matrix.arch == 'arm64'
+        run: |
+          ls -d /Applications/Xcode*.app
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$X" ]; then echo "No Xcode 26 on this image"; exit 1; fi
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
+          swift --version
 
       - name: Install ffmpeg-static for ${{ matrix.arch }}
         run: |
