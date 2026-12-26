@@ -1,0 +1,168 @@
+name: Build Mutter
+
+# Unsigned Mutter builds for testing. Nothing is published: each job uploads
+# its installer as a workflow artifact.
+on:
+  push:
+    branches: [mutter-redesign]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-mutter-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # No signing identity on these runners, and none wanted.
+  CSC_IDENTITY_AUTO_DISCOVERY: "false"
+  # The helper downloads read OpenWhispr's public releases through the API.
+  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  windows:
+    name: Windows (NSIS, unsigned)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Setup MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          SKIP_INSTALL_APP_DEPS: "1"
+
+      - name: Rebuild native Electron dependencies
+        run: npx electron-builder install-app-deps
+
+      - name: Install platform-specific native binaries
+        run: npm install @rollup/rollup-win32-x64-msvc lightningcss-win32-x64-msvc @tailwindcss/oxide-win32-x64-msvc --no-save
+
+      - name: Compile Windows helpers
+        shell: cmd
+        run: |
+          if not exist resources\bin mkdir resources\bin
+          cl /O2 /nologo resources\windows-mic-listener.c /Fe:resources\bin\windows-mic-listener.exe ole32.lib oleaut32.lib
+          cl /O2 /nologo resources\windows-system-audio-helper.c /Fe:resources\bin\windows-system-audio-helper.exe ole32.lib
+          cl /O2 /MT /nologo resources\windows-app-launcher.c /Fe:resources\bin\windows-app-launcher.exe ole32.lib oleaut32.lib shell32.lib shlwapi.lib advapi32.lib user32.lib uuid.lib
+          cl /std:c++17 /O2 /MT /EHsc /nologo resources\windows-desktop-agent.cpp /Fe:resources\bin\windows-desktop-agent.exe d3d11.lib dxgi.lib dwmapi.lib windowscodecs.lib ole32.lib oleaut32.lib user32.lib gdi32.lib advapi32.lib shlwapi.lib shcore.lib runtimeobject.lib uuid.lib
+
+      - name: Create empty runtime env
+        shell: bash
+        run: touch .env
+
+      # build:win runs prebuild:win first (native helpers and model downloads).
+      - name: Build unsigned installer
+        run: npm run build:win -- --config electron-builder.unsigned-win.json --publish never
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutter-windows
+          path: |
+            dist/*.exe
+            dist/*.exe.blockmap
+          if-no-files-found: error
+          retention-days: 14
+
+  linux:
+    name: Linux (AppImage)
+    # SQLite is compiled here and links the runner's glibc; 22.04 keeps the
+    # AppImage starting on older distributions (same choice as release.yml).
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    continue-on-error: true
+    env:
+      CFLAGS: "-march=x86-64 -mtune=generic"
+      CXXFLAGS: "-march=x86-64 -mtune=generic"
+      CC: clang-15
+      CXX: clang++-15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxext-dev libxtst-dev libxi-dev libatspi2.0-dev libgdk-pixbuf-2.0-dev libglib2.0-dev libpipewire-0.3-dev pkg-config libgtk-3-0 libnss3 libasound2
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          SKIP_INSTALL_APP_DEPS: "1"
+
+      - name: Rebuild native Electron dependencies
+        run: npx electron-builder install-app-deps
+
+      - name: Install platform-specific native binaries
+        run: npm install @rollup/rollup-linux-x64-gnu lightningcss-linux-x64-gnu @tailwindcss/oxide-linux-x64-gnu --no-save
+
+      - name: Create empty runtime env
+        run: touch .env
+
+      # build:linux runs prebuild:linux first.
+      - name: Build AppImage
+        run: npm run build:linux -- AppImage --publish never
+
+      - name: Upload AppImage
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutter-linux
+          path: dist/*.AppImage
+          if-no-files-found: error
+          retention-days: 14
+
+  macos:
+    name: macOS arm64 (unsigned)
+    runs-on: macos-latest
+    timeout-minutes: 75
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+        env:
+          SKIP_INSTALL_APP_DEPS: "1"
+
+      - name: Rebuild native Electron dependencies
+        run: npx electron-builder install-app-deps --arch=arm64
+
+      - name: Create empty runtime env
+        run: touch .env
+
+      # build:mac runs prebuild:mac first (Swift helpers and downloads).
+      - name: Build unsigned dmg and zip
+        run: npm run build:mac -- --arm64 --publish never
+
+      - name: Upload dmg and zip
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutter-macos-arm64
+          path: |
+            dist/*.dmg
+            dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
