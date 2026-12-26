@@ -137,7 +137,7 @@ jobs:
     name: Smoke test (installed Windows app)
     needs: windows
     runs-on: windows-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
         with:
@@ -163,6 +163,20 @@ jobs:
           "MUTTER_EXE=$($exe.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
           Write-Host "Installed at $($exe.FullName)"
 
+      # A real spoken clip (Windows' own voice) for the speech-to-text retry check.
+      - name: Make a spoken test clip
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Speech
+          $voice = New-Object System.Speech.Synthesis.SpeechSynthesizer
+          $format = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000, [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen, [System.Speech.AudioFormat.AudioChannel]::Mono)
+          $wav = Join-Path $env:RUNNER_TEMP "speech.wav"
+          $voice.SetOutputToWaveFile($wav, $format)
+          $voice.Speak("Can you send me the report by Thursday? No wait, Friday. Thanks.")
+          $voice.Dispose()
+          "SMOKE_SPEECH_WAV=$wav" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
       - name: First launch
         run: node scripts/mutter-smoke.mjs first "$env:MUTTER_EXE" smoke
 
@@ -182,7 +196,7 @@ jobs:
     name: Smoke test (Linux AppImage)
     needs: linux
     runs-on: ubuntu-22.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     continue-on-error: true
     steps:
       - uses: actions/checkout@v7
@@ -202,13 +216,19 @@ jobs:
       - name: Install test display
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb imagemagick dbus-x11 libgtk-3-0 libnss3 libasound2 libgbm1 fonts-noto-core
+          sudo apt-get install -y xvfb imagemagick dbus-x11 libgtk-3-0 libnss3 libasound2 libgbm1 fonts-noto-core espeak-ng
 
       - name: Unpack AppImage
         run: |
           chmod +x appimage/*.AppImage
           cd appimage && ./*.AppImage --appimage-extract > /dev/null
           echo "MUTTER_EXE=$PWD/squashfs-root/AppRun" >> "$GITHUB_ENV"
+
+      - name: Make a spoken test clip
+        continue-on-error: true
+        run: |
+          espeak-ng -v en-us -s 145 -w "$RUNNER_TEMP/speech.wav" "Can you send me the report by Thursday? No wait, Friday. Thanks."
+          echo "SMOKE_SPEECH_WAV=$RUNNER_TEMP/speech.wav" >> "$GITHUB_ENV"
 
       # --no-sandbox only because the unpacked chrome-sandbox can't be setuid here.
       - name: First launch

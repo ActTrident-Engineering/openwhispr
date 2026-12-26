@@ -348,12 +348,55 @@ async function runSecond() {
       failed >= 1,
     `rows=${(rows || []).length} failed=${failed}`
   );
+  await realRetry(panel);
   if (await clickLabel(panel, "History")) {
     await sleep(3000);
     await shot(panel, "11-restart-history");
   }
   results.errors.push(...panel.exceptions.map((e) => `panel: ${e}`));
   panel.close();
+}
+
+// Real speech-to-text on a saved recording, with no keys: a spoken clip made on the
+// runner (SMOKE_SPEECH_WAV) is saved as a failed dictation, then retried through the
+// app's own retry path on a local Whisper model, exactly as History's Retry does.
+async function realRetry(panel) {
+  const wavPath = process.env.SMOKE_SPEECH_WAV;
+  if (!wavPath || !fs.existsSync(wavPath)) {
+    log("no spoken clip on this runner; skipping the real speech-to-text check");
+    return;
+  }
+  const wav = fs.readFileSync(wavPath);
+  const byteRate = wav.readUInt32LE(28) || 32000;
+  const durationMs = Math.round(((wav.length - 44) / byteRate) * 1000);
+  const download = await panel.evaluate('window.electronAPI.downloadWhisperModel("base")', 600000);
+  check("downloads the local Whisper model", download && download.success !== false, JSON.stringify(download).slice(0, 200));
+  const out = await panel.evaluate(
+    `(async () => {
+      const bin = atob(${JSON.stringify(wav.toString("base64"))});
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const saved = await window.electronAPI.saveTranscription("", null, { status: "failed", errorMessage: "Network error", errorCode: "network" });
+      const id = saved.transcription.id;
+      await window.electronAPI.saveTranscriptionAudio(id, bytes.buffer, { durationMs: ${durationMs} });
+      const res = await window.electronAPI.retryTranscription(id, {
+        useLocalWhisper: true, transcriptionMode: "local", localTranscriptionProvider: "whisper",
+        whisperModel: "base", preferredLanguage: "en",
+      });
+      const row = (await window.electronAPI.getTranscriptions(50)).find((r) => r.id === id);
+      return {
+        id, success: !!(res && res.success), error: res && res.error ? String(res.error) : null,
+        status: row && row.status, text: row && row.text,
+      };
+    })()`,
+    300000
+  );
+  results.realRetry = out;
+  check(
+    "retries a saved recording with real speech-to-text (local Whisper)",
+    out.success && out.status === "completed" && /friday/i.test(out.text || ""),
+    JSON.stringify(out)
+  );
 }
 
 let crashed = null;
