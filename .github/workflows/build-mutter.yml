@@ -249,7 +249,7 @@ jobs:
   # Hosted Apple-silicon runners were never assigned in earlier runs ("capacity
   # constraints"), so an Intel build runs beside the arm64 one.
   macos:
-    name: macOS ${{ matrix.arch }} (unsigned)
+    name: macOS ${{ matrix.arch }} on ${{ matrix.runner }} (unsigned)
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 75
     continue-on-error: true
@@ -258,6 +258,8 @@ jobs:
       matrix:
         include:
           - runner: macos-15
+            arch: arm64
+          - runner: macos-26
             arch: arm64
           - runner: macos-15-intel
             arch: x64
@@ -288,7 +290,7 @@ jobs:
       - name: Upload dmg and zip
         uses: actions/upload-artifact@v7
         with:
-          name: mutter-macos-${{ matrix.arch }}
+          name: mutter-macos-${{ matrix.arch }}-${{ matrix.runner }}
           path: |
             dist/*.dmg
             dist/*.zip
